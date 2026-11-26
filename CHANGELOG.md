@@ -16,6 +16,8 @@ package keeps one of its own between releases. `mise run release <version>` move
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-11-26
+
 The first release, written against contract v0.9.0 of `mountaya/schemas` (registry version 20).
 
 - `mountaya_client`, for Flutter on Android and iOS and for the Dart VM: `Mountaya`, the client for
