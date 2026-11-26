@@ -10,6 +10,7 @@ import 'package:maplibre_gl/maplibre_gl.dart'
     show
         AnnotationType,
         CameraPosition,
+        GeojsonSourceProperties,
         LatLng,
         MapLibreMapController,
         MapLibrePlatform,
@@ -655,6 +656,94 @@ void main() {
     await _settle(tester);
     return (map, surface, client);
   }
+
+  testWidgets("a segment's GeometryCollection reaches MapLibre as the "
+      'geometries it holds, one held in another read in turn and the features '
+      'around it kept in their order, when its source is added and when it '
+      'changes', (tester) async {
+    final client = _client();
+    final map = MapEngine(client, geolocation: const InertGeolocation());
+    final platform = _Platform();
+    final (surface, hook) = await _drawn(tester, map, platform);
+    addTearDown(hook.close);
+    // A segment's geometry as the contract states it, its routed LineString
+    // and a MultiPoint of the points it was routed through, here with the line
+    // held in a GeometryCollection of its own, between a point and a
+    // GeometryCollection holding nothing, which hands nothing.
+    const hut = GeoJsonPoint([6.86, 45.83]);
+    GeoJsonFeatureCollection segment(double end) => GeoJsonFeatureCollection([
+      GeoJsonFeature(geometry: hut, properties: const {}),
+      GeoJsonFeature(
+        geometry: GeoJsonGeometryCollection([
+          GeoJsonGeometryCollection([
+            GeoJsonLineString([
+              const [6.8, 45.8, 1020],
+              [end, 45.9, 1100],
+            ]),
+          ]),
+          GeoJsonMultiPoint([
+            const [6.8, 45.8],
+            [end, 45.9],
+          ]),
+        ]),
+        properties: const {'color': '#2f80ed'},
+      ),
+      GeoJsonFeature(
+        geometry: const GeoJsonGeometryCollection([]),
+        properties: const {},
+      ),
+    ]);
+    List<Object?> laid(double end) => [
+      {
+        'type': 'Feature',
+        'geometry': hut.toJson(),
+        'properties': <String, Object?>{},
+      },
+      {
+        'type': 'Feature',
+        'geometry': {
+          'type': 'LineString',
+          'coordinates': [
+            [6.8, 45.8, 1020],
+            [end, 45.9, 1100],
+          ],
+        },
+        'properties': {'color': '#2f80ed'},
+      },
+      {
+        'type': 'Feature',
+        'geometry': {
+          'type': 'MultiPoint',
+          'coordinates': [
+            [6.8, 45.8],
+            [end, 45.9],
+          ],
+        },
+        'properties': {'color': '#2f80ed'},
+      },
+    ];
+
+    map
+      ..addSource(MapSource.geoJson(id: 'trail', data: segment(6.9)))
+      ..addLayer(
+        MapLayer(
+          id: 'route',
+          type: tile_schema.TileLayerType.line,
+          source: 'trail',
+          rank: LayerRank.itineraryLine.rank,
+        ),
+      );
+    await _settle(tester);
+    final added = platform.sources['trail'] as GeojsonSourceProperties?;
+    expect((added?.data as Map<Object?, Object?>?)?['features'], laid(6.9));
+
+    map.addSource(MapSource.geoJson(id: 'trail', data: segment(7.0)));
+    await _settle(tester);
+    expect(_lastGeoJson(platform, 'trail')?['features'], laid(7.0));
+    surface.close();
+    map.close();
+    unawaited(client.close());
+  });
 
   testWidgets('layers edited, hidden, taken off and added again reach '
       'MapLibre as each change asks, and the camera\'s frames between them ask '

@@ -901,7 +901,11 @@ final class MapLibreSurface implements MapSurface {
       } else if (held != source) {
         if (source.data case final data?) {
           final json = data.toJson();
-          calls.add(_quiet(controller.setGeoJsonSource(source.id, json)));
+          calls.add(
+            _quiet(
+              controller.setGeoJsonSource(source.id, _mapLibreGeoJson(json)),
+            ),
+          );
           named.add(json);
         }
         _sources[source.id] = source;
@@ -1166,7 +1170,7 @@ final class MapLibreSurface implements MapSurface {
       return controller.addSource(
         source.id,
         GeojsonSourceProperties(
-          data: data.toJson(),
+          data: _mapLibreGeoJson(data.toJson()),
           attribution: source.attribution,
         ),
       );
@@ -1767,6 +1771,61 @@ bool _isUnderDirectory(String url, Uri style) {
       heard.host.toLowerCase() == style.host.toLowerCase() &&
       heard.port == style.port &&
       heardPath.startsWith(directory);
+}
+
+/// The GeoJSON FeatureCollection [collection] as MapLibre is handed it: each
+/// feature whose geometry is a GeometryCollection laid out as one feature per
+/// geometry it holds, each with the feature's id and properties, a
+/// GeometryCollection held in another read in turn. A segment's geometry is
+/// one, its routed LineString and a MultiPoint of the points it was routed
+/// through (`ItinerarySegment.geojson`).
+///
+/// MapLibre on iOS, handed a feature of a GeometryCollection as `maplibre_gl`
+/// hands it GeoJSON, throws an exception nothing catches and ends the app.
+/// Every other platform draws such a feature as the geometries it holds, so
+/// laid out so the map draws the same everywhere. A collection holding no such
+/// feature is handed as it is.
+Map<String, Object?> _mapLibreGeoJson(Map<String, Object?> collection) {
+  final features = collection['features'];
+  if (features is! List || !features.any(_holdsCollection)) return collection;
+  return {
+    ...collection,
+    'features': [for (final feature in features) ..._laidOut(feature)],
+  };
+}
+
+/// Whether [feature] is a feature whose geometry is a GeometryCollection.
+bool _holdsCollection(Object? feature) =>
+    feature is Map && _isCollection(feature['geometry']);
+
+/// Whether [geometry] is a GeometryCollection.
+bool _isCollection(Object? geometry) =>
+    geometry is Map && geometry['type'] == 'GeometryCollection';
+
+/// The features MapLibre is handed for [feature]: itself, or one per geometry
+/// its GeometryCollection holds, none for a collection holding none.
+Iterable<Object?> _laidOut(Object? feature) sync* {
+  if (feature is! Map || !_isCollection(feature['geometry'])) {
+    yield feature;
+    return;
+  }
+  for (final geometry in _geometries(feature['geometry'])) {
+    yield <Object?, Object?>{...feature, 'geometry': geometry};
+  }
+}
+
+/// The geometries [geometry] holds, itself where it is no GeometryCollection,
+/// and those of a GeometryCollection it holds read in turn.
+Iterable<Object?> _geometries(Object? geometry) sync* {
+  if (geometry is! Map || !_isCollection(geometry)) {
+    yield geometry;
+    return;
+  }
+  final held = geometry['geometries'];
+  if (held is! List) return;
+  for (final member in held) {
+    yield* _geometries(member);
+  }
 }
 
 /// Whether [next] draws from the same tiles as [held], or the same GeoJSON

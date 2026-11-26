@@ -69,44 +69,55 @@ void main() {
   testWidgets('the map is drawn full bleed, and neither the search box nor '
       "the sheet, dragged as far up as it goes, lays over the watermark's "
       'frame', (tester) async {
-    // The mark is found by the word assistive technologies read it as, which semantics carry.
+    // The mark is found by the word assistive technologies read it as, which semantics carry. The
+    // handle is disposed in the test itself: the binding checks that none is left as the test
+    // ends, before any tear-down runs.
     final semantics = tester.ensureSemantics();
-    addTearDown(semantics.dispose);
-    // A key no organization holds: the read of the organization fails, so the map draws the mark.
-    await tester.pumpWidget(
-      const TrailApp(settings: TrailSettings(publishableKey: 'pk_test_trail')),
-    );
-    final mark = find.bySemanticsLabel(
-      ElementsScope.standard.word('watermark.label'),
-    );
-    await _pumpUntil(tester, () => mark.evaluate().isNotEmpty, turns: 450);
-    expect(mark, findsOneWidget);
-    final frame = tester.getRect(mark);
-    final padding = MediaQuery.paddingOf(tester.element(mark));
-    expect(frame.top, greaterThanOrEqualTo(padding.top - 4));
-    final search = tester.getRect(find.byType(SearchControl));
-    expect(search.overlaps(frame), isFalse, reason: '$search over $frame');
-
-    // The sheet's top is capped at the safe area's top plus the frame's clearance.
-    await tester.drag(
-      find.bySemanticsLabel(Words.details),
-      const Offset(0, -2000),
-    );
-    for (var turn = 0; turn < 20; turn += 1) {
-      await tester.pump(const Duration(milliseconds: 50));
+    try {
+      await _fullBleed(tester);
+    } finally {
+      semantics.dispose();
     }
-    final sheet = tester.getRect(
-      find.descendant(
-        of: find.byType(DraggableScrollableSheet),
-        matching: find.byType(ListView),
-      ),
-    );
-    expect(
-      sheet.top,
-      greaterThanOrEqualTo(padding.top + watermarkClearance - 1e-6),
-    );
-    expect(sheet.overlaps(frame), isFalse, reason: '$sheet over $frame');
   });
+}
+
+/// The full-bleed checks: the mark at the safe area's top, and neither the search box nor the
+/// sheet, dragged as far up as it goes, over its frame.
+Future<void> _fullBleed(WidgetTester tester) async {
+  // A key no organization holds: the read of the organization fails, so the map draws the mark.
+  await tester.pumpWidget(
+    const TrailApp(settings: TrailSettings(publishableKey: 'pk_test_trail')),
+  );
+  final mark = find.bySemanticsLabel(
+    ElementsScope.standard.word('watermark.label'),
+  );
+  await _pumpUntil(tester, () => mark.evaluate().isNotEmpty, turns: 450);
+  expect(mark, findsOneWidget);
+  final frame = tester.getRect(mark);
+  final padding = MediaQuery.paddingOf(tester.element(mark));
+  expect(frame.top, greaterThanOrEqualTo(padding.top - 4));
+  final search = tester.getRect(find.byType(SearchControl));
+  expect(search.overlaps(frame), isFalse, reason: '$search over $frame');
+
+  // The sheet's top is capped at the safe area's top plus the frame's clearance.
+  await tester.drag(
+    find.bySemanticsLabel(Words.details),
+    const Offset(0, -2000),
+  );
+  for (var turn = 0; turn < 20; turn += 1) {
+    await tester.pump(const Duration(milliseconds: 50));
+  }
+  final sheet = tester.getRect(
+    find.descendant(
+      of: find.byType(DraggableScrollableSheet),
+      matching: find.byType(ListView),
+    ),
+  );
+  expect(
+    sheet.top,
+    greaterThanOrEqualTo(padding.top + watermarkClearance - 1e-6),
+  );
+  expect(sheet.overlaps(frame), isFalse, reason: '$sheet over $frame');
 }
 
 /// The journey's checks, in order.

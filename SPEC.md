@@ -3080,6 +3080,12 @@ the contract names is made. On a live map, `MapView`'s renderer, `MapLibreSurfac
   reads the ids a symbol layer builds from a vector feature's properties off the features MapLibre
   loaded: once such a layer is drawn, and again once tiles of its source arrive, a burst read once
   after it pauses or as the map next comes to idle, and never at an idle that follows no tile.
+- **GeometryCollections.** MapLibre on iOS, handed a feature whose geometry is a
+  GeometryCollection as `maplibre_gl` hands it GeoJSON, throws an exception nothing catches and
+  ends the app, and a segment's geometry is one (`ItinerarySegment.geojson`). The renderer hands
+  every GeoJSON source, as it is added and as it changes, with each such feature laid out as one
+  feature per geometry it holds, each with the feature's id and properties, which every platform
+  draws as it draws the collection.
 - **Credits.** Each source's credit is read from the style document `maplibre_gl` hands back as it
   loaded, and a source the style names by its TileJSON and credits no one is credited by the credit
   that TileJSON states, which the request hook reads from its answer of 200 to 299, a JSON object of
