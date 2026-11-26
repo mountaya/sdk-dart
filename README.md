@@ -2308,7 +2308,7 @@ mise run toolchain:check      # refuse a Flutter, a JDK or an Xcode other than t
 mise run disk:check           # refuse to start the gate where the disk lacks room for it
 mise run clean                # delete what this repository's builds left behind, here and nowhere else; `-- --all` every build directory, `-- --dry-run` only lists
 mise run clean:toolchains     # yours to run: list the toolchains no Mountaya checkout pins, mise's installs, the Android SDK's packages and emulators; `-- --yes` deletes them
-mise run release <version>    # the person's: preflight, gate, device tests, publish dry runs, changelog, tag, publish, one atomic push, the wait for the mirror
+mise run release <version>    # the person's: preflight, gate, device tests, publish dry runs, changelog, tag, publish, the push of main and then the tag, the wait for the mirror
 mise run release <version> --dry-run  # every check but git's, the gate (--skip-gate leaves it out) and the publish dry runs; no git, no upload
 ```
 

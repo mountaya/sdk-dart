@@ -123,7 +123,7 @@ mise run generate:check       # fail where a printed file differs from what its 
 mise run api:update           # rewrite tool/api/<package>.txt after a deliberate API change
 mise run conformance          # only the contract's fixtures
 mise run conformance:report   # writes sdk/reports/dart.json in the contract checkout
-mise run release <version>    # the person's: preflight, gate, device tests, publish dry runs, changelog, tag, publish, one atomic push, the wait for the mirror
+mise run release <version>    # the person's: preflight, gate, device tests, publish dry runs, changelog, tag, publish, the push of main and then the tag, the wait for the mirror
 mise run release <version> --dry-run  # the person's: every check but git's, the gate and the publish dry runs; nothing committed, tagged or published
 ```
 

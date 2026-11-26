@@ -3750,11 +3750,11 @@ the commit `siblings.lock` pins.
   `mountaya_elements_flutter` in that order, the pure packages before the Flutter ones and each
   after every package it pins, waiting until each version is listed before the next, since an exact
   pin is installable only then. Every changelog copy is removed on any exit, a failure's included.
-  It pushes `main` and the tag to Entire last, in one atomic push, then waits, ten minutes at most,
-  until the mirror lists the tag; where it never does, it says the release is done and names
-  `mirror.yml`'s runs to read. A release that stopped part-way, its tag made here at HEAD and on
-  Entire not yet, is run again as it stands: it skips the packages pub.dev already lists at the
-  version, publishes the rest in order, and pushes.
+  It pushes `main` to Entire last, then the tag, since Entire takes no atomic push, then waits, ten
+  minutes at most, until the mirror lists the tag; where it never does, it says the release is
+  done and names `mirror.yml`'s runs to read. A release that stopped part-way, its tag made here
+  at HEAD and on Entire not yet, is run again as it stands: it skips the packages pub.dev already
+  lists at the version, publishes the rest in order, and pushes.
 - **The gate is `mise run ci`**, which one rendered Depot job runs on every push, and
   `mise run ci:quick` is what pre-commit runs: the format check and the lints. `mise run ci` holds
   two tasks among its others. One resolves, analyses and runs the pure consumer, `consumer/pure`,

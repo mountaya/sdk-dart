@@ -38,15 +38,15 @@
 # Then `pub publish --dry-run` runs in each package, the root's changelog lent to it as the release
 # writes it, before anything is committed, so a package pub refuses stops the release there. Once
 # it has said what it will do and been answered: `[Unreleased]` becomes the version's section with
-# today's date, in a commit "Release <version>" that holds that change alone, unless CHANGELOG.md
-# holds the section already, and the annotated tag `v<version>` is made on it; the root's
-# changelog is lent to each package, which pub.dev shows; mountaya_client, mountaya_geo,
+# today's date, in a commit "version: Release v<version>" that holds that change alone,
+# unless CHANGELOG.md holds the section already, and the annotated tag `v<version>` is made on it;
+# the root's changelog is lent to each package, which pub.dev shows; mountaya_client, mountaya_geo,
 # mountaya_admin, mountaya_navigation_flutter and mountaya_elements_flutter are published in that
 # order, each waited on until pub.dev lists the version, since an exact pin is installable only
-# then; `main` at that commit and the tag are pushed to Entire in one atomic push; and the release
-# waits until the mirror lists the tag, which the Depot workflow mirror.yml pushes there from
-# Entire. The changelog copies are removed on any exit, since no package keeps one between
-# releases.
+# then; `main` at that commit is pushed to Entire, then the tag, since Entire takes no atomic
+# push; and the release waits until the mirror lists the tag, which the Depot workflow mirror.yml
+# pushes there from Entire. The changelog copies are removed on any exit, since no package keeps
+# one between releases.
 set -euo pipefail
 
 # shellcheck source=lib/common.sh
@@ -607,7 +607,7 @@ if [ "$dry_run" -eq 1 ]; then
   ok "The dry run of $version passed."
   echo "A release would now move [Unreleased] to $version, commit it, tag $tag, publish"
   echo "$packages in that order,"
-  echo "push main and $tag to $entire in one atomic push, and wait for $mirror to list $tag."
+  echo "push main and then $tag to $entire, and wait for $mirror to list $tag."
   exit 0
 fi
 
@@ -631,7 +631,7 @@ if [ "$resuming" -eq 1 ]; then
     "no commit and no tag; the release goes on from where it stopped."
 elif [ "$moved" -eq 0 ]; then
   step "CHANGELOG.md: the notes under [Unreleased] become [$version] - $date."
-  step "A commit on main, \"Release $version\", holding that change and nothing else, and the" \
+  step "A commit on main, \"version: Release $tag\", holding that change and nothing else, and the" \
     "annotated tag $tag on it."
 else
   step "CHANGELOG.md already holds ${section#"## "}, committed: nothing to move, and no commit;" \
@@ -643,7 +643,7 @@ if [ -n "$to_publish" ]; then
 else
   step "pub.dev: nothing to publish, since $pub_url lists all five at $version already."
 fi
-step "main at that commit and $tag, pushed to $entire ($entire_url) in one atomic push."
+step "main at that commit, pushed to $entire ($entire_url), then $tag."
 step "A wait, up to ten minutes, until the mirror, $mirror, lists $tag:" \
   "the Depot workflow mirror.yml pushes it there from $entire."
 echo ""
@@ -664,12 +664,12 @@ if [ "$resuming" -eq 0 ]; then
     moved_changelog "$version" >"$moved_file"
     mv "$moved_file" CHANGELOG.md
     git add CHANGELOG.md
-    if ! git commit --quiet -m "Release $version"; then
-      die "The commit \"Release $version\" was stopped, by pre-commit as the lines above say: nothing was tagged, published or pushed, and CHANGELOG.md holds the moved notes, staged." \
+    if ! git commit --quiet -m "version: Release $tag"; then
+      die "The commit \"version: Release $tag\" was stopped, by pre-commit as the lines above say: nothing was tagged, published or pushed, and CHANGELOG.md holds the moved notes, staged." \
         "Put CHANGELOG.md back as it was: git restore --staged --worktree CHANGELOG.md" \
         "Fix what pre-commit reported in a commit of its own, push it, then run the release again."
     fi
-    ok "Committed CHANGELOG.md as \"Release $version\"."
+    ok "Committed CHANGELOG.md as \"version: Release $tag\"."
     section="## [$version] - $date"
   fi
 
@@ -705,12 +705,20 @@ for package in $to_publish; do
 done
 remove_lent
 
-if ! git push --atomic "$entire" "HEAD:refs/heads/main" "refs/tags/$tag"; then
-  die "Pushing main and $tag to $entire failed; the five packages are on $pub_url, and the commit and the tag are made here." \
-    "Once $entire is reachable: git push --atomic $entire HEAD:refs/heads/main refs/tags/$tag" \
+# Entire takes no atomic push, so main goes first and the tag after it: a tag on Entire then always
+# names a commit its main holds, and a push that stops between the two leaves only the tag to push.
+if ! git push "$entire" "HEAD:refs/heads/main"; then
+  die "Pushing main to $entire failed; the five packages are on $pub_url, and the commit and the tag are made here." \
+    "Once $entire is reachable: git push $entire HEAD:refs/heads/main && git push $entire refs/tags/$tag" \
     "Then wait for the mirror to list it: git ls-remote $mirror refs/tags/$tag"
 fi
-ok "Pushed main and $tag to $entire."
+ok "Pushed main to $entire."
+if ! git push "$entire" "refs/tags/$tag"; then
+  die "Pushing $tag to $entire failed; the five packages are on $pub_url, main is pushed there, and the tag is made here alone." \
+    "Once $entire is reachable: git push $entire refs/tags/$tag" \
+    "Then wait for the mirror to list it: git ls-remote $mirror refs/tags/$tag"
+fi
+ok "Pushed $tag to $entire."
 
 info "Waiting for the mirror, $mirror, to list $tag; mirror.yml pushes it there from $entire."
 made="$(git rev-parse "refs/tags/$tag")"
