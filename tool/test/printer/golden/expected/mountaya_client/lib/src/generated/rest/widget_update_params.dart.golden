@@ -1,0 +1,122 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `dart run tool/generate.dart` from `sdk/model.json` of
+// mountaya/schemas, contract v0.0.0-golden, model digest
+// 0000000000000000000000000000000000000000000000000000000000000000.
+// Every name is the contract's, verbatim, its casing included, but an
+// enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
+// a wrong shape is a defect in the contract's description, fixed there and
+// printed again.
+
+// ignore_for_file: non_constant_identifier_names, unintended_html_in_doc_comment
+
+import 'dart:core' as core;
+
+import '../wire.dart' as wire;
+import 'widget_position.dart';
+
+/// What a widget's update changes.
+final class WidgetUpdateParams {
+  /// Creates a `WidgetUpdateParams` from the properties it is given.
+  ///
+  /// `description`, `position` and `seen_at` are setters, assigned in a cascade
+  /// after the type is built.
+  WidgetUpdateParams({this.name});
+
+  /// The widget's name.
+  final core.String? name;
+
+  /// Free text; `null` clears it.
+  ///
+  /// It has three states. Left unassigned, it is not sent, and a value already
+  /// stored is left as it is. Assigned a value, it is sent. Assigned `null`, it
+  /// is sent as `null`, which clears a stored value. It is a setter, written in
+  /// a cascade after the type is built.
+  core.String? get description => _description?.value;
+
+  /// Assigns `description`, `null` included, which is then sent.
+  set description(core.String? value) =>
+      _description = wire.Assigned<core.String?>(value);
+
+  wire.Assigned<core.String?>? _description;
+
+  /// Where it stands; `null` clears it.
+  ///
+  /// It has three states. Left unassigned, it is not sent, and a value already
+  /// stored is left as it is. Assigned a value, it is sent. Assigned `null`, it
+  /// is sent as `null`, which clears a stored value. It is a setter, written in
+  /// a cascade after the type is built.
+  WidgetPosition? get position => _position?.value;
+
+  /// Assigns `position`, `null` included, which is then sent.
+  set position(WidgetPosition? value) =>
+      _position = wire.Assigned<WidgetPosition?>(value);
+
+  wire.Assigned<WidgetPosition?>? _position;
+
+  /// When it was seen; `null` clears it.
+  ///
+  /// It has three states. Left unassigned, it is not sent, and a value already
+  /// stored is left as it is. Assigned a value, it is sent. Assigned `null`, it
+  /// is sent as `null`, which clears a stored value. It is a setter, written in
+  /// a cascade after the type is built.
+  core.List<core.DateTime>? get seen_at => _seen_at?.value;
+
+  /// Assigns `seen_at`, `null` included, which is then sent.
+  set seen_at(core.List<core.DateTime>? value) =>
+      _seen_at = wire.Assigned<core.List<core.DateTime>?>(value);
+
+  wire.Assigned<core.List<core.DateTime>?>? _seen_at;
+
+  /// Reads a `WidgetUpdateParams` from the JSON object the contract describes,
+  /// ignoring every key it does not declare.
+  static WidgetUpdateParams fromJson(core.Object? json) {
+    final map = wire.object(json);
+    final result = WidgetUpdateParams(
+      name: wire.fieldOrNull(map, 'name', wire.string),
+    );
+    if (map.containsKey('description')) {
+      result.description = wire.fieldOrNull(map, 'description', wire.string);
+    }
+    if (map.containsKey('position')) {
+      result.position = wire.fieldOrNull(
+        map,
+        'position',
+        WidgetPosition.fromJson,
+      );
+    }
+    if (map.containsKey('seen_at')) {
+      result.seen_at = wire.fieldOrNull(
+        map,
+        'seen_at',
+        wire.listOf(wire.dateTime),
+      );
+    }
+    return result;
+  }
+
+  /// The JSON object the contract describes.
+  core.Map<core.String, core.Object?> toJson() => {
+    'name': ?name,
+    if (_description case final assigned?) 'description': assigned.value,
+    if (_position case final assigned?) 'position': assigned.value?.toJson(),
+    if (_seen_at case final assigned?)
+      'seen_at': wire.orNull(
+        assigned.value,
+        (v0) => [for (final e0 in v0) wire.writeDateTime(e0)],
+      ),
+  };
+
+  @core.override
+  core.bool operator ==(core.Object other) =>
+      core.identical(this, other) ||
+      (other is WidgetUpdateParams &&
+          other.name == name &&
+          other._description == _description &&
+          other._position == _position &&
+          other._seen_at == _seen_at);
+
+  @core.override
+  core.int get hashCode =>
+      core.Object.hashAll([name, _description, _position, _seen_at]);
+}

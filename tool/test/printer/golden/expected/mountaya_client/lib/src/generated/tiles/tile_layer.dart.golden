@@ -1,0 +1,49 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `dart run tool/generate.dart` from `sdk/model.json` of
+// mountaya/schemas, contract v0.0.0-golden, model digest
+// 0000000000000000000000000000000000000000000000000000000000000000.
+// Every name is the contract's, verbatim, its casing included, but an
+// enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
+// a wrong shape is a defect in the contract's description, fixed there and
+// printed again.
+
+// ignore_for_file: non_constant_identifier_names, unintended_html_in_doc_comment
+
+import 'dart:core' as core;
+
+import '../wire.dart' as wire;
+import 'tile_size.dart';
+
+/// One widget layer.
+final class TileLayer {
+  /// Creates a `TileLayer` from the properties it is given.
+  const TileLayer({required this.size, required this.name});
+
+  /// Its tile size.
+  final TileSize size;
+
+  /// Its name.
+  final core.String name;
+
+  /// Reads a `TileLayer` from the JSON object the contract describes, ignoring
+  /// every key it does not declare.
+  static TileLayer fromJson(core.Object? json) {
+    final map = wire.object(json);
+    return TileLayer(
+      size: wire.field(map, 'size', TileSize.fromJson),
+      name: wire.field(map, 'name', wire.string),
+    );
+  }
+
+  /// The JSON object the contract describes.
+  core.Map<core.String, core.Object?> toJson() => {'size': size, 'name': name};
+
+  @core.override
+  core.bool operator ==(core.Object other) =>
+      core.identical(this, other) ||
+      (other is TileLayer && other.size == size && other.name == name);
+
+  @core.override
+  core.int get hashCode => core.Object.hashAll([size, name]);
+}

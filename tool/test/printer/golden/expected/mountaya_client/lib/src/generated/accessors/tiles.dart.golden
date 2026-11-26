@@ -1,0 +1,73 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `dart run tool/generate.dart` from `sdk/model.json` of
+// mountaya/schemas, contract v0.0.0-golden, model digest
+// 0000000000000000000000000000000000000000000000000000000000000000.
+// Every name is the contract's, verbatim, its casing included, but an
+// enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
+// a wrong shape is a defect in the contract's description, fixed there and
+// printed again.
+
+// ignore_for_file: non_constant_identifier_names, unintended_html_in_doc_comment
+
+import 'dart:core' as core;
+
+import '../../../tile_schema.dart' as tile_schema;
+import '../../transport/contracts/operation_caller.dart';
+import '../../transport/contracts/operation_declaration.dart';
+import '../../transport/contracts/request_options.dart';
+import '../../transport/contracts/response.dart';
+import '../wire.dart' as wire;
+
+/// The facts of `getWidgetLayers` the transport reads at request time, as
+/// `sdk/model.json` states them.
+const OperationDeclaration getWidgetLayersDeclaration = OperationDeclaration(
+  surface: Surface.tiles,
+  operationId: 'getWidgetLayers',
+  method: 'GET',
+  path: '/v1/widget-layers',
+  idempotent: true,
+  timeout: core.Duration(milliseconds: 30000),
+  credentials: CredentialDeclaration(
+    actingUser: ActingUser.none,
+    acceptsShareToken: true,
+    requiresSession: false,
+    requiresSecretKey: false,
+    takesNoCredential: true,
+    pendingInvitee: false,
+  ),
+  declaresIdempotencyKey: false,
+  isConditional: false,
+  success: SuccessKind.envelope,
+  successStatuses: [200],
+  errorStatuses: [429],
+  tasks: [],
+  successHeaders: {200: []},
+);
+
+/// The operations of the Tile API a caller awaits, one method to an operation.
+/// The tile routes themselves are URL templates a map fetches, and no method
+/// here binds one.
+final class Tiles {
+  /// The operations, each called through the transport handed in.
+  const Tiles._(this._caller);
+
+  final OperationCaller _caller;
+
+  /// List the widget layers.
+  ///
+  /// `options` overrides what one call may of the client's configuration.
+  core.Future<
+    Response<tile_schema.TileLayers, core.Map<core.String, core.Object?>?>
+  >
+  getWidgetLayers({RequestOptions? options}) async => _caller.call(
+    getWidgetLayersDeclaration,
+    decodeData: tile_schema.TileLayers.fromJson,
+    decodeMetadata: wire.openMapOrNull,
+    options: options,
+  );
+}
+
+/// Returns the accessor `Tiles` over [caller], the transport every one of its
+/// operations is called through.
+Tiles tilesOf(OperationCaller caller) => Tiles._(caller);

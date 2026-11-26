@@ -1,0 +1,41 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `dart run tool/generate.dart` from `sdk/model.json` of
+// mountaya/schemas, contract v0.0.0-golden, model digest
+// 0000000000000000000000000000000000000000000000000000000000000000.
+// Every name is the contract's, verbatim, its casing included, but an
+// enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
+// a wrong shape is a defect in the contract's description, fixed there and
+// printed again.
+
+// ignore_for_file: implementation_imports, non_constant_identifier_names, unintended_html_in_doc_comment
+
+import 'dart:core' as core;
+
+import 'package:mountaya_client/src/generated/wire.dart' as wire;
+
+import 'gadget_event_object.dart';
+import 'unknown_webhook_event_object.dart';
+import 'widget_event_object.dart';
+
+/// The object an event carries.
+///
+/// Each member names itself by its `object`. A member this build has never seen
+/// decodes as `UnknownWebhookEventObject`, holding the object that arrived, so
+/// a member the contract adds decodes in a build made before it and breaks no
+/// `switch`.
+abstract class WebhookEventObject {
+  /// The JSON object the contract describes.
+  core.Map<core.String, core.Object?> toJson();
+
+  /// Reads the member the object's `object` names, or an
+  /// `UnknownWebhookEventObject` for one this build has never seen.
+  static WebhookEventObject fromJson(core.Object? json) {
+    final map = wire.object(json);
+    return switch (map['object']) {
+      'widget' => WidgetEventObject.fromJson(map),
+      'gadget' => GadgetEventObject.fromJson(map),
+      _ => UnknownWebhookEventObject(map),
+    };
+  }
+}

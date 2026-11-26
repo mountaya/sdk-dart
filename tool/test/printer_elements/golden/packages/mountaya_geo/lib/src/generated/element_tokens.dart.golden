@@ -1,0 +1,137 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `mise run generate` from `sdk/elements/tokens.json` of
+// mountaya/schemas, model digest
+// 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.
+// A value that is wrong here is a defect in the contract's table, fixed
+// there and printed again, and the next print overwrites any edit
+// (SPEC.md section 3).
+
+import '../style/contracts/hex_color.dart';
+import '../style/contracts/theme_token.dart';
+
+/// Every colour, shadow and dash the elements are drawn with, as the contract's
+/// tokens table names them, each spelled in lower camel case: `control-bg` is
+/// `controlBg`. The sizes, the radii, the fonts and the geometry of the shadows
+/// are each platform's own and are not here.
+///
+/// A consumer restyles the elements by copying [standard], every token as the
+/// table states it, with the tokens it changes through [copyWith]. Its
+/// constructor is private, so a token the contract adds breaks no caller. Two
+/// are equal where every token is.
+final class ElementTokens {
+  const ElementTokens._({
+    required this.accent,
+    required this.controlBg,
+    required this.profileLitFill,
+    required this.controlShadow,
+    required this.profileCursorDash,
+  });
+
+  /// Every token as the contract's tokens table states it.
+  static const ElementTokens standard = ElementTokens._(
+    accent: ThemeToken(light: HexColor(hex: '#1c7ed6')),
+    controlBg: ThemeToken(
+      light: HexColor(hex: '#ffffff'),
+      dark: HexColor(hex: '#25262b'),
+    ),
+    profileLitFill: ThemeToken(light: HexColor(hex: '#e9501e', opacity: 0.12)),
+    controlShadow: ThemeToken(
+      light: [
+        HexColor(hex: '#000000', opacity: 0.05),
+        HexColor(hex: '#000000', opacity: 0.1),
+      ],
+    ),
+    profileCursorDash: ThemeToken(light: [3, 3.5]),
+  );
+
+  /// The name the tokens table gives each colour token, in its order.
+  static const List<String> colorNames = [
+    'accent',
+    'control-bg',
+    'profile-lit-fill',
+  ];
+
+  /// The name the tokens table gives each shadow token, in its order.
+  static const List<String> shadowNames = ['control-shadow'];
+
+  /// The name the tokens table gives each dash token, in its order.
+  static const List<String> dashNames = ['profile-cursor-dash'];
+
+  /// The colour token `accent`.
+  final ThemeToken<HexColor> accent;
+
+  /// The colour token `control-bg`.
+  final ThemeToken<HexColor> controlBg;
+
+  /// The colour token `profile-lit-fill`.
+  final ThemeToken<HexColor> profileLitFill;
+
+  /// The shadow token `control-shadow`: each layer's colour, in drawing order.
+  final ThemeToken<List<HexColor>> controlShadow;
+
+  /// The dash token `profile-cursor-dash`: lengths, alternately drawn and
+  /// skipped.
+  final ThemeToken<List<double>> profileCursorDash;
+
+  /// These tokens with each token given in place of its own, every other kept.
+  ElementTokens copyWith({
+    ThemeToken<HexColor>? accent,
+    ThemeToken<HexColor>? controlBg,
+    ThemeToken<HexColor>? profileLitFill,
+    ThemeToken<List<HexColor>>? controlShadow,
+    ThemeToken<List<double>>? profileCursorDash,
+  }) => ElementTokens._(
+    accent: accent ?? this.accent,
+    controlBg: controlBg ?? this.controlBg,
+    profileLitFill: profileLitFill ?? this.profileLitFill,
+    controlShadow: controlShadow ?? this.controlShadow,
+    profileCursorDash: profileCursorDash ?? this.profileCursorDash,
+  );
+
+  /// The colour token the tokens table names [name], or `null` where it names
+  /// no colour.
+  ThemeToken<HexColor>? colorNamed(String name) => switch (name) {
+    'accent' => accent,
+    'control-bg' => controlBg,
+    'profile-lit-fill' => profileLitFill,
+    _ => null,
+  };
+
+  /// The shadow token the tokens table names [name], or `null` where it names
+  /// no shadow.
+  ThemeToken<List<HexColor>>? shadowNamed(String name) => switch (name) {
+    'control-shadow' => controlShadow,
+    _ => null,
+  };
+
+  /// The dash token the tokens table names [name], or `null` where it names no
+  /// dash.
+  ThemeToken<List<double>>? dashNamed(String name) => switch (name) {
+    'profile-cursor-dash' => profileCursorDash,
+    _ => null,
+  };
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ElementTokens &&
+          other.accent == accent &&
+          other.controlBg == controlBg &&
+          other.profileLitFill == profileLitFill &&
+          other.controlShadow == controlShadow &&
+          other.profileCursorDash == profileCursorDash);
+
+  @override
+  int get hashCode => Object.hashAll([
+    accent,
+    controlBg,
+    profileLitFill,
+    controlShadow,
+    profileCursorDash,
+  ]);
+
+  @override
+  String toString() =>
+      'ElementTokens(accent: $accent, controlBg: $controlBg, profileLitFill: $profileLitFill, controlShadow: $controlShadow, profileCursorDash: $profileCursorDash)';
+}

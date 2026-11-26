@@ -1,0 +1,62 @@
+# >>> mountaya-ai: local agent state, rendered by ai/scripts/apply.mjs
+.claude/settings.local.json
+.claude/worktrees/
+.claude/.flags/
+.claude/.logs/
+.entire/agent-guide.md
+.playwright-mcp/
+.DS_Store
+.env
+.env.*
+!.env.example
+.claude/scheduled_tasks.lock
+/*/**/.claude/
+# <<< mountaya-ai
+
+# Dart and Flutter: what pub, the analyzer and the builds write. The root pubspec.lock is the
+# workspace's one resolution and stays tracked; a consumer's or an example's lock is resolved
+# afresh by each run.
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+coverage/
+.flutter-plugins
+.flutter-plugins-dependencies
+consumer/**/pubspec.lock
+examples/**/pubspec.lock
+*.iml
+*.ipr
+*.iws
+.idea/
+doc/api/
+
+# Android: Gradle's state, the SDK path Flutter writes, and the build outputs.
+.gradle/
+.kotlin/
+.cxx/
+local.properties
+**/android/app/debug/
+**/android/app/profile/
+**/android/app/release/
+**/android/captures/
+**/android/**/GeneratedPluginRegistrant.java
+*.jks
+*.keystore
+
+# iOS: Xcode's state, CocoaPods' and Swift Package Manager's, and what Flutter writes per build.
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Flutter/ephemeral/
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/Flutter/App.framework
+**/ios/Flutter/Flutter.framework
+**/ios/Flutter/Flutter.podspec
+**/ios/Flutter/.last_build_id
+**/ios/Runner/GeneratedPluginRegistrant.*
+**/ios/**/DerivedData/
+**/ios/**/xcuserdata/
+.build/
+.swiftpm/

@@ -1,0 +1,278 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `dart run tool/generate.dart` from `sdk/model.json` of
+// mountaya/schemas, contract v0.0.0-golden, model digest
+// 0000000000000000000000000000000000000000000000000000000000000000.
+// Every name is the contract's, verbatim, its casing included, but an
+// enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
+// a wrong shape is a defect in the contract's description, fixed there and
+// printed again.
+
+// ignore_for_file: non_constant_identifier_names, unintended_html_in_doc_comment
+
+import 'dart:core' as core;
+
+import '../../geojson/contracts/geojson.dart' as rfc7946;
+import '../../transport/contracts/url.dart' as rfc3986;
+import '../wire.dart' as wire;
+import 'locale_map.dart';
+import 'widget_dimensions.dart';
+import 'widget_kind.dart';
+import 'widget_mode.dart';
+import 'widget_position.dart';
+import 'widget_size.dart';
+import 'widget_value.dart';
+
+/// A widget, as a read answers it.
+final class Widget {
+  /// Creates a `Widget` from the properties it is given.
+  const Widget({
+    required this.id,
+    required this.name,
+    required this.description,
+    required this.kind,
+    this.size,
+    this.weight,
+    required this.count,
+    required this.created_at,
+    this.updated_at,
+    this.homepage,
+    required this.tags,
+    this.moments,
+    this.labels,
+    this.by_kind,
+    this.positions,
+    this.extra,
+    this.area,
+    this.shape,
+    this.dimensions,
+    this.mode,
+    this.value,
+    required this.revision,
+    this.legacy_name,
+  });
+
+  /// The widget's identifier.
+  final core.String id;
+
+  /// Always `widget`.
+  ///
+  /// It is always `widget`, which the type writes itself.
+  core.String get object => 'widget';
+
+  /// The widget's name.
+  final core.String name;
+
+  /// Free text, or null where it has none.
+  final core.String? description;
+
+  /// What it is.
+  final WidgetKind kind;
+
+  /// Its size, in pixels.
+  final WidgetSize? size;
+
+  /// Its weight, in grams.
+  final core.double? weight;
+
+  /// How many there are.
+  final core.int count;
+
+  /// When it was made.
+  final core.DateTime created_at;
+
+  /// When it last changed.
+  final core.DateTime? updated_at;
+
+  /// Where it is shown.
+  final rfc3986.Url? homepage;
+
+  /// Its tags.
+  final core.List<core.String> tags;
+
+  /// When it was seen.
+  final core.List<core.DateTime?>? moments;
+
+  /// Its name in each language.
+  final LocaleMap? labels;
+
+  /// How many of each kind it holds.
+  final core.Map<WidgetKind, core.int>? by_kind;
+
+  /// Where it stands, by map.
+  final core.Map<core.String, WidgetPosition>? positions;
+
+  /// Whatever the owner keeps with it.
+  final core.Object? extra;
+
+  /// The area it covers.
+  final rfc7946.GeoJsonPolygon? area;
+
+  /// Its shape.
+  final rfc7946.GeoJsonGeometry? shape;
+
+  /// How large it is.
+  final WidgetDimensions? dimensions;
+
+  /// How it runs.
+  final WidgetMode? mode;
+
+  /// A value of one of several types.
+  final WidgetValue? value;
+
+  /// The revision the server counts.
+  ///
+  /// The server writes it, and a request never sends it.
+  final core.int revision;
+
+  /// The name it had before. Read `name` instead.
+  @core.Deprecated('The name it had before.')
+  final core.String? legacy_name;
+
+  /// Reads a `Widget` from the JSON object the contract describes, ignoring
+  /// every key it does not declare.
+  static Widget fromJson(core.Object? json) {
+    final map = wire.object(json);
+    return Widget(
+      id: wire.field(map, 'id', wire.string),
+      name: wire.field(map, 'name', wire.string),
+      description: wire.fieldOrNull(map, 'description', wire.string),
+      kind: wire.field(map, 'kind', WidgetKind.fromJson),
+      size: wire.fieldOrNull(map, 'size', WidgetSize.fromJson),
+      weight: wire.fieldOrNull(map, 'weight', wire.number),
+      count: wire.field(map, 'count', wire.integer),
+      created_at: wire.field(map, 'created_at', wire.dateTime),
+      updated_at: wire.fieldOrNull(map, 'updated_at', wire.dateTime),
+      homepage: wire.fieldOrNull(map, 'homepage', wire.url),
+      tags: wire.field(map, 'tags', wire.listOf(wire.string)),
+      moments: wire.fieldOrNull(
+        map,
+        'moments',
+        wire.listOf(wire.nullableOf(wire.dateTime)),
+      ),
+      labels: wire.fieldOrNull(
+        map,
+        'labels',
+        wire.mapOf(wire.nullableOf(wire.string)),
+      ),
+      by_kind: wire.fieldOrNull(
+        map,
+        'by_kind',
+        wire.mapKeysOf(WidgetKind.fromJson, wire.integer),
+      ),
+      positions: wire.fieldOrNull(
+        map,
+        'positions',
+        wire.mapOf(WidgetPosition.fromJson),
+      ),
+      extra: map['extra'],
+      area: wire.fieldOrNull(
+        map,
+        'area',
+        wire.geometryOf<rfc7946.GeoJsonPolygon>,
+      ),
+      shape: wire.fieldOrNull(map, 'shape', wire.geometry),
+      dimensions: wire.fieldOrNull(
+        map,
+        'dimensions',
+        WidgetDimensions.fromJson,
+      ),
+      mode: wire.fieldOrNull(map, 'mode', WidgetMode.fromJson),
+      value: wire.fieldOrNull(map, 'value', WidgetValue.fromJson),
+      revision: wire.field(map, 'revision', wire.integer),
+      legacy_name: wire.fieldOrNull(map, 'legacy_name', wire.string),
+    );
+  }
+
+  /// The JSON object the contract describes.
+  core.Map<core.String, core.Object?> toJson() => {
+    'id': id,
+    'object': object,
+    'name': name,
+    'description': description,
+    'kind': kind,
+    'size': ?size,
+    'weight': ?weight,
+    'count': count,
+    'created_at': wire.writeDateTime(created_at),
+    'updated_at': ?wire.orNull(updated_at, wire.writeDateTime),
+    'homepage': ?homepage,
+    'tags': tags,
+    'moments': ?wire.orNull(
+      moments,
+      (v0) => [for (final e0 in v0) wire.orNull(e0, wire.writeDateTime)],
+    ),
+    'labels': ?labels,
+    'by_kind': ?by_kind,
+    'positions': ?wire.orNull(
+      positions,
+      (v0) => {
+        for (final core.MapEntry(key: k0, value: e0) in v0.entries)
+          k0: e0.toJson(),
+      },
+    ),
+    'extra': ?extra,
+    'area': ?area?.toJson(),
+    'shape': ?shape?.toJson(),
+    'dimensions': ?dimensions?.toJson(),
+    'mode': ?mode,
+    'value': ?value?.toJson(),
+    'revision': revision,
+    'legacy_name': ?legacy_name,
+  };
+
+  @core.override
+  core.bool operator ==(core.Object other) =>
+      core.identical(this, other) ||
+      (other is Widget &&
+          other.id == id &&
+          other.name == name &&
+          other.description == description &&
+          other.kind == kind &&
+          other.size == size &&
+          other.weight == weight &&
+          other.count == count &&
+          other.created_at == created_at &&
+          other.updated_at == updated_at &&
+          other.homepage == homepage &&
+          wire.same(other.tags, tags) &&
+          wire.same(other.moments, moments) &&
+          wire.same(other.labels, labels) &&
+          wire.same(other.by_kind, by_kind) &&
+          wire.same(other.positions, positions) &&
+          other.extra == extra &&
+          other.area == area &&
+          other.shape == shape &&
+          other.dimensions == dimensions &&
+          other.mode == mode &&
+          other.value == value &&
+          other.revision == revision &&
+          other.legacy_name == legacy_name);
+
+  @core.override
+  core.int get hashCode => core.Object.hashAll([
+    id,
+    name,
+    description,
+    kind,
+    size,
+    weight,
+    count,
+    created_at,
+    updated_at,
+    homepage,
+    wire.hashOf(tags),
+    wire.hashOf(moments),
+    wire.hashOf(labels),
+    wire.hashOf(by_kind),
+    wire.hashOf(positions),
+    extra,
+    area,
+    shape,
+    dimensions,
+    mode,
+    value,
+    revision,
+    legacy_name,
+  ]);
+}

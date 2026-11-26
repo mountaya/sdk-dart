@@ -1,0 +1,110 @@
+# The public API of mountaya_navigation_flutter, printed from the analyzer by tool/api_baseline.dart.
+# Never edit it: after a deliberate change, `mise run api:update` rewrites it, and a
+# break needs the version bump SPEC.md section 10 names.
+
+library package:mountaya_navigation_flutter/mountaya_navigation_flutter.dart
+  final class DeviceLocationSource extends LocationSource
+    constructor DeviceLocationSource({LocationRate rate = LocationRate.navigation, bool backgroundUpdates = false, void Function(Object)? onError})
+    field LocationRate rate
+    field bool backgroundUpdates
+    getter LocationStanding? get standing
+    method Future<LocationStanding> recheckPermission()
+    method Stream<LocationStanding?> subscribe()
+    method void close()
+    method void start(void Function(List<double>) deliver)
+    method void stop()
+  final class DeviceNavigationEngine<Request> implements NavigationEngine<Request>
+    constructor DeviceNavigationEngine<Request>({required Future<NavigationRoute> Function(Request, AbortSignal) route, LocationSource location = const InertLocationSource(), NavigationVoice voice = const InertNavigationVoice()})
+    getter NavigationState get state
+    method Stream<NavigationState> subscribe()
+    method void close()
+    method void reroute(Request request)
+    method void setPosition(List<double> position)
+    method void start(Request request)
+    method void stop()
+  final class InertLocationSource extends LocationSource
+    constructor InertLocationSource()
+    method void start(void Function(List<double>) deliver)
+    method void stop()
+  final class InertNavigationVoice implements NavigationVoice
+    constructor InertNavigationVoice()
+    method void hush()
+    method void say(NavigationInstruction instruction)
+  enum LocationAccuracy
+    value full
+    value reduced
+  enum LocationAuthorization
+    value always
+    value denied
+    value notDetermined
+    value restricted
+    value whenInUse
+  final class LocationException implements Exception
+    constructor LocationException(LocationExceptionKind kind, {String? detail})
+    field LocationExceptionKind kind
+    field String? detail
+    getter String get message
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  extension type LocationExceptionKind(String value)
+    field String value
+    static field LocationExceptionKind audioUndeclared
+    static field LocationExceptionKind backgroundUndeclared
+    static field LocationExceptionKind noProvider
+    static field LocationExceptionKind permissionRevoked
+    static field LocationExceptionKind platformFailed
+    static field LocationExceptionKind providerDisabled
+  enum LocationRate
+    value navigation
+    value walking
+  abstract class LocationSource
+    constructor LocationSource()
+    constructor LocationSource.fromStream(Stream<List<double>> positions, {void Function(Object)? onError})
+    method void follow(FollowedRoute? route)
+    method void start(void Function(List<double>) deliver)
+    method void stop()
+  final class LocationStanding
+    constructor LocationStanding({required LocationAuthorization authorization, required LocationAccuracy accuracy})
+    field LocationAccuracy accuracy
+    field LocationAuthorization authorization
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  extension NavigationEngineValueListenable<Request> on NavigationEngine<Request>
+    method ValueListenable<NavigationState> asValueListenable()
+  final class NavigationListenable extends ChangeNotifier implements ValueListenable<NavigationState>
+    constructor NavigationListenable(NavigationEngine<Object?> engine)
+    field NavigationEngine<Object?> engine
+    getter NavigationState get value
+    method void addListener(void Function() listener)
+    method void dispose()
+    method void removeListener(void Function() listener)
+  abstract interface class NavigationVoice
+    constructor NavigationVoice()
+    method void hush()
+    method void say(NavigationInstruction instruction)
+  final class ReplayLocationSource extends LocationSource
+    constructor ReplayLocationSource({required double metersPerSecond, Duration interval = const Duration(seconds: 1)})
+    method String toString()
+    method void follow(FollowedRoute? route)
+    method void start(void Function(List<double>) deliver)
+    method void stop()
+  final class SpeechException implements Exception
+    constructor SpeechException(SpeechExceptionKind kind, {String? detail})
+    field SpeechExceptionKind kind
+    field String? detail
+    getter String get message
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  extension type SpeechExceptionKind(String value)
+    field String value
+    static field SpeechExceptionKind audioRefused
+    static field SpeechExceptionKind engineUnavailable
+  final class SpeechNavigationVoice implements NavigationVoice
+    constructor SpeechNavigationVoice({required String? Function(NavigationInstruction) words, required String language, String? fallbackLanguage, void Function(Object)? onError})
+    method Future<void> close()
+    method Future<void> prepare()
+    method void hush()
+    method void say(NavigationInstruction instruction)

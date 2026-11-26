@@ -1,0 +1,33 @@
+# Trail's session server (the contract's sdk/trail.yaml, step trail.session): a Dart program on
+# the VM that reads your publishable and secret keys from the shell and answers the app's
+# `POST /session` with the session `postSession` mints, so search works on a device while the
+# secret key stays on your machine. `mise run trail:session` runs it. It takes the core and the
+# admin unit by path, the one place a session is minted, and the app never takes the admin unit.
+# MIT-licensed (examples/LICENSE). Never published.
+name: mountaya_trail_session
+description: Trail's session server, which mints the app's sessions with your secret key.
+publish_to: none
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  mountaya_admin:
+    path: ../../packages/mountaya_admin
+  mountaya_client:
+    path: ../../packages/mountaya_client
+
+dev_dependencies:
+  # The tests answer the client through package:http's MockClient, with no network and no key.
+  http: ^1.6.0
+  lints: ^6.1.0
+  test: ^1.29.0
+
+# The packages pin each other exactly, as published versions. Outside the workspace those versions
+# are not on pub.dev yet, so each is taken from its directory instead. A server of your own names
+# the published versions and needs no override.
+dependency_overrides:
+  mountaya_admin:
+    path: ../../packages/mountaya_admin
+  mountaya_client:
+    path: ../../packages/mountaya_client

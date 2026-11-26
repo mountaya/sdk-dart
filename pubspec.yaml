@@ -1,0 +1,18 @@
+# The workspace: one resolution and one pubspec.lock for every member (SPEC.md section 2). Nothing
+# here is published; each member under `workspace:` is a package of its own with its own floors.
+name: mountaya_workspace
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+workspace:
+  - packages/mountaya_client
+  - packages/mountaya_geo
+  - packages/mountaya_admin
+  - packages/mountaya_navigation_flutter
+  - packages/mountaya_elements_flutter
+  - tool
+
+dev_dependencies:
+  lints: ^6.1.0

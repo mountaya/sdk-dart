@@ -1,0 +1,111 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `dart run tool/generate.dart` from `sdk/model.json` of
+// mountaya/schemas, contract v0.0.0-golden, model digest
+// 0000000000000000000000000000000000000000000000000000000000000000.
+// Every name is the contract's, verbatim, its casing included, but an
+// enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
+// a wrong shape is a defect in the contract's description, fixed there and
+// printed again.
+
+// ignore_for_file: non_constant_identifier_names, unintended_html_in_doc_comment
+
+import 'dart:core' as core;
+
+import '../wire.dart' as wire;
+import 'widget_kind.dart';
+
+/// What a widget is created from.
+final class WidgetCreateParams {
+  /// Creates a `WidgetCreateParams` from the properties it is given.
+  ///
+  /// `description` is a setter, assigned in a cascade after the type is built.
+  WidgetCreateParams({
+    required this.name,
+    required this.kind,
+    this.tags,
+    this.secret,
+    this.visible,
+  });
+
+  /// The widget's name.
+  final core.String name;
+
+  /// What it is.
+  final WidgetKind kind;
+
+  /// Free text.
+  ///
+  /// It has three states. Left unassigned, it is not sent, and a value already
+  /// stored is left as it is. Assigned a value, it is sent. Assigned `null`, it
+  /// is sent as `null`, which clears a stored value. It is a setter, written in
+  /// a cascade after the type is built.
+  core.String? get description => _description?.value;
+
+  /// Assigns `description`, `null` included, which is then sent.
+  set description(core.String? value) =>
+      _description = wire.Assigned<core.String?>(value);
+
+  wire.Assigned<core.String?>? _description;
+
+  /// Its tags.
+  final core.List<core.String>? tags;
+
+  /// A secret the server keeps.
+  ///
+  /// A request sends it, and the server never answers it.
+  final core.String? secret;
+
+  /// Whether it is shown.
+  ///
+  /// Left out, the server applies the default the contract states.
+  final core.bool? visible;
+
+  /// Reads a `WidgetCreateParams` from the JSON object the contract describes,
+  /// ignoring every key it does not declare.
+  static WidgetCreateParams fromJson(core.Object? json) {
+    final map = wire.object(json);
+    final result = WidgetCreateParams(
+      name: wire.field(map, 'name', wire.string),
+      kind: wire.field(map, 'kind', WidgetKind.fromJson),
+      tags: wire.fieldOrNull(map, 'tags', wire.listOf(wire.string)),
+      secret: wire.fieldOrNull(map, 'secret', wire.string),
+      visible: wire.fieldOrNull(map, 'visible', wire.boolean),
+    );
+    if (map.containsKey('description')) {
+      result.description = wire.fieldOrNull(map, 'description', wire.string);
+    }
+    return result;
+  }
+
+  /// The JSON object the contract describes.
+  core.Map<core.String, core.Object?> toJson() => {
+    'name': name,
+    'kind': kind,
+    if (_description case final assigned?) 'description': assigned.value,
+    'tags': ?tags,
+    'secret': ?secret,
+    'visible': ?visible,
+  };
+
+  @core.override
+  core.bool operator ==(core.Object other) =>
+      core.identical(this, other) ||
+      (other is WidgetCreateParams &&
+          other.name == name &&
+          other.kind == kind &&
+          other._description == _description &&
+          wire.same(other.tags, tags) &&
+          other.secret == secret &&
+          other.visible == visible);
+
+  @core.override
+  core.int get hashCode => core.Object.hashAll([
+    name,
+    kind,
+    _description,
+    wire.hashOf(tags),
+    secret,
+    visible,
+  ]);
+}

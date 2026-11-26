@@ -1,0 +1,2408 @@
+# The public API of mountaya_geo, printed from the analyzer by tool/api_baseline.dart.
+# Never edit it: after a deliberate change, `mise run api:update` rewrites it, and a
+# break needs the version bump SPEC.md section 10 names.
+
+library package:mountaya_geo/mountaya_geo.dart
+  final class AltitudeRange
+    constructor AltitudeRange({required double min, required double max})
+    field double max
+    field double min
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class AmenityFilter
+    constructor AmenityFilter({required List<WaypointAmenity> available, required List<ItineraryWaypointRow> shown})
+    field List<ItineraryWaypointRow> shown
+    field List<WaypointAmenity> available
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class AmenityStack
+    constructor AmenityStack({required CurvePin pin, required List<WaypointAmenity> shown, required int counted, required List<WaypointAmenity> named})
+    field CurvePin pin
+    field List<WaypointAmenity> named
+    field List<WaypointAmenity> shown
+    field int counted
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  enum AngleUnit
+    field String id
+    value degree
+    value radian
+  enum AspectCardinal
+    field String id
+    value east
+    value north
+    value northEast
+    value northWest
+    value south
+    value southEast
+    value southWest
+    value west
+  final class AxisLabelBox
+    constructor AxisLabelBox({required String key, required double left, required double right})
+    field String key
+    field double left
+    field double right
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  enum BadgeSurface
+    value cell
+    value labelled
+    value stack
+  final class CameraPose
+    constructor CameraPose({required List<double> center, required double zoom, required double pitch, required double bearing})
+    field List<double> center
+    field double bearing
+    field double pitch
+    field double zoom
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  typedef CategoryOverlays = CategoryOverlays
+  final class Climb
+    constructor Climb({required double startKm, required double endKm, required double peakElevation, required double avgGradePercent, required ClimbCategory category})
+    field ClimbCategory category
+    field double avgGradePercent
+    field double endKm
+    field double peakElevation
+    field double startKm
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  enum ClimbCategory
+    field String id
+    field double minimumScore
+    value category1
+    value category2
+    value category3
+    value category4
+    value horsCategorie
+  final class CurveColor implements ProfileSpan<CurveColor>
+    constructor CurveColor({required double from, required double to, required String color})
+    field String color
+    field double from
+    field double to
+    getter int get hashCode
+    method CurveColor spanning(double from, double to)
+    method String toString()
+    method bool ==(Object other)
+  final class CurveCutoff
+    constructor CurveCutoff({required String key, required ProfilePlace place, required double distance, required double x, required DateTime cutoffAt})
+    field DateTime cutoffAt
+    field ProfilePlace place
+    field String key
+    field double distance
+    field double x
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class CurveDivider
+    constructor CurveDivider({required String key, required ProfilePlace place, required double distance, required double x, required double? y})
+    field ProfilePlace place
+    field String key
+    field double distance
+    field double x
+    field double? y
+    getter String get name
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class CurvePin
+    constructor CurvePin({required String key, required ProfilePlace place, required double distance, required double x, required double y, required double altitude})
+    field ProfilePlace place
+    field String key
+    field double altitude
+    field double distance
+    field double x
+    field double y
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class CurvePlacement
+    constructor CurvePlacement({required List<CurvePin> pins, required List<CurveDivider> dividers, required List<CurveCutoff> cutoffs})
+    field List<CurveCutoff> cutoffs
+    field List<CurveDivider> dividers
+    field List<CurvePin> pins
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class CurveStop
+    constructor CurveStop({required double offset, required String? color})
+    field String? color
+    field double offset
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  enum DataSizeUnit
+    field String id
+    value bit
+    value byte
+    value kibibyte
+    value kilobit
+    value kilobyte
+    value mebibyte
+    value megabit
+    value megabyte
+  enum DateLength
+    value full
+    value long
+    value medium
+    value short
+  typedef DirectionsResult = DirectionsResult
+  final class DistanceTick
+    constructor DistanceTick({required double value, required double meters, required int fractionDigits})
+    field double meters
+    field double value
+    field int fractionDigits
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class DomainRoundingStep
+    constructor DomainRoundingStep({required double stepMeters, required double? uptoSpanMeters})
+    field double stepMeters
+    field double? uptoSpanMeters
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class DrawingGradient
+    constructor DrawingGradient({required List<double> from, required List<double> to, required List<DrawingGradientStop> stops})
+    field List<DrawingGradientStop> stops
+    field List<double> from
+    field List<double> to
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class DrawingGradientStop
+    constructor DrawingGradientStop({required double offset, required HexColor color})
+    field HexColor color
+    field double offset
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class DrawingPaint
+    constructor DrawingPaint.color(HexColor color)
+    constructor DrawingPaint.linear(DrawingGradient linear)
+    constructor DrawingPaint.token({required String token, double opacity = 1})
+    field DrawingGradient? linear
+    field HexColor? color
+    field String? token
+    field double opacity
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class DrawingShadow
+    constructor DrawingShadow({required double dx, required double dy, required double blur, required HexColor color})
+    field HexColor color
+    field double blur
+    field double dx
+    field double dy
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class DurationSplit
+    constructor DurationSplit({required int hours, required int minutes})
+    field int hours
+    field int minutes
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  enum DurationUnit
+    field String id
+    value day
+    value hour
+    value millisecond
+    value minute
+    value second
+  typedef ElementLayout = ElementLayout
+  typedef ElementTokens = ElementTokens
+  final class ElementsScope
+    field GlyphSet controlGlyphs
+    field GlyphSet markerGlyphs
+    field Language language
+    field Map<String, Object?> words
+    field String locale
+    getter int get hashCode
+    method String toString()
+    method String word(String path)
+    method bool ==(Object other)
+    static field ElementsScope standard
+  final class ElementsScopeStatement
+    constructor ElementsScopeStatement({Language? language, String? locale, WordOverrides? words, GlyphSet? controlGlyphs, GlyphSet? markerGlyphs})
+    field GlyphSet? controlGlyphs
+    field GlyphSet? markerGlyphs
+    field Language? language
+    field String? locale
+    field WordOverrides? words
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class ElevationDomain
+    constructor ElevationDomain({required double min, required double max})
+    field double max
+    field double min
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  extension type ElevationEncoding(String id)
+    constructor ElevationEncoding(String id)
+    field String id
+    static field ElevationEncoding mapbox
+    static field ElevationEncoding terrarium
+  final class ElevationPoint
+    constructor ElevationPoint({required double distance, required double elevation, required List<double> lngLat, required int index})
+    field List<double> lngLat
+    field double distance
+    field double elevation
+    field int index
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class ElevationSeries
+    constructor ElevationSeries({required List<ElevationPoint> points, required double totalDistance, required double? minElevation, required double? maxElevation})
+    field List<ElevationPoint> points
+    field double totalDistance
+    field double? maxElevation
+    field double? minElevation
+    getter bool get hasElevation
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class ElevationSource
+    constructor ElevationSource({required int tileSize, required int zoom, ElevationEncoding? encoding})
+    field ElevationEncoding? encoding
+    field int tileSize
+    field int zoom
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class ElevationTile
+    constructor ElevationTile({required int z, required int x, required int y})
+    field int x
+    field int y
+    field int z
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class EmptyRouteNavigationError extends NavigationError
+    constructor EmptyRouteNavigationError()
+    method String toString()
+  abstract interface class Engine<S>
+    constructor Engine<S>()
+    getter S get state
+    method Stream<S> subscribe()
+    method void close()
+  enum FillRule
+    field String id
+    value evenOdd
+    value nonZero
+  final class FollowedRoute
+    field List<List<double>> line
+    field List<NavigationStep> steps
+    field List<double> measured
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class GeoJsonFeature
+    constructor GeoJsonFeature({required GeoJsonGeometry? geometry, required Map<String, Object?> properties})
+    field GeoJsonGeometry? geometry
+    field Map<String, Object?> properties
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method String toString()
+    method bool ==(Object other)
+  final class GeoJsonFeatureCollection
+    constructor GeoJsonFeatureCollection(List<GeoJsonFeature> features)
+    field List<GeoJsonFeature> features
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method String toString()
+    method bool ==(Object other)
+  typedef GeocodeResult = GeocodeResult
+  final class GeolocateControlEngine implements Engine<GeolocateControlState>
+    constructor GeolocateControlEngine({GeolocateControlTarget? map})
+    getter GeolocateControlState get state
+    method Future<void> locate()
+    method Stream<GeolocateControlState> subscribe()
+    method void close()
+    method void configure(GeolocateControlTarget? map)
+  final class GeolocateControlState
+    constructor GeolocateControlState({bool isBusy = false, bool isBlocked = false, bool isLive = false})
+    field bool isBlocked
+    field bool isBusy
+    field bool isLive
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  abstract interface class GeolocateControlTarget
+    constructor GeolocateControlTarget()
+    method Future<List<double>> locate()
+    method Future<bool> isLocationRefused()
+  final class GlyphDrawing
+    constructor GlyphDrawing({required List<double> viewBox, required List<PaintedShape> shapes, double opacity = 1, DrawingShadow? shadow})
+    field DrawingShadow? shadow
+    field List<PaintedShape> shapes
+    field List<double> viewBox
+    field double opacity
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+    static field Map<String, GlyphDrawing> artwork
+  final class GlyphSet
+    field GlyphSetPaint paint
+    field Map<String, String> markup
+    field String name
+    field double strokeWidth
+    field double viewBox
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+    static field GlyphSet control
+    static field GlyphSet marker
+    static method GlyphSet? chaining(List<GlyphSet> sets)
+    static method GlyphSet? of(String name, GlyphSetPaint paint, {double strokeWidth = 2, double viewBox = 24, required Map<String, String> markup})
+  enum GlyphSetPaint
+    value fill
+    value stroke
+  final class GlyphShape
+    constructor GlyphShape({required String tag, required Map<String, String> attributes})
+    field Map<String, String> attributes
+    field String tag
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class GuidancePlan
+    constructor GuidancePlan({required List<GuidanceStep> steps})
+    field List<GuidanceStep> steps
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class GuidancePrompt
+    constructor GuidancePrompt({required int id, required NavigationInstruction instruction, required double meters})
+    field NavigationInstruction instruction
+    field double meters
+    field int id
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class GuidanceStep
+    constructor GuidanceStep({required double meters, required NavigationInstruction instruction, required List<GuidancePrompt> prompts})
+    field List<GuidancePrompt> prompts
+    field NavigationInstruction instruction
+    field double meters
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class HexColor
+    constructor HexColor({required String hex, double opacity = 1})
+    field String hex
+    field double opacity
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class HighlightPart
+    constructor HighlightPart({required String text, required bool match})
+    field String text
+    field bool match
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class HighlightRange
+    constructor HighlightRange({required int start, required int end})
+    field int end
+    field int start
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class HoveredItinerary
+    constructor HoveredItinerary({String? segmentId, String? waypointId})
+    field String? segmentId
+    field String? waypointId
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class InfoBand<T>
+    constructor InfoBand<T>({required double startKm, required double endKm, required T value})
+    field T value
+    field double endKm
+    field double startKm
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class InfoRange<T>
+    constructor InfoRange<T>({required int fromIndex, required int toIndex, required T value})
+    field T value
+    field int fromIndex
+    field int toIndex
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  typedef IsochronesResult = IsochronesResult
+  final class ItineraryLeg
+    constructor ItineraryLeg({required String id, required String name, List<String> memberIds = const [], String? color, GeoJsonGeometry? geometry, double? sectionDistance, int? sectionAscent, int? sectionDescent, double? duration, int? altitudeMin, int? altitudeMax})
+    field GeoJsonGeometry? geometry
+    field List<String> memberIds
+    field String id
+    field String name
+    field String? color
+    field double? duration
+    field double? sectionDistance
+    field int? altitudeMax
+    field int? altitudeMin
+    field int? sectionAscent
+    field int? sectionDescent
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class ItineraryPaint
+    field List<double> casingWidthStops
+    field List<double> dashArray
+    field List<double> lineWidthStops
+    field String casingColor
+    field double casingOpacity
+    field double dashedOpacity
+    getter int get hashCode
+    method ItineraryPaint copyWith({String? casingColor, double? casingOpacity, List<double>? casingWidthStops, List<double>? dashArray, double? dashedOpacity, List<double>? lineWidthStops})
+    method String toString()
+    method bool ==(Object other)
+  final class ItineraryPlace
+    constructor ItineraryPlace({required String id, required List<double> lngLat, String? name, String? color, WaypointIcon? glyph, WaypointDetails? details})
+    field List<double> lngLat
+    field String id
+    field String? color
+    field String? name
+    field WaypointDetails? details
+    field WaypointIcon? glyph
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  abstract base class ItineraryResource
+    constructor ItineraryResource()
+  final class ItineraryResourceCache
+    constructor ItineraryResourceCache(Future<ItineraryWithDetails> Function(String, ReadSurface?) _source)
+    method void invalidate([String? itineraryId])
+    static field int capacity
+  final class ItineraryResourceEngine implements Engine<ItineraryResource>
+    constructor ItineraryResourceEngine(ItineraryResourceCache cache, {String? itineraryId, ReadSurface? surface})
+    getter ItineraryResource get state
+    method Stream<ItineraryResource> subscribe()
+    method void close()
+    method void configure(ItineraryResourceCache cache, String? itineraryId, {ReadSurface? surface})
+  final class ItineraryResourceFailed extends ItineraryResource
+    constructor ItineraryResourceFailed(Object cause)
+    field Object cause
+    method String toString()
+  final class ItineraryResourceIdle extends ItineraryResource
+    constructor ItineraryResourceIdle()
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class ItineraryResourceResolved extends ItineraryResource
+    constructor ItineraryResourceResolved(ResolvedItinerary itinerary)
+    field ResolvedItinerary itinerary
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class ItineraryResourceResolving extends ItineraryResource
+    constructor ItineraryResourceResolving()
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class ItinerarySegmentRow implements ProfileSpan<ItinerarySegmentRow>
+    constructor ItinerarySegmentRow({required String key, required String id, required String name, required int index, required double from, required double to, required ItinerarySegmentRowMetrics metrics, List<String> memberIds = const [], String? color})
+    field ItinerarySegmentRowMetrics metrics
+    field List<String> memberIds
+    field String id
+    field String key
+    field String name
+    field String? color
+    field double from
+    field double to
+    field int index
+    getter int get hashCode
+    method ItinerarySegmentRow spanning(double from, double to)
+    method String toString()
+    method bool ==(Object other)
+  final class ItinerarySegmentRowMetrics
+    constructor ItinerarySegmentRowMetrics({double? distance, double? sectionDistance, double? ascent, double? descent, double? sectionAscent, double? sectionDescent, double? altitudeMin, double? altitudeMax, double? duration, TrailDifficultyType? difficulty})
+    field TrailDifficultyType? difficulty
+    field double? altitudeMax
+    field double? altitudeMin
+    field double? ascent
+    field double? descent
+    field double? distance
+    field double? duration
+    field double? sectionAscent
+    field double? sectionDescent
+    field double? sectionDistance
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  typedef ItinerarySource = Future<ItineraryWithDetails> Function(String, ReadSurface?)
+  final class ItineraryStroke
+    constructor ItineraryStroke.casing()
+    constructor ItineraryStroke.dashed(Object color)
+    constructor ItineraryStroke.line(Object color)
+    field ItineraryStrokeKind kind
+    field Object? color
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  enum ItineraryStrokeKind
+    value casing
+    value dashed
+    value line
+  final class ItineraryWaypointRow implements ProfileSpan<ItineraryWaypointRow>
+    constructor ItineraryWaypointRow({required String key, required ProfilePlace place, required int index, required double from, required double to, required ItineraryWaypointRowMetrics metrics})
+    field ItineraryWaypointRowMetrics metrics
+    field ProfilePlace place
+    field String key
+    field double from
+    field double to
+    field int index
+    getter int get hashCode
+    method ItineraryWaypointRow spanning(double from, double to)
+    method String toString()
+    method bool ==(Object other)
+  final class ItineraryWaypointRowMetrics
+    constructor ItineraryWaypointRowMetrics({required double distance, double? sectionDistance, double? ascent, double? descent, double? sectionAscent, double? sectionDescent, double? altitude})
+    field double distance
+    field double? altitude
+    field double? ascent
+    field double? descent
+    field double? sectionAscent
+    field double? sectionDescent
+    field double? sectionDistance
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  enum LayerRank
+    field int rank
+    value chrome
+    value hillshade
+    value itineraryDirection
+    value itineraryFocus
+    value itineraryLine
+    value itineraryPoint
+    value itineraryRestriction
+    value overlay
+    value poi
+    value streetviewCorridor
+    value streetviewCoverage
+    value zone
+  typedef Layers = Layers
+  final class LayersPanelCategory
+    constructor LayersPanelCategory({required String slug, required String name})
+    field String name
+    field String slug
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  enum LayersPanelChoice
+    field String id
+    value enrichment
+    value overlay
+    value terrain
+    value time
+  final class LayersPanelHeading
+    constructor LayersPanelHeading.word(String word)
+    field String word
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  enum LayersPanelMark
+    field String id
+    value lock
+    value tick
+  final class LayersPanelPress
+    constructor LayersPanelPress.command({required LayersPanelChoice choice, required String slug})
+    constructor LayersPanelPress.locked(String slug)
+    field LayersPanelChoice? choice
+    field String slug
+    getter bool get isLocked
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class LayersPanelRow
+    constructor LayersPanelRow({required String slug, required String label, required bool isChecked, LayersPanelMark? mark})
+    field LayersPanelMark? mark
+    field String label
+    field String slug
+    field bool isChecked
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class LayersPanelSection
+    constructor LayersPanelSection({required LayersPanelHeading heading, required LayersPanelChoice choice, required List<LayersPanelRow> rows, String? category, List<LayersPanelCategory> categories = const []})
+    field LayersPanelChoice choice
+    field LayersPanelHeading heading
+    field List<LayersPanelCategory> categories
+    field List<LayersPanelRow> rows
+    field String? category
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class LayersSelection
+    constructor LayersSelection({Layers? catalogue, String? terrain, String? overlay, List<String> enrichments = const [], DateTime? instant, Object? refusal})
+    field DateTime? instant
+    field Layers? catalogue
+    field List<String> enrichments
+    field Object? refusal
+    field String? overlay
+    field String? terrain
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class LayersSelectionEngine implements Engine<LayersSelection>
+    constructor LayersSelectionEngine({LayersSelectionTarget? map})
+    getter LayersSelection get state
+    method Stream<LayersSelection> subscribe()
+    method void close()
+    method void configure(LayersSelectionTarget? map)
+    method void setInstant(DateTime? instant)
+    method void setOverlay(String? slug)
+    method void setTerrain(String slug)
+    method void toggleEnrichment(String slug)
+  abstract interface class LayersSelectionTarget
+    constructor LayersSelectionTarget()
+    getter String? get terrain
+    method Future<Layers> loadLayers()
+    method Future<void> addEnrichment(String slug)
+    method Future<void> clearOverlay()
+    method Future<void> removeEnrichment(String slug)
+    method Future<void> setInstant(DateTime? instant)
+    method Future<void> setOverlay(String slug)
+    method Future<void> setTerrain([String? slug])
+  enum LengthUnit
+    field String id
+    value centimeter
+    value foot
+    value inch
+    value kilometer
+    value meter
+    value mile
+  enum LineCap
+    field String id
+    value butt
+    value round
+    value square
+  enum LineJoin
+    field String id
+    value arcs
+    value bevel
+    value miter
+    value miterClip
+    value round
+  final class LineLayerStyle
+    constructor LineLayerStyle({required Map<String, Object?> layout, required Map<String, Object?> paint})
+    field Map<String, Object?> layout
+    field Map<String, Object?> paint
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class MapPaint
+    field ItineraryPaint itinerary
+    field Map<String, int> layerRanks
+    field SegmentPaint segments
+    getter int get hashCode
+    method MapPaint copyWith({ItineraryPaint? itinerary, Map<String, int>? layerRanks, SegmentPaint? segments})
+    method String toString()
+    method bool ==(Object other)
+    static field MapPaint standard
+  final class MapViewport
+    constructor MapViewport({required List<double> center, required double zoom})
+    field List<double> center
+    field double zoom
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  typedef MatrixInput = MatrixInput
+  typedef MatrixResult = MatrixResult
+  abstract interface class NavigationEngine<Request> implements Engine<NavigationState>
+    constructor NavigationEngine<Request>()
+    getter NavigationState get state
+    method Stream<NavigationState> subscribe()
+    method void close()
+    method void reroute(Request request)
+    method void setPosition(List<double> position)
+    method void start(Request request)
+    method void stop()
+  abstract final class NavigationError
+  final class NavigationInstruction
+    field NavigationInstructionKey key
+    field String? name
+    field int? exit
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  enum NavigationInstructionArgument
+    field String id
+    value exit
+    value name
+  enum NavigationInstructionKey
+    field List<NavigationInstructionArgument> arguments
+    field String id
+    value continuePlain
+    value continue_
+    value depart
+    value departPlain
+    value enterRoundabout
+    value enterRoundaboutPlain
+    value exitRoundabout
+    value exitRoundaboutPlain
+    value goal
+    value goalPlain
+    value keepLeft
+    value keepLeftPlain
+    value keepRight
+    value keepRightPlain
+    value roundaboutExit
+    value roundaboutExitPlain
+    value sharpLeft
+    value sharpLeftPlain
+    value sharpRight
+    value sharpRightPlain
+    value slightLeft
+    value slightLeftPlain
+    value slightRight
+    value slightRightPlain
+    value turnLeft
+    value turnLeftPlain
+    value turnRight
+    value turnRightPlain
+    value unknown
+    value unknownPlain
+    value uturn
+    value uturnPlain
+    value waypoint
+    value waypointPlain
+  final class NavigationProgress
+    constructor NavigationProgress({required double along, required int step, required int? next, required NavigationRemainder toManeuver, required NavigationRemainder toArrival})
+    field NavigationRemainder toArrival
+    field NavigationRemainder toManeuver
+    field double along
+    field int step
+    field int? next
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class NavigationRemainder
+    constructor NavigationRemainder({required double distance, required double? duration})
+    field double distance
+    field double? duration
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class NavigationRoute
+    constructor NavigationRoute({required List<List<double>> line, List<NavigationStep> steps = const [], double? duration})
+    field List<List<double>> line
+    field List<NavigationStep> steps
+    field double? duration
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  typedef NavigationRouteSource<in Request> = Future<NavigationRoute> Function(Request, AbortSignal)
+  final class NavigationState
+    constructor NavigationState({required NavigationStatus status, FollowedRoute? route, NavigationProgress? progress, NavigationError? error})
+    field FollowedRoute? route
+    field NavigationError? error
+    field NavigationProgress? progress
+    field NavigationStatus status
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+    static field NavigationState idle
+  enum NavigationStatus
+    field String id
+    value arrived
+    value failed
+    value idle
+    value navigating
+    value offRoute
+    value rerouting
+    value routing
+  final class NavigationStep
+    constructor NavigationStep({required int fromIndex, required int toIndex, required ManeuverType maneuver, String? name, double? distance, double? duration, int? exitNumber})
+    field ManeuverType maneuver
+    field String? name
+    field double? distance
+    field double? duration
+    field int fromIndex
+    field int toIndex
+    field int? exitNumber
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class NavigationStepsReading
+    constructor NavigationStepsReading({required bool refused, required List<NavigationStep> steps})
+    field List<NavigationStep> steps
+    field bool refused
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  enum OrganizationRead
+    value answered
+    value failed
+    value noKey
+    value timedOut
+    value waiting
+  enum OverlayKind
+    value classic
+    value enrichment
+  final class PaintedShape
+    constructor PaintedShape({required String markup, DrawingPaint? fill, DrawingPaint? stroke, double? strokeWidth})
+    field DrawingPaint? fill
+    field DrawingPaint? stroke
+    field String markup
+    field double? strokeWidth
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class PanelLayout
+    constructor PanelLayout({required double? width, required bool fills, required double maxHeight, required double pictureHeight})
+    field bool fills
+    field double maxHeight
+    field double pictureHeight
+    field double? width
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class PixelPadding
+    constructor PixelPadding({required double top, required double right, required double bottom, required double left})
+    constructor PixelPadding.all(double pixels)
+    field double bottom
+    field double left
+    field double right
+    field double top
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class PlacedSpan<S extends ProfileSpan<S>>
+    constructor PlacedSpan<S>({required S span, required int index, required double from, required double to, required double start, required double end})
+    field S span
+    field double end
+    field double from
+    field double start
+    field double to
+    field int index
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class PlacedWaypoint
+    constructor PlacedWaypoint({required String key, required ProfileWaypoint waypoint, required double distance})
+    field ProfileWaypoint waypoint
+    field String key
+    field double distance
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class PlotClose extends PlotCommand
+    constructor PlotClose()
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  abstract base class PlotCommand
+    constructor PlotCommand()
+  final class PlotLine extends PlotCommand
+    constructor PlotLine(PlotPoint point)
+    field PlotPoint point
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class PlotMove extends PlotCommand
+    constructor PlotMove(PlotPoint point)
+    field PlotPoint point
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class PlotPoint
+    constructor PlotPoint({required double x, required double y})
+    field double x
+    field double y
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class PoiPanelGroup
+    constructor PoiPanelGroup({required String id, required String label, required List<String> keys, String? glyph})
+    field List<String> keys
+    field String id
+    field String label
+    field String? glyph
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class PoiPanelRow
+    constructor PoiPanelRow({required String id, required String label, required List<String> keys, required bool isVisible, String? glyph})
+    field List<String> keys
+    field String id
+    field String label
+    field String? glyph
+    field bool isVisible
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class PoiPanelRows
+    constructor PoiPanelRows({required List<PoiPanelRow> rows, required bool isAnyVisible})
+    field List<PoiPanelRow> rows
+    field bool isAnyVisible
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class PoiStyle
+    constructor PoiStyle({required String glyph, required HexColor color})
+    field HexColor color
+    field String glyph
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  typedef PoisResult = PoisResult
+  final class PreferenceChoice
+    constructor PreferenceChoice({required PreferenceField field, required List<PreferenceOption> options})
+    field List<PreferenceOption> options
+    field PreferenceField field
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  enum PreferenceField
+    field String id
+    value language
+    value length
+    value pace
+    value slope
+    value temperature
+  final class PreferenceLabel
+    constructor PreferenceLabel.name(String name)
+    constructor PreferenceLabel.word(String word)
+    field String? name
+    field String? word
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class PreferenceOption
+    constructor PreferenceOption({required PreferenceValue value, required PreferenceLabel label, required bool isChecked})
+    field PreferenceLabel label
+    field PreferenceValue value
+    field bool isChecked
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class PreferencePress
+    constructor PreferencePress({required UnitPreferences next, Language? relabel})
+    field Language? relabel
+    field UnitPreferences next
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class PreferenceValue
+    constructor PreferenceValue({required PreferenceField field, required String id})
+    field PreferenceField field
+    field String id
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  enum ProfileAnchor
+    field String id
+    value route
+    value seaLevel
+    value window
+  final class ProfileCharacteristics
+    constructor ProfileCharacteristics({required double? distance, required double? duration, required bool durationPartial, required int? ascent, required int? descent, required int? altitudeMin, required int? altitudeMax, required double? slopeMin, required double? slopeMax, required int? stopDuration, required TrailDifficultyType? trailDifficultyMin, required TrailDifficultyType? trailDifficultyMax})
+    field TrailDifficultyType? trailDifficultyMax
+    field TrailDifficultyType? trailDifficultyMin
+    field bool durationPartial
+    field double? distance
+    field double? duration
+    field double? slopeMax
+    field double? slopeMin
+    field int? altitudeMax
+    field int? altitudeMin
+    field int? ascent
+    field int? descent
+    field int? stopDuration
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class ProfileClass implements ProfileSpan<ProfileClass>
+    constructor ProfileClass({required double from, required double to, required String color, required String label})
+    field String color
+    field String label
+    field double from
+    field double to
+    getter int get hashCode
+    method ProfileClass spanning(double from, double to)
+    method String toString()
+    method bool ==(Object other)
+  final class ProfilePlace
+    constructor ProfilePlace({required ProfileWaypoint placement, String? name, String? color, WaypointIcon? glyph, bool? divides, bool isPinned = true, ItinerarySegmentRowMetrics? metrics, WaypointDetails? details})
+    constructor ProfilePlace.of(ItineraryPlace place)
+    field ItinerarySegmentRowMetrics? metrics
+    field ProfileWaypoint placement
+    field String? color
+    field String? name
+    field WaypointDetails? details
+    field WaypointIcon? glyph
+    field bool isPinned
+    field bool? divides
+    getter String get id
+    getter bool get dividesRoute
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class ProfileRange implements ProfileSpan<ProfileRange>
+    constructor ProfileRange({required double from, required double to})
+    field double from
+    field double to
+    getter int get hashCode
+    method ProfileRange spanning(double from, double to)
+    method String toString()
+    method bool ==(Object other)
+  final class ProfileReadout
+    constructor ProfileReadout({required List<ReadoutCell> cells, required double? grade, required ProfileClass? stretch})
+    field List<ReadoutCell> cells
+    field ProfileClass? stretch
+    field double? grade
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  abstract interface class ProfileSpan<Self extends ProfileSpan<Self>>
+    constructor ProfileSpan<Self>()
+    getter double get from
+    getter double get to
+    method Self spanning(double from, double to)
+  final class ProfileTotals
+    constructor ProfileTotals({required double distance, required double? ascent, required double? descent, required double? elevationMin, required double? elevationMax, required double? gradeMax})
+    field double distance
+    field double? ascent
+    field double? descent
+    field double? elevationMax
+    field double? elevationMin
+    field double? gradeMax
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  abstract base class ProfileWaypoint
+    constructor ProfileWaypoint(String id)
+    field String id
+  final class ProfileWaypointAtDistance extends ProfileWaypoint
+    constructor ProfileWaypointAtDistance({required String id, required double distance})
+    field double distance
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class ProfileWaypointAtPosition extends ProfileWaypoint
+    constructor ProfileWaypointAtPosition({required String id, required List<double> position})
+    field List<double> position
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  enum ProfileWindowPart
+    value end
+    value start
+    value whole
+  enum ProportionUnit
+    field String id
+    value percent
+    value ratio
+  final class ReadoutBand
+    constructor ReadoutBand({required ReadoutMeasure measure, double scale = 1, UnitPace? pace})
+    field ReadoutMeasure measure
+    field UnitPace? pace
+    field double scale
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class ReadoutBandRow extends ReadoutRow
+    constructor ReadoutBandRow({required String overlay, required ReadoutMeasure measure, required UnitPace? pace, required List<double> values, required String? word, required ReadoutInstantRow? time})
+    field List<double> values
+    field ReadoutInstantRow? time
+    field ReadoutMeasure measure
+    field String overlay
+    field String? word
+    field UnitPace? pace
+    getter String get row
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class ReadoutCell
+    constructor ReadoutCell({required ReadoutStat stat, required double value})
+    field ReadoutStat stat
+    field double value
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class ReadoutCoordinatesRow extends ReadoutRow
+    constructor ReadoutCoordinatesRow({required String text, required String copy, String word = 'readout.coordinates'})
+    field String copy
+    field String text
+    field String word
+    getter String get row
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class ReadoutInstantRow extends ReadoutRow
+    constructor ReadoutInstantRow({required DateTime moment, String word = 'readout.overlayTime'})
+    field DateTime moment
+    field String word
+    getter String get row
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  enum ReadoutMeasure
+    field String id
+    value distance
+    value humidity
+    value snowfall
+    value speed
+    value temperature
+  final class ReadoutOverlay
+    constructor ReadoutOverlay({required String slug, required String name, required bool vector})
+    field String name
+    field String slug
+    field bool vector
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class ReadoutPoi
+    constructor ReadoutPoi({required String name, required String category})
+    field String category
+    field String name
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class ReadoutPoiRow extends ReadoutRow
+    constructor ReadoutPoiRow({required String? name, required POICategory? category, required String label})
+    field POICategory? category
+    field String label
+    field String? name
+    getter String get row
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class ReadoutReading
+    constructor ReadoutReading({required ReadoutReadingKind kind, required double value, required String word, String? color, AspectCardinal? cardinal, String? cardinalWord})
+    field AspectCardinal? cardinal
+    field ReadoutReadingKind kind
+    field String word
+    field String? cardinalWord
+    field String? color
+    field double value
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  enum ReadoutReadingKind
+    field String id
+    value altitude
+    value aspect
+    value slope
+  sealed class ReadoutRow
+    constructor ReadoutRow()
+    getter String get row
+  enum ReadoutStat
+    field String id
+    value ascent
+    value descent
+    value distance
+    value elevation
+  final class ReadoutTerrainRow extends ReadoutRow
+    constructor ReadoutTerrainRow(List<ReadoutReading> readings)
+    field List<ReadoutReading> readings
+    getter String get row
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class ReadoutWindow
+    constructor ReadoutWindow({DateTime? start, DateTime? end, required String word})
+    field DateTime? end
+    field DateTime? start
+    field String word
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class ReadoutZone
+    constructor ReadoutZone({required String name, required String description, required ZoneLevel level, int? startAt, int? endAt})
+    field String description
+    field String name
+    field ZoneLevel level
+    field int? endAt
+    field int? startAt
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class ReadoutZoneRow extends ReadoutRow
+    constructor ReadoutZoneRow({required String? name, required String? description, required ZoneLevel level, required String? levelWord, required String color, required ReadoutWindow? window, String word = 'readout.zone'})
+    field ReadoutWindow? window
+    field String color
+    field String word
+    field String? description
+    field String? levelWord
+    field String? name
+    field ZoneLevel level
+    getter String get row
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class ReadoutZoomInRow extends ReadoutRow
+    constructor ReadoutZoomInRow({String word = 'readout.zoomInForDetails'})
+    field String word
+    getter String get row
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class ResolvedCharacteristics
+    constructor ResolvedCharacteristics({double? distance, double? duration, double? ascent, double? descent, double? altitudeMin, double? altitudeMax, double? slopeMin, double? slopeMax, TrailDifficultyType? trailDifficultyMin, TrailDifficultyType? trailDifficultyMax})
+    field TrailDifficultyType? trailDifficultyMax
+    field TrailDifficultyType? trailDifficultyMin
+    field double? altitudeMax
+    field double? altitudeMin
+    field double? ascent
+    field double? descent
+    field double? distance
+    field double? duration
+    field double? slopeMax
+    field double? slopeMin
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class ResolvedItinerary
+    constructor ResolvedItinerary(ItineraryWithDetails itinerary)
+    field GeoJsonGeometry? geometry
+    field List<ItineraryLeg> legs
+    field List<ItineraryPlace> waypoints
+    field ProfileCharacteristics characteristics
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  enum RoadAccessKind
+    field String id
+    value forbidden
+    value localAccess
+    value permit
+    value private
+    value restricted
+    value service
+  final class RouteFailedNavigationError extends NavigationError
+    constructor RouteFailedNavigationError(Object cause, {StackTrace? stackTrace})
+    field Object cause
+    field StackTrace? stackTrace
+    method String toString()
+  final class RouteFollowingEngine<Request> implements NavigationEngine<Request>
+    constructor RouteFollowingEngine<Request>({required Future<NavigationRoute> Function(Request, AbortSignal) route, void Function(NavigationState)? onChanged})
+    getter NavigationState get state
+    method Stream<NavigationState> subscribe()
+    method void close()
+    method void reroute(Request request)
+    method void setPosition(List<double> position)
+    method void start(Request request)
+    method void stop()
+  final class RouteGeometry
+    constructor RouteGeometry({required List<List<double>> line, List<double> elevations = const [], List<int> jumps = const []})
+    field List<List<double>> line
+    field List<double> elevations
+    field List<int> jumps
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class RouteProfilePoint
+    constructor RouteProfilePoint({required double distanceKm, required double elevation})
+    field double distanceKm
+    field double elevation
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class ScriptedAnswerError extends StateError
+    constructor ScriptedAnswerError(String message)
+    method String toString()
+  final class ScriptedNavigationEngine<Request> implements NavigationEngine<Request>
+    constructor ScriptedNavigationEngine<Request>()
+    getter List<ScriptedRouteRequest<Request>> get sent
+    getter NavigationState get state
+    method Stream<NavigationState> subscribe()
+    method void close()
+    method void reroute(Request request)
+    method void setPosition(List<double> position)
+    method void start(Request request)
+    method void stop()
+  final class ScriptedRouteRequest<Request>
+    field Request request
+    getter bool get isAbandoned
+    getter bool get isAnswered
+    method String toString()
+    method void answer(NavigationRoute route)
+    method void fail(Object cause, [StackTrace? stackTrace])
+  final class SearchBranchException implements Exception
+    constructor SearchBranchException(SearchTarget target, {ErrorCode? code, String? message})
+    field ErrorCode? code
+    field SearchTarget target
+    field String? message
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class SearchCollectionPayload extends SearchRowPayload
+    constructor SearchCollectionPayload({required String collectionId, String? name, String? description, bool? isPrivate})
+    field String collectionId
+    field String? description
+    field String? name
+    field bool? isPrivate
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class SearchConfiguration
+    constructor SearchConfiguration({Future<SearchResult> Function(SearchInput, AbortSignal)? fetch, Language? language, SearchLimit? limit, List<SearchTarget> targets = searchSectionOrder, SearchWording wording = const SearchWording(), void Function(Object)? onError})
+    field Future<SearchResult> Function(SearchInput, AbortSignal)? fetch
+    field Language? language
+    field List<SearchTarget> targets
+    field SearchLimit? limit
+    field SearchWording wording
+    field void Function(Object)? onError
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class SearchEngine implements Engine<SearchSnapshot>
+    constructor SearchEngine({SearchConfiguration configuration = const SearchConfiguration(), String query = '', MapViewport? camera, bool isOpen = false, bool isConfined = false, SearchPause pause = SearchPause.standard, Duration refreshPause = searchViewportRefreshPause})
+    getter MapViewport? get camera
+    getter SearchConfiguration get configuration
+    getter SearchSnapshot get state
+    getter String get query
+    getter bool get isConfined
+    getter bool get isOpen
+    method Stream<SearchSnapshot> subscribe()
+    method void close()
+    method void configure(SearchConfiguration configuration)
+    method void retry()
+    method void setCamera(MapViewport? camera)
+    method void setConfined(bool isConfined)
+    method void setOpen(bool isOpen)
+    method void setQuery(String query)
+  typedef SearchFetch = Future<SearchResult> Function(SearchInput, AbortSignal)
+  enum SearchFilter
+    field Set<SearchTarget> targets
+    field String id
+    value all
+    value itineraries
+    value places
+    value zones
+  abstract base class SearchHighlight
+    constructor SearchHighlight()
+  final class SearchItineraryPayload extends SearchRowPayload
+    constructor SearchItineraryPayload({required String itineraryId, List<double>? bounds, List<double>? start})
+    field List<double>? bounds
+    field List<double>? start
+    field String itineraryId
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class SearchLabel
+    constructor SearchLabel({required SearchLabelKind kind, required String value})
+    field SearchLabelKind kind
+    field String value
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  enum SearchLabelKind
+    value highway
+    value placeCategory
+    value poiCategory
+    value sacScale
+    value surface
+  final class SearchLimit
+    field int value
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+    static method SearchLimit? of(int value)
+  final class SearchListState
+    constructor SearchListState({required List<SearchRow> rows, required List<SearchSection> failed, required bool isNothingFound, required bool hasFallbackNote, SearchListStatus? status})
+    field List<SearchRow> rows
+    field List<SearchSection> failed
+    field SearchListStatus? status
+    field bool hasFallbackNote
+    field bool isNothingFound
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class SearchListStatus
+    constructor SearchListStatus.resultCount(int count)
+    field String key
+    field int? count
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+    static field SearchListStatus emptyTitle
+    static field SearchListStatus error
+  final class SearchPause
+    field Duration duration
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+    static field SearchPause standard
+    static method SearchPause? of(Duration duration)
+  final class SearchPick
+    constructor SearchPick({SearchPickCamera? camera, SearchHighlight? mark})
+    field SearchHighlight? mark
+    field SearchPickCamera? camera
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  abstract base class SearchPickCamera
+    constructor SearchPickCamera()
+  final class SearchPickFit extends SearchPickCamera
+    constructor SearchPickFit(List<double> bounds)
+    field List<double> bounds
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class SearchPickFly extends SearchPickCamera
+    constructor SearchPickFly({required List<double> center, required double zoom})
+    field List<double> center
+    field double zoom
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class SearchPlaceHighlight extends SearchHighlight
+    constructor SearchPlaceHighlight(List<double> point)
+    field List<double> point
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class SearchPlacePayload extends SearchRowPayload
+    constructor SearchPlacePayload({required List<double> point, List<double>? bounds})
+    field List<double> point
+    field List<double>? bounds
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class SearchPoiHighlight extends SearchHighlight
+    constructor SearchPoiHighlight({required List<double> point, required POICategory? category})
+    field List<double> point
+    field POICategory? category
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class SearchPoiPayload extends SearchRowPayload
+    constructor SearchPoiPayload({required List<double> point, POICategory? category})
+    field List<double> point
+    field POICategory? category
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class SearchQueryAsk extends SearchQueryChange
+    constructor SearchQueryAsk(String query)
+    field String query
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  sealed class SearchQueryChange
+    constructor SearchQueryChange()
+  final class SearchQueryClear extends SearchQueryChange
+    constructor SearchQueryClear()
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class SearchQueryUnchanged extends SearchQueryChange
+    constructor SearchQueryUnchanged()
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class SearchRow
+    constructor SearchRow({required String id, required String title, required SearchRowPayload payload, List<HighlightRange> matched = const [], SearchRowSecondary? secondary, List<ActivitySlug> activities = const []})
+    field List<ActivitySlug> activities
+    field List<HighlightRange> matched
+    field SearchRowPayload payload
+    field SearchRowSecondary? secondary
+    field String id
+    field String title
+    getter List<HighlightPart> get parts
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class SearchRowCount extends SearchRowSecondary
+    constructor SearchRowCount(int? itineraries)
+    field int? itineraries
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class SearchRowMetric extends SearchRowSecondary
+    constructor SearchRowMetric({double? distance, int? ascent})
+    field double? distance
+    field int? ascent
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  abstract base class SearchRowPayload
+    constructor SearchRowPayload()
+  abstract base class SearchRowSecondary
+    constructor SearchRowSecondary()
+  final class SearchRowText extends SearchRowSecondary
+    constructor SearchRowText(String text)
+    field String text
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class SearchSection
+    constructor SearchSection({required SearchTarget id, required SearchSectionState state, List<SearchRow> rows = const []})
+    field List<SearchRow> rows
+    field SearchSectionState state
+    field SearchTarget id
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class SearchSectionState
+    constructor SearchSectionState.failed(Object failure)
+    field Object? failure
+    field bool isLoading
+    field bool isSettled
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+    static field SearchSectionState loading
+    static field SearchSectionState settled
+  final class SearchSnapshot
+    constructor SearchSnapshot({required String query, bool isSearching = false, bool isSettled = false, bool hasFallenBack = false, List<SearchSection> sections = const []})
+    field List<SearchSection> sections
+    field String query
+    field bool hasFallenBack
+    field bool isSearching
+    field bool isSettled
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class SearchWayHighlight extends SearchHighlight
+    constructor SearchWayHighlight({required List<double> anchor, List<double>? bounds, List<List<double>>? coordinates})
+    field List<List<double>>? coordinates
+    field List<double> anchor
+    field List<double>? bounds
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class SearchWayPayload extends SearchRowPayload
+    constructor SearchWayPayload({required List<double> anchor, List<double>? bounds, List<List<double>>? coordinates})
+    field List<List<double>>? coordinates
+    field List<double> anchor
+    field List<double>? bounds
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class SearchWording
+    constructor SearchWording({UnitPreferences? units, String? Function(SearchLabel) resolveLabel = _noWord})
+    field String? Function(SearchLabel) resolveLabel
+    field UnitPreferences? units
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class SearchZonePayload extends SearchRowPayload
+    constructor SearchZonePayload({required String zoneId, List<double>? point, List<double>? bounds})
+    field List<double>? bounds
+    field List<double>? point
+    field String zoneId
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class SectionChipCell
+    constructor SectionChipCell({required SectionChipStat stat, required double value})
+    field SectionChipStat stat
+    field double value
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  enum SectionChipStat
+    field String id
+    value ascent
+    value descent
+    value distance
+    value grade
+  final class SegmentPaint
+    field List<String> palette
+    field String defaultColor
+    getter int get hashCode
+    method SegmentPaint copyWith({String? defaultColor, List<String>? palette})
+    method String toString()
+    method bool ==(Object other)
+  abstract base class SegmentRowCell
+    constructor SegmentRowCell()
+    getter SegmentTableColumn get column
+  final class SegmentRowCellAltitude extends SegmentRowCell
+    constructor SegmentRowCellAltitude({required AltitudeRange? band, required double? single})
+    field AltitudeRange? band
+    field double? single
+    getter SegmentTableColumn get column
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class SegmentRowCellDifficulty extends SegmentRowCell
+    constructor SegmentRowCellDifficulty(TrailDifficultyType? text)
+    field TrailDifficultyType? text
+    getter SegmentTableColumn get column
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class SegmentRowCellDistance extends SegmentRowCell
+    constructor SegmentRowCellDistance({required double? leg, required double? total})
+    field double? leg
+    field double? total
+    getter SegmentTableColumn get column
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class SegmentRowCellDuration extends SegmentRowCell
+    constructor SegmentRowCellDuration(double? seconds)
+    field double? seconds
+    getter SegmentTableColumn get column
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class SegmentRowCellElevation extends SegmentRowCell
+    constructor SegmentRowCellElevation({required double? ascent, required double? descent, required double? totalAscent})
+    field double? ascent
+    field double? descent
+    field double? totalAscent
+    getter SegmentTableColumn get column
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class SegmentRowCellProfile extends SegmentRowCell
+    constructor SegmentRowCellProfile({required ProfileRange lit, required String? color})
+    field ProfileRange lit
+    field String? color
+    getter SegmentTableColumn get column
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class SegmentRowCellSegment extends SegmentRowCell
+    constructor SegmentRowCellSegment(String name)
+    field String name
+    getter SegmentTableColumn get column
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  enum SegmentTableColumn
+    field String id
+    value altitude
+    value difficulty
+    value distance
+    value duration
+    value elevation
+    value profile
+    value segment
+  final class ShapePaint
+    constructor ShapePaint({required bool isFilled, required bool isStroked, required double strokeWidth, required LineCap lineCap, required LineJoin lineJoin, required double miterLimit, required FillRule fillRule})
+    field FillRule fillRule
+    field LineCap lineCap
+    field LineJoin lineJoin
+    field bool isFilled
+    field bool isStroked
+    field double miterLimit
+    field double strokeWidth
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class SlopeAspect
+    constructor SlopeAspect({required double slope, required double? aspect})
+    field double slope
+    field double? aspect
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class SlopeBucket
+    constructor SlopeBucket({required double from, required String key, required String color})
+    field String color
+    field String key
+    field double from
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class SlopeRampStop
+    constructor SlopeRampStop({required String color, required double degrees})
+    field String color
+    field double degrees
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  enum SlopeUnit
+    field String id
+    value degrees
+    value percentage
+    value ratio
+  enum SpeedUnit
+    field String id
+    value kilometerPerHour
+    value meterPerSecond
+    value milePerHour
+    value minutePerKilometer
+    value minutePerMile
+  final class StatStripCell
+    constructor StatStripCell.difficulty(TrailDifficultyType difficulty)
+    constructor StatStripCell.figure({required StatStripStat stat, required double number})
+    field StatStripStat stat
+    field TrailDifficultyType? difficulty
+    field double? number
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class StatStripCursor
+    constructor StatStripCursor({required double distance, required double elevation, double? grade})
+    field double distance
+    field double elevation
+    field double? grade
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  enum StatStripStat
+    field String id
+    value ascent
+    value descent
+    value difficulty
+    value distance
+    value duration
+    value elevation
+    value grade
+  enum SteepnessClass
+    field String id
+    field double fromDegrees
+    value from25To30
+    value from30To35
+    value from35To40
+    value from40To45
+    value from45
+  typedef SuggestionsResult = SuggestionsResult
+  enum TemperatureUnit
+    field String id
+    value celsius
+    value fahrenheit
+  final class TerrainNeighbours
+    constructor TerrainNeighbours({required double north, required double south, required double east, required double west})
+    field double east
+    field double north
+    field double south
+    field double west
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class TerrainReading
+    constructor TerrainReading({required double elevation, double? slope, double? aspect})
+    field double elevation
+    field double? aspect
+    field double? slope
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  enum ThemeScheme
+    value dark
+    value light
+  final class ThemeToken<Value>
+    constructor ThemeToken<Value>({required Value light, Value? dark})
+    field Value light
+    field Value? dark
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  typedef TileLayer = TileLayer
+  typedef TileSource = TileSource
+  enum TimeLength
+    value medium
+    value short
+  final class TimeSliderReadout
+    constructor TimeSliderReadout({required DateTime? instant, required String word, int? count})
+    field DateTime? instant
+    field String word
+    field int? count
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class TimeSliderRelease
+    constructor TimeSliderRelease({required DateTime? pin})
+    field DateTime? pin
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class TimeSliderTick
+    constructor TimeSliderTick({required int value, String? word})
+    field String? word
+    field int value
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class TimeSliderWindow
+    field DateTime? start
+    field int maxValue
+    field int nowValue
+    getter int get hashCode
+    method DateTime? dateAt(int value)
+    method String toString()
+    method bool ==(Object other)
+    method int valueAt(DateTime? instant)
+  final class TimestampedSource
+    constructor TimestampedSource({required String sourceId, required List<String> tiles})
+    field List<String> tiles
+    field String sourceId
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  typedef UnitLength = UnitLength
+  typedef UnitPace = UnitPace
+  final class UnitPreferences
+    constructor UnitPreferences({required String language, UnitLength length = UnitLength.metric, UnitPace pace = UnitPace.perTime, UnitSlope slope = UnitSlope.degrees, UnitTemperature temperature = UnitTemperature.celsius})
+    field String language
+    field UnitLength length
+    field UnitPace pace
+    field UnitSlope slope
+    field UnitTemperature temperature
+    getter int get hashCode
+    method String toString()
+    method UnitPreferences copyWith({String? language, UnitLength? length, UnitPace? pace, UnitSlope? slope, UnitTemperature? temperature})
+    method bool ==(Object other)
+  typedef UnitSlope = UnitSlope
+  typedef UnitTemperature = UnitTemperature
+  final class Watermark
+    constructor Watermark({required String drawing, required double left, required double top, required double width, required double height, required String href, required String label})
+    field String drawing
+    field String href
+    field String label
+    field double height
+    field double left
+    field double top
+    field double width
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class WaypointCardFacts
+    constructor WaypointCardFacts({required String? headline, required List<WaypointCardFactsService> services, required List<WaypointCardFactsLine> timing, required List<WaypointCardFactsLine> contact, required List<WaypointField> fields, required List<WaypointCardFactsMediaLink> links, required List<WaypointDetailsPhoto> photos, required bool isEmpty})
+    field List<WaypointCardFactsLine> contact
+    field List<WaypointCardFactsLine> timing
+    field List<WaypointCardFactsMediaLink> links
+    field List<WaypointCardFactsService> services
+    field List<WaypointDetailsPhoto> photos
+    field List<WaypointField> fields
+    field String? headline
+    field bool isEmpty
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class WaypointCardFactsLine
+    constructor WaypointCardFactsLine({required String label, required String value, String? href, bool isExternal = false})
+    field String label
+    field String value
+    field String? href
+    field bool isExternal
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class WaypointCardFactsMediaLink
+    constructor WaypointCardFactsMediaLink({required String label, required String url, String? href})
+    field String label
+    field String url
+    field String? href
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class WaypointCardFactsService
+    constructor WaypointCardFactsService({required WaypointAmenity amenity, required String name})
+    field String name
+    field WaypointAmenity amenity
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class WaypointDetails
+    constructor WaypointDetails({List<WaypointAmenity>? amenities, String? description, WaypointDetailsTiming? timing, WaypointDetailsContact? contact, WaypointDetailsMedia? media, List<WaypointDetailsProperty>? properties})
+    field List<WaypointAmenity>? amenities
+    field List<WaypointDetailsProperty>? properties
+    field String? description
+    field WaypointDetailsContact? contact
+    field WaypointDetailsMedia? media
+    field WaypointDetailsTiming? timing
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class WaypointDetailsContact
+    constructor WaypointDetailsContact({String? address, String? bookingUrl, String? email, String? openingHours, String? phone, String? website})
+    field String? address
+    field String? bookingUrl
+    field String? email
+    field String? openingHours
+    field String? phone
+    field String? website
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class WaypointDetailsLink
+    constructor WaypointDetailsLink({required String label, required String url})
+    field String label
+    field String url
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class WaypointDetailsMedia
+    constructor WaypointDetailsMedia({List<WaypointDetailsPhoto>? photos, List<WaypointDetailsLink>? links})
+    field List<WaypointDetailsLink>? links
+    field List<WaypointDetailsPhoto>? photos
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class WaypointDetailsPhoto
+    constructor WaypointDetailsPhoto({required String url, String? caption})
+    field String url
+    field String? caption
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class WaypointDetailsProperty
+    constructor WaypointDetailsProperty({required String key, required String label, required String value, WaypointPropertyFormat? format})
+    field String key
+    field String label
+    field String value
+    field WaypointPropertyFormat? format
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class WaypointDetailsTiming
+    constructor WaypointDetailsTiming({DateTime? cutoffAt, int? stopDuration})
+    field DateTime? cutoffAt
+    field int? stopDuration
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class WaypointField
+    constructor WaypointField({required String key, required String label, required String value, String? href})
+    field String key
+    field String label
+    field String value
+    field String? href
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  abstract base class WaypointRowCell
+    constructor WaypointRowCell()
+    getter WaypointTableColumn get column
+  final class WaypointRowCellAltitude extends WaypointRowCell
+    constructor WaypointRowCellAltitude(double? altitude)
+    field double? altitude
+    getter WaypointTableColumn get column
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class WaypointRowCellAmenities extends WaypointRowCell
+    constructor WaypointRowCellAmenities(List<WaypointAmenity> amenities)
+    field List<WaypointAmenity> amenities
+    getter WaypointTableColumn get column
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class WaypointRowCellCutoff extends WaypointRowCell
+    constructor WaypointRowCellCutoff(String? moment)
+    field String? moment
+    getter WaypointTableColumn get column
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class WaypointRowCellDistance extends WaypointRowCell
+    constructor WaypointRowCellDistance(double total)
+    field double total
+    getter WaypointTableColumn get column
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class WaypointRowCellElevation extends WaypointRowCell
+    constructor WaypointRowCellElevation({required double? ascent, required double? descent})
+    field double? ascent
+    field double? descent
+    getter WaypointTableColumn get column
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class WaypointRowCellProfile extends WaypointRowCell
+    constructor WaypointRowCellProfile(ProfileRange lit)
+    field ProfileRange lit
+    getter WaypointTableColumn get column
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class WaypointRowCellProperties extends WaypointRowCell
+    constructor WaypointRowCellProperties(List<WaypointField> fields)
+    field List<WaypointField> fields
+    getter WaypointTableColumn get column
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class WaypointRowCellWaypoint extends WaypointRowCell
+    constructor WaypointRowCellWaypoint({required String glyph, required String? name})
+    field String glyph
+    field String? name
+    getter WaypointTableColumn get column
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class WaypointSummaryWords
+    constructor WaypointSummaryWords({required String amenities, required String Function(String) openingHours, required String Function(String) cutoffAt, required String Function(String) stop})
+    field String Function(String) cutoffAt
+    field String Function(String) openingHours
+    field String Function(String) stop
+    field String amenities
+  enum WaypointTableColumn
+    field String id
+    value altitude
+    value amenities
+    value cutoff
+    value distance
+    value elevation
+    value profile
+    value properties
+    value waypoint
+  final class WordBundle
+    constructor WordBundle({required Map<String, Object?> english, Map<Language, Map<String, Object?>> translations = const {}, Map<Language, Map<String, Object?>> partial = const {}})
+    field Map<Language, Map<String, Object?>> partial
+    field Map<Language, Map<String, Object?>> translations
+    field Map<String, Object?> english
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+    static field WordBundle elements
+  final class WordOverrides
+    constructor WordOverrides.byLanguage(Map<Language, Map<String, Object?>> languages)
+    constructor WordOverrides.bySection(Map<String, Object?> sections)
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class ZoomBounds
+    constructor ZoomBounds({required double minZoom, required double maxZoom})
+    field double maxZoom
+    field double minZoom
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  enum ZoomStep
+    field String id
+    value zoomIn
+    value zoomOut
+  enum ZoomWindowEnd
+    field String id
+    value both
+    value ceiling
+    value floor
+    value none
+  function List<double> accuracyBounds(List<double> position, double radiusMeters)
+  function String? activityMarkerGlyph(ActivitySlug activity, GlyphSet set)
+  getter String get activityMarkerPrefix
+  function ProfileRange adjustedWindow(ProfileRange window, {required bool isStart, required double byMeters, required double totalDistance})
+  function double altitudeToZoom(double altitudeMeters, double latitude, {double viewportHeightPixels = defaultViewportHeightPixels})
+  function AmenityFilter amenityFilter(List<ItineraryWaypointRow> rows, List<WaypointAmenity> picked, ElementsScope scope)
+  function String amenityGlyph(WaypointAmenity amenity)
+  getter String get amenityGlyphPrefix
+  function String amenityName(WaypointAmenity amenity, ElementsScope scope)
+  function List<AmenityStack> amenityStacks(List<CurvePin> pins, {double max = defaultAmenityStackMax})
+  function ElevationDomain anchoredDomain(ElevationSeries series, ProfileAnchor anchor, [ProfileRange? window])
+  function List<ItinerarySegment> applySegmentGroups(List<ItinerarySegment> segments, List<ItinerarySegmentGroup> groups)
+  getter List<SlopeRampStop> get ascentSlopeRamp
+  function AspectCardinal? aspectCardinal(double degrees)
+  getter double get aspectSectorDegrees
+  function List<String> assignDistinctColors(int count, List<String> reserved, {List<String> palette = livelyPalette})
+  function AxisLabelBox axisLabelBox(String key, {required double x, required double textWidth, required double width})
+  getter double get axisLabelGutter
+  function String? badgeFallback(String name, BadgeSurface surface)
+  function double bearingDegrees(List<double> from, List<double> to)
+  function List<double>? boundsOf(List<GeoJsonGeometry> geometries)
+  function List<double> boundsWithPixelPadding(List<double> bounds, PixelPadding padding, double zoom, double centerLatitude)
+  function ElevationSeries buildElevationSeries(GeoJsonGeometry? geometry, {int maxPoints = maxProfilePoints})
+  function List<InfoBand<T>> buildInfoBands<T>(List<ItinerarySegment> segments, {required List<InfoRange<T>>? Function(ItinerarySegment) ranges})
+  function MapViewport? cameraForBounds(List<double> bounds, List<double> canvas, ZoomBounds window, {PixelPadding padding = const PixelPadding.all(0), double? maxZoom})
+  function bool capturesSweptViewports(List<CameraPose> swept, List<CameraPose> captured)
+  function GeoJsonGeometry? chainGeometry(List<ItineraryLeg> legs)
+  function ProfileRange clampRange(ProfileRange window, double totalDistance)
+  function SteepnessClass? classifySteepness(double degrees)
+  function ClimbCategory? climbCategoryFor(double lengthMeters, double avgGradePercent)
+  getter double get climbCloseGradePercent
+  getter double get climbCloseWindowKm
+  getter double get climbOpenGradePercent
+  getter double get climbOpenWindowKm
+  function SearchRow? collectionRow(CollectionSearchResult collection, String query)
+  function double? committedPace(Iterable<ItinerarySegment> segments)
+  function double convertAngle(double value, AngleUnit from, AngleUnit to)
+  function double convertDataSize(double value, DataSizeUnit from, DataSizeUnit to)
+  function double convertDuration(double value, DurationUnit from, DurationUnit to)
+  function double convertLength(double value, LengthUnit from, LengthUnit to)
+  function double convertProportion(double value, ProportionUnit from, ProportionUnit to)
+  function double convertSlope(double value, SlopeUnit from, SlopeUnit to)
+  function double convertSpeed(double value, SpeedUnit from, SpeedUnit to)
+  function double convertTemperature(double value, TemperatureUnit from, TemperatureUnit to)
+  function String? countedText(Object? word, int count, Language language)
+  function List<String> cullCrowdedLabels(List<AxisLabelBox> boxes, {double gutter = axisLabelGutter})
+  function List<double> cumulativeMeters(List<List<double>> line)
+  function List<CurveStop> curveStops(List<CurveColor> stretches, double totalDistance, [ProfileRange? window])
+  function Language dataLanguageFor(String? tag)
+  function double? decodeElevation(List<int> pixel, {ElevationEncoding? encoding})
+  getter double get defaultAmenityStackMax
+  getter int get defaultDistanceTickCount
+  getter List<ReadoutStat> get defaultReadoutStats
+  getter List<SectionChipStat> get defaultSectionChipStats
+  getter String get defaultSegmentColor
+  getter List<SegmentTableColumn> get defaultSegmentTableColumns
+  getter List<StatStripStat> get defaultStatStripStats
+  getter String get defaultWaypointColor
+  getter WaypointIcon get defaultWaypointIcon
+  getter List<WaypointTableColumn> get defaultWaypointTableColumns
+  getter List<SlopeRampStop> get descentSlopeRamp
+  function String describePlace(Place place, {SearchWording wording = const SearchWording()})
+  function String describePoi(POI poi, {SearchWording wording = const SearchWording()})
+  function String describeWay(Way way, {SearchWording wording = const SearchWording()})
+  function List<Climb> detectClimbs(List<RouteProfilePoint> points)
+  function GeoJsonFeatureCollection directionsGeoJson(DirectionsResult result)
+  function List<DistanceTick> distanceTicks(double from, double to, UnitLength length, {int target = defaultDistanceTickCount})
+  function double distanceToSegment(List<double> point, List<double> start, List<double> end)
+  getter List<DomainRoundingStep> get domainRoundingSteps
+  function List<double> domainTicks(ElevationDomain domain)
+  function GuidancePrompt? duePrompt(GuidancePlan plan, NavigationProgress? progress)
+  getter double get earthRadiusMeters
+  function ZoomBounds effectiveZoomBounds(double zoomMin, double zoomMax)
+  getter double get elevationNeighbourDegrees
+  getter double get elevationNoiseThresholdMeters
+  function List<ElevationTile> elevationTilesAt(List<double> position, ElevationSource source)
+  getter ElevationDomain get emptyElevationDomain
+  getter String get enrichmentCategorySlug
+  function ElevationDomain extentDomain(double? min, double? max)
+  getter String get featureColorProperty
+  getter String get featureIndexProperty
+  getter String get featureKindProperty
+  getter String get featureWidthProperty
+  function String filledText(String template, String value)
+  function String filledTextByName(String template, Map<String, String> values)
+  function Overlay? findOverlay(Layers layers, String slug, {OverlayKind? kind})
+  function FollowedRoute? followedRouteOf(NavigationRoute route)
+  function String formatAltitudeRange(double? min, double? max, UnitPreferences units)
+  function String? formatDateTime(DateTime instant, String locale, String timeZone, {DateLength? dateLength, TimeLength? timeLength})
+  function String formatDistance(double? meters, UnitPreferences units)
+  function String formatDistanceTick(DistanceTick tick, UnitPreferences units)
+  function String formatDuration(double? seconds, UnitPreferences units)
+  function String formatElevation(double? meters, UnitPreferences units)
+  function String formatHumidity(double? percent, UnitPreferences units)
+  function String? formatLngLat(List<double> position)
+  function String formatNumber(double value, String locale, {int maximumFractionDigits = 3})
+  function String formatPaceClock(double? minutes)
+  function String formatSlope(double? degrees, UnitPreferences units)
+  function String formatSnowfall(double? centimeters, UnitPreferences units)
+  function String formatSpeed(double? kmh, UnitPreferences units)
+  function String formatTemperature(double? celsius, UnitPreferences units)
+  getter Set<String> get glyphAttributes
+  function ShapePaint glyphPaint(GlyphShape shape, GlyphSet set)
+  getter Set<String> get glyphShapeTags
+  function double? gradeAt(List<ElevationPoint> points, double distance)
+  getter double get gradeWindowMeters
+  function double groundMetersPerPixel(double zoom, double latitude)
+  function GuidancePlan? guidancePlanOf(FollowedRoute route)
+  function double haversineMeters(List<double> a, List<double> b)
+  function List<HighlightPart> highlightParts(String title, String query)
+  function List<HighlightRange> highlightRanges(String title, String query)
+  function HoveredItinerary hoveredItinerary(List<Map<String, Object?>> properties)
+  function bool isOffRoute(double meters)
+  function bool isOffRouteAt(List<double> position, List<GeoJsonLineString> lines)
+  function bool isSearchLimit(int limit)
+  function bool isSearchListShown({required bool hasFocus, required String query, required bool isDismissed})
+  function bool isWatermarkKeptClear(OrganizationRead read, {required bool whiteLabel})
+  function bool isWebAddress(String address)
+  function String isochroneColor(int index)
+  getter List<String> get isochroneRamp
+  function GeoJsonFeatureCollection isochronesGeoJson(IsochronesResult result)
+  function List<double>? itineraryBounds(List<ItinerarySegment> segments)
+  function GeoJsonGeometry? itineraryGeometry(List<ItinerarySegment> segments)
+  function RouteGeometry? itineraryRoute(List<ItinerarySegment> segments, {String? segmentId})
+  function SearchRow? itineraryRow(ItinerarySearchResult itinerary, String query)
+  function List<ItinerarySegmentRow> itinerarySegmentRows(ElevationSeries series, List<ItineraryLeg> legs, {Map<String, ItinerarySegmentRowMetrics> stated = const {}})
+  function List<ItineraryLeg> itinerarySegments(List<ItinerarySegment> segments, List<ItinerarySegmentGroup> groups)
+  function LineLayerStyle itineraryStrokeStyle(ItineraryStroke stroke, {MapPaint? paint})
+  function List<ItineraryWaypointRow> itineraryWaypointRows(ElevationSeries series, GeoJsonGeometry? geometry, List<ProfilePlace> places)
+  function List<ItineraryPlace> itineraryWaypoints(List<ItineraryWaypoint> waypoints)
+  function Language labelLanguage(String? tag)
+  getter List<Language> get labelLanguages
+  getter Map<Language, String> get languageEndonyms
+  function LayersPanelPress layersPanelPress(LayersPanelChoice choice, LayersPanelRow row)
+  function List<LayersPanelSection> layersPanelSections(LayersSelection selection, String language, {bool Function(String)? isLocked, String? picked, bool offersTime = false})
+  function GeoJsonLineString? lineBetween(List<ElevationPoint> points, double from, double to)
+  function String? linkedWebAddress(String? address)
+  getter List<String> get livelyPalette
+  function String localizedName(Map<Language, String?> names, String slug, String? language)
+  getter double get locateMaxZoom
+  function double longitudeDelta(double from, double to)
+  function GeoJsonFeatureCollection matrixGeoJson(MatrixInput input, MatrixResult result)
+  getter double get matrixLineMaxWidth
+  getter double get matrixLineMinWidth
+  function double matrixLineWidth(double value, double min, double max)
+  function List<double> maxBoundsLongitudes(double west, double east)
+  getter int get maxLabelDepth
+  getter int get maxProfilePoints
+  getter double get metersPerDegreeMeanSphere
+  function double metersToRoute(List<double> point, List<GeoJsonLineString> lines)
+  getter double get minClimbGradePercent
+  getter double get minClimbLengthKm
+  getter double get minDomainSpanMeters
+  getter double get minRangeSpanMeters
+  function ProfileRange movedWindow(ProfileRange held, ProfileWindowPart part, {required double grabbedAt, required double at, required double totalDistance})
+  function NavigationProgress navigationProgressAt(FollowedRoute route, List<double> position, {required double previous})
+  function double navigatorStep(double totalDistance)
+  function int? nearestSampleIndex(List<ElevationPoint> points, double distance)
+  function List<double> normalizeBoundingBox(List<double> bounds)
+  getter double get offRouteMeters
+  function Watermark? organizationWatermark(OrganizationRead read, {required bool whiteLabel, required String language})
+  function DateTime overlayInstant(DateTime? pinned, DateTime now)
+  function OverlayKind overlayKindOf(CategoryOverlays category)
+  getter Map<String, ReadoutBand> get overlayReadouts
+  function double? paceClockNumberToMinutes(double? value)
+  function double? paceMinutesToClockNumber(double? minutes)
+  function ZoomBounds? paintZoomRange(List<TileSource> sources)
+  function PanelLayout panelLayoutOf({required double mapWidth, required double mapHeight, required double topInset})
+  function List<GlyphShape> parseGlyph(String markup)
+  function double? parsePaceClock(String text)
+  function SearchPick pickTarget(SearchRowPayload payload)
+  function String? placeGlyph(String? glyph, GlyphSet set)
+  function CurvePlacement placeOnCurve(ElevationSeries series, GeoJsonGeometry? geometry, ElevationDomain domain, ProfileRange window, List<ProfilePlace> places)
+  getter String get placePointColor
+  function SearchRow? placeRow(Place place, String query, {SearchWording wording = const SearchWording()})
+  function List<PlacedSpan<S>> placeSpans<S extends ProfileSpan<S>>(List<S> spans, double totalDistance, [ProfileRange? window])
+  function GeoJsonFeatureCollection placesGeoJson(GeocodeResult result)
+  function POICategory? poiCategoryOf(String category)
+  getter Map<POICategory, PoiStyle> get poiCategoryStyles
+  function double poiPanelNoteZoom(double? minZoom)
+  function PoiPanelRows poiPanelRows(List<String> drawn, bool Function(String) isKeyVisible, {List<String>? keys, List<PoiPanelGroup>? groups, List<String>? activeGroups, Map<String, String> labels = const {}})
+  getter String get poiResultPointColor
+  function SearchRow? poiRow(POI poi, String query, {SearchWording wording = const SearchWording()})
+  getter List<String> get poiSourceLayers
+  function PoiStyle? poiStyleOf(POICategory category)
+  getter Map<String, POICategory> get poiTileCategories
+  getter double get pointZoom
+  function GeoJsonFeatureCollection poisGeoJson(PoisResult result)
+  getter String get poisOverlaySlug
+  function List<double> positionAtMeters(List<List<double>> line, double meters)
+  function List<double> positionAtMetersRoute(FollowedRoute route, double meters)
+  function List<PreferenceChoice> preferenceChoices(UnitPreferences preferences)
+  function PreferencePress preferencePress(UnitPreferences preferences, PreferenceValue value)
+  function Future<void> prepareFormatDateTime()
+  function List<PlotCommand> profileAreaPath(ElevationSeries series, ElevationDomain domain, [ProfileRange? window])
+  getter double get profileBaseline
+  getter double get profileBottomInset
+  function ProfileCharacteristics profileCharacteristics(List<ItinerarySegment> segments, {List<ItineraryWaypoint> waypoints = const []})
+  function String profileCursorText(ElevationPoint point, UnitPreferences units)
+  function ElevationDomain profileDomain(ElevationSeries series, [ProfileRange? window])
+  function List<PlotPoint> profilePolyline(ElevationSeries series, ElevationDomain domain, [ProfileRange? window])
+  function ProfileReadout profileReadout(ElevationSeries series, ElevationPoint point, {List<ReadoutStat> stats = defaultReadoutStats, List<ProfileClass> stretches = const []})
+  getter int get profileScrubColumns
+  getter double get profileTopInset
+  function ProfileTotals profileTotals(ElevationSeries series)
+  getter double get profileViewBox
+  function double profileX(double meters, double totalDistance, [ProfileRange? window])
+  function double profileY(double elevation, ElevationDomain domain)
+  getter double get promptMeters
+  getter double get promptSlackMeters
+  function ProfileTotals rangeTotals(ElevationSeries series, double from, double to)
+  function NavigationStepsReading readDirectionsSteps(List<DirectionsStep>? steps, {required int coordinateCount})
+  function NavigationStepsReading readItineraryDirectionsSteps(List<ItineraryDirectionsStep>? steps, {required int coordinateCount})
+  function NavigationRoute? readItineraryRoute(List<ItinerarySegment> segments, {required List<ItineraryWaypoint> waypoints})
+  function double readoutCardCentre(double cursorX, double width)
+  function String readoutCopy(List<double> position)
+  getter int get readoutCopyDecimals
+  getter double get readoutDetailZoom
+  function ReadoutOverlay? readoutOverlayOf(Layers catalogue, String slug, String language)
+  function List<ReadoutRow> readoutRows({required List<double> position, required double zoom, TerrainReading? terrain, ReadoutPoi? poi, ReadoutZone? zone, ReadoutOverlay? overlay, double? bandMin, double? bandMax, DateTime? instant, SearchWording wording = const SearchWording()})
+  function bool refusesMaxBounds(List<double> edges)
+  function Object? relabelTextField(Object? textField, Language language)
+  function Map<String, Object?> resolveBundle(WordBundle bundle, {Language language = rest_schema.Language.en, WordOverrides? overrides, Map<Language, Map<String, Object?>> handedOver = const {}})
+  function ResolvedCharacteristics resolveCharacteristics(ProfileTotals derived, ProfileCharacteristics? stated)
+  function List<PlacedWaypoint> resolveWaypoints(GeoJsonGeometry? geometry, List<ProfileWaypoint> waypoints)
+  function HexColor roadAccessColor(RoadAccessKind kind)
+  function List<GeoJsonFeature> roadAccessFeatures(GeoJsonGeometry? geometry, List<RoadAccessInfo>? info)
+  function String roadAccessGlyph(RoadAccessKind kind)
+  function RoadAccessKind? roadAccessKindOf(Iterable<RoadAccessRestrictionType> values)
+  function RoadAccessKind? roadAccessKindOfDataApi(Iterable<RoadAccessRestrictionType> values)
+  getter Map<RoadAccessRestrictionType, RoadAccessKind?> get roadAccessValueKinds
+  function double routeLengthMeters(List<List<double>> line)
+  function R? rowAt<R extends ProfileSpan<R>>(List<R> rows, double distance)
+  function bool rowStandsFor(ItinerarySegmentRow row, String? id)
+  function ElementsScope scopeOf(ElementsScope outer, ElementsScopeStatement statement)
+  function double scrubDistance(int column, ProfileRange window)
+  function List<int?> scrubGrid(List<ElevationPoint> points, ProfileRange window)
+  getter double get searchBoundsCosineFloor
+  getter double get searchBoundsMaxSpanDegrees
+  getter int get searchLimitMax
+  function SearchListState searchListState(SearchSnapshot snapshot, SearchFilter filter)
+  function SearchQueryChange searchQueryChangeOf(String settled, String typed)
+  getter List<SearchTarget> get searchSectionOrder
+  getter Duration get searchTypingPause
+  function List<double> searchViewportBounds(List<double> center, double zoom)
+  getter Duration get searchViewportRefreshPause
+  function List<SectionChipCell> sectionChipCells(ItinerarySegmentRowMetrics metrics, {List<SectionChipStat> stats = defaultSectionChipStats})
+  function double? sectionGrade(ItinerarySegmentRowMetrics metrics)
+  function List<SearchTarget> sectionsForFilter(List<SearchTarget> sections, SearchFilter filter)
+  function String segmentColorAt(num position, {List<String> palette = livelyPalette})
+  getter String get segmentGroupIdPrefix
+  function SegmentRowCell segmentRowCell(ItinerarySegmentRow row, SegmentTableColumn column)
+  function Boundaries? selectBoundary(List<Boundaries> boundaries, List<double> center)
+  function SlopeAspect slopeAspectFromNeighbours(TerrainNeighbours neighbours, double latitude, double spacingDegrees)
+  getter List<SlopeBucket> get slopeBuckets
+  function String slopeRampColor(double degrees)
+  function List<ProfileClass> slopeStretches(List<ElevationPoint> points, {List<SlopeBucket> buckets = slopeBuckets})
+  function List<double>? specificationBounds(List<double>? bbox)
+  function DurationSplit? splitDuration(double? seconds)
+  function List<StatStripCell> statStripCells(ResolvedCharacteristics characteristics, StatStripCursor? cursor, {List<StatStripStat> stats = defaultStatStripStats})
+  getter String get steepnessOverlaySlug
+  function NavigationInstruction stepInstruction(NavigationStep step)
+  function int? steppedSample(List<ElevationPoint> points, ProfileRange window, {required int? cursor, required int by})
+  function S? stretchAt<S extends ProfileSpan<S>>(List<S> stretches, double distance)
+  getter String get suggestionAlternativeColor
+  getter String get suggestionChosenColor
+  function GeoJsonFeatureCollection suggestionsGeoJson(SuggestionsResult result, {int chosen = 0})
+  function HexColor surfaceColor(SurfaceType surface)
+  getter Map<SurfaceType, HexColor> get surfaceColors
+  function TerrainReading? terrainFromElevationTiles(List<double> position, ElevationSource source, Map<ElevationTile, Uint8List> tiles)
+  function Value themeTokenValue<Value>(ThemeToken<Value> token, ThemeScheme scheme)
+  function int tileLayerRank(TileLayer layer, {Map<String, int>? ranks})
+  getter Map<String, int> get tileSourceLayerRanks
+  getter String get tileTimestampParameter
+  getter int get timeSliderDayStops
+  getter Map<int, String> get timeSliderLabelledDays
+  function TimeSliderReadout timeSliderReadout(TimeSliderWindow window, int value)
+  function TimeSliderRelease? timeSliderRelease(TimeSliderWindow window, int value)
+  function List<TimeSliderTick> timeSliderTicks(TimeSliderWindow window)
+  function TimeSliderWindow timeSliderWindow(DateTime now)
+  getter int get timeWindowFutureHours
+  getter int get timeWindowPastHours
+  function MapViewport? timeZoneViewport(String timeZone)
+  function List<TimestampedSource> timestampedSources(Layers catalogue, String? overlay, DateTime instant)
+  function List<WaypointAmenity> toggleAmenity(List<WaypointAmenity> picked, WaypointAmenity amenity)
+  function int? trailDifficultyRank(TrailDifficultyType difficulty)
+  function String trimWhiteSpace(String text)
+  getter HexColor get unclassifiedColor
+  getter double get watermarkClearance
+  getter String get watermarkDrawing
+  getter double get watermarkHeight
+  getter double get watermarkInset
+  getter String get watermarkLabel
+  getter Map<Language, String> get watermarkLinks
+  getter String get watermarkRoot
+  getter double get watermarkWidth
+  function SearchRow? wayRow(Way way, String query, {SearchWording wording = const SearchWording()})
+  function HexColor wayTypeColor(WayType wayType)
+  getter Map<WayType, HexColor> get wayTypeColors
+  getter List<WaypointAmenity> get waypointAmenities
+  getter double get waypointBelongingMeters
+  function WaypointCardFacts waypointCard(WaypointDetails? details, ElementsScope scope, UnitPreferences units, {String Function(DateTime)? formatCutoffAt})
+  function bool waypointDeclaresNothing(ItineraryWaypoint waypoint)
+  getter String get waypointFallbackGlyph
+  function String? waypointHeadline(ItineraryWaypoint waypoint, WaypointSummaryWords words, UnitPreferences units, {String Function(DateTime)? formatCutoffAt})
+  getter String get waypointIconPrefix
+  getter ManeuverType get waypointManeuver
+  function String? waypointPropertyLink(WaypointDetailsProperty property)
+  function String waypointPropertyValue(WaypointDetailsProperty property, UnitPreferences units, {String Function(DateTime)? formatInstant})
+  getter double get waypointProximityMeters
+  function WaypointRowCell waypointRowCell(ItineraryWaypointRow row, WaypointTableColumn column, GlyphSet glyphs, UnitPreferences units, {String Function(DateTime)? formatCutoffAt})
+  function String waypointSpriteId(WaypointIcon icon, String color)
+  function String? waypointSummary(ItineraryWaypoint waypoint, WaypointSummaryWords words, UnitPreferences units, {String Function(DateTime)? formatCutoffAt})
+  getter double get webMercatorCircumferenceMeters
+  getter double get webMercatorMaxLatitude
+  getter double get webMercatorTileSizePixels
+  function WordOverrides? wordOverridesOf(Map<String, Object?> words)
+  function double wrapLongitude(double longitude)
+  function double wrapLongitudePastRange(double longitude)
+  getter Map<ZoneLevel, String> get zoneLevelColors
+  getter ZoneLevel get zoneLevelFallback
+  function SearchRow? zoneRow(ZoneSearchResult zone, String query)
+  function List<ZoomStep> zoomControlsDisabled(ZoomWindowEnd end)
+  function double? zoomIntoRange(double zoom, ZoomBounds window)
+  function ZoomWindowEnd zoomLimitReached(double zoom, ZoomBounds window)
+  function double zoomToAltitude(double zoom, double latitude, {double viewportHeightPixels = defaultViewportHeightPixels})

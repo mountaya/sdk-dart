@@ -1,0 +1,53 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `dart run tool/generate.dart` from `sdk/model.json` of
+// mountaya/schemas, contract v0.0.0-golden, model digest
+// 0000000000000000000000000000000000000000000000000000000000000000.
+// Every name is the contract's, verbatim, its casing included, but an
+// enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
+// a wrong shape is a defect in the contract's description, fixed there and
+// printed again.
+
+// ignore_for_file: non_constant_identifier_names, unintended_html_in_doc_comment
+
+import 'dart:core' as core;
+
+import '../wire.dart' as wire;
+
+/// A page's position in its listing.
+final class Pagination {
+  /// Creates a `Pagination` from the properties it is given.
+  const Pagination({required this.next_cursor, required this.limit});
+
+  /// The next page's cursor, null on the last.
+  final core.String? next_cursor;
+
+  /// The page size.
+  final core.int limit;
+
+  /// Reads a `Pagination` from the JSON object the contract describes, ignoring
+  /// every key it does not declare.
+  static Pagination fromJson(core.Object? json) {
+    final map = wire.object(json);
+    return Pagination(
+      next_cursor: wire.fieldOrNull(map, 'next_cursor', wire.string),
+      limit: wire.field(map, 'limit', wire.integer),
+    );
+  }
+
+  /// The JSON object the contract describes.
+  core.Map<core.String, core.Object?> toJson() => {
+    'next_cursor': next_cursor,
+    'limit': limit,
+  };
+
+  @core.override
+  core.bool operator ==(core.Object other) =>
+      core.identical(this, other) ||
+      (other is Pagination &&
+          other.next_cursor == next_cursor &&
+          other.limit == limit);
+
+  @core.override
+  core.int get hashCode => core.Object.hashAll([next_cursor, limit]);
+}

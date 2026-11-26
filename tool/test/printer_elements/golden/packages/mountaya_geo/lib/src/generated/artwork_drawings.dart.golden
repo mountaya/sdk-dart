@@ -1,0 +1,72 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `mise run generate` from `sdk/elements/glyphs.json` of
+// mountaya/schemas, model digest
+// 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.
+// A value that is wrong here is a defect in the contract's table, fixed
+// there and printed again, and the next print overwrites any edit
+// (SPEC.md section 3).
+
+import '../icons/contracts/drawing_gradient.dart';
+import '../icons/contracts/drawing_gradient_stop.dart';
+import '../icons/contracts/drawing_paint.dart';
+import '../icons/contracts/drawing_shadow.dart';
+import '../icons/contracts/glyph_drawing.dart';
+import '../icons/contracts/painted_shape.dart';
+import '../style/contracts/hex_color.dart';
+
+/// Mountaya's own drawings the contract's glyph table carries, by the name it
+/// gives each. `GlyphDrawing.artwork` publishes them.
+const Map<String, GlyphDrawing> artworkDrawings = {
+  'compass-rose': GlyphDrawing(
+    viewBox: [0, 0, 32, 32],
+    shapes: [
+      PaintedShape(
+        markup: '<rect height="32" rx="16" width="32" />',
+        fill: DrawingPaint.token(token: 'control-bg'),
+      ),
+      PaintedShape(
+        markup: '<path d="M16 7 12 16h8z" />',
+        fill: DrawingPaint.color(HexColor(hex: '#e9501e')),
+      ),
+      PaintedShape(
+        markup: '<path d="M16 25 12 16h8z" />',
+        fill: DrawingPaint.token(token: 'accent', opacity: 0.45),
+        stroke: DrawingPaint.color(HexColor(hex: '#000000', opacity: 0.25)),
+        strokeWidth: 1,
+      ),
+    ],
+  ),
+  'watermark': GlyphDrawing(
+    viewBox: [0, 0, 138, 58],
+    shapes: [
+      PaintedShape(
+        markup: '<path d="M22 16h7v7z" />',
+        fill: DrawingPaint.linear(
+          DrawingGradient(
+            from: [23.7246, 40.8919],
+            to: [22.8662, 18.575],
+            stops: [
+              DrawingGradientStop(offset: 0, color: HexColor(hex: '#090b0e')),
+              DrawingGradientStop(
+                offset: 1,
+                color: HexColor(hex: '#dddbdc', opacity: 0.6),
+              ),
+            ],
+          ),
+        ),
+      ),
+      PaintedShape(
+        markup: '<path d="M49 30h-2l-1-7z" />',
+        fill: DrawingPaint.color(HexColor(hex: '#ffffff')),
+      ),
+    ],
+    opacity: 0.9,
+    shadow: DrawingShadow(
+      dx: 0,
+      dy: 0,
+      blur: 12.1452,
+      color: HexColor(hex: '#000000', opacity: 0.55),
+    ),
+  ),
+};

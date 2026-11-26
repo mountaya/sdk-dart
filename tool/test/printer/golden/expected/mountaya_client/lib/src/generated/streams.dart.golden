@@ -1,0 +1,29 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `dart run tool/generate.dart` from `sdk/model.json` of
+// mountaya/schemas, contract v0.0.0-golden, model digest
+// 0000000000000000000000000000000000000000000000000000000000000000.
+// Every name is the contract's, verbatim, its casing included, but an
+// enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
+// a wrong shape is a defect in the contract's description, fixed there and
+// printed again.
+
+// ignore_for_file: non_constant_identifier_names, unintended_html_in_doc_comment
+
+import 'dart:core' as core;
+
+import 'rest/widget_event.dart';
+
+/// The union each stream this build prints reads its events as, by the
+/// operation that opens it, in the model's order.
+const core.Map<core.String, core.Type> streamEventUnions = {
+  'getWidgetEvents': WidgetEvent,
+};
+
+/// The members of each union [streamEventUnions] names, each by the value its
+/// discriminator names it with, in the contract's order: every member this
+/// build prints, which a stream's reader hands on as an ordinary event unless
+/// `sdk/SPEC.md` section 12 names its part.
+const core.Map<core.Type, core.Set<core.String>> streamEventMembers = {
+  WidgetEvent: {'created', 'deleted'},
+};

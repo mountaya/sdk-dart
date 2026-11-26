@@ -1,0 +1,36 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `dart run tool/generate.dart` from `sdk/model.json` of
+// mountaya/schemas, contract v0.0.0-golden, model digest
+// 0000000000000000000000000000000000000000000000000000000000000000.
+// Every name is the contract's, verbatim, its casing included, but an
+// enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
+// a wrong shape is a defect in the contract's description, fixed there and
+// printed again.
+
+// ignore_for_file: non_constant_identifier_names, unintended_html_in_doc_comment
+
+import 'dart:core' as core;
+
+import 'widget_position.dart';
+import 'widget_value.dart';
+
+/// A `WidgetValue` that is a `WidgetPosition`.
+final class WidgetValueWidgetPosition implements WidgetValue {
+  /// Wraps [value].
+  const WidgetValueWidgetPosition(this.value);
+
+  /// The value.
+  final WidgetPosition value;
+
+  @core.override
+  core.Object? toJson() => value.toJson();
+
+  @core.override
+  core.bool operator ==(core.Object other) =>
+      core.identical(this, other) ||
+      (other is WidgetValueWidgetPosition && other.value == value);
+
+  @core.override
+  core.int get hashCode => core.Object.hashAll([value]);
+}

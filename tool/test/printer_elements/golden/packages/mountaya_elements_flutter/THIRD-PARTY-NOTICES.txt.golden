@@ -1,0 +1,30 @@
+Third-party licences in mountaya_elements_flutter
+=================================================
+
+lucide-static (v1.75.0)
+-----------------------
+The glyph sets this package draws with are those mountaya_geo
+publishes, which hold the markup of icons from Lucide, printed from
+the glyph table of mountaya/schemas into mountaya_geo's
+
+  lib/src/generated/marker_glyph_set.dart
+  lib/src/generated/control_glyph_set.dart
+
+each carrying the licences below too: the ISC licence for Lucide, and the
+MIT licence for the icons Lucide derives from Feather, which it lists.
+
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any purpose.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis

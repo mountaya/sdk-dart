@@ -1,0 +1,67 @@
+{
+  "n": "Root",
+  "value": 41200000,
+  "children": [
+    {
+      "n": "Runner.app",
+      "value": 41200000,
+      "children": [
+        { "n": "Info.plist", "value": 1820 },
+        {
+          "n": "Frameworks",
+          "value": 41000000,
+          "children": [
+            {
+              "n": "App.framework",
+              "value": 9000000,
+              "children": [
+                { "n": "Info.plist", "value": 774 },
+                {
+                  "n": "App (Dart AOT)",
+                  "value": 8999226,
+                  "children": [
+                    {
+                      "k": "p",
+                      "n": "package:mountaya_geo/package:mountaya_geo/src/format/rules/format_date.dart",
+                      "lastPathElement": true,
+                      "children": [
+                        { "k": "s", "n": "<(RO) Instructions>", "t": "T", "value": 7000 }
+                      ]
+                    },
+                    {
+                      "k": "p",
+                      "n": "package:mountaya_navigation_flutter/package:mountaya_navigation_flutter/src",
+                      "lastPathElement": true,
+                      "children": [
+                        { "k": "s", "n": "<(RO) Instructions>", "t": "T", "value": 3000 }
+                      ]
+                    },
+                    {
+                      "k": "p",
+                      "n": "package:timezone/package:timezone/data/latest_all.dart",
+                      "lastPathElement": true,
+                      "children": [
+                        { "k": "s", "n": "<OneByteString>", "t": "D", "value": 450000 }
+                      ]
+                    },
+                    {
+                      "k": "p",
+                      "n": "package:flutter/package:flutter/src",
+                      "lastPathElement": true,
+                      "children": [
+                        { "k": "s", "n": "<(RO) Instructions>", "t": "T", "value": 400000 }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            { "n": "Flutter.framework", "value": 32000000 }
+          ]
+        }
+      ]
+    }
+  ],
+  "type": "ios",
+  "precompiler-trace": {}
+}

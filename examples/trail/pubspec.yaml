@@ -1,0 +1,52 @@
+# Trail, the one sample app every native Mountaya SDK ships (the contract's sdk/trail.yaml): a map,
+# a search box, an itinerary's elevation profile and its tables, and navigation along it, on Android
+# and iOS. It takes the four packages an app takes by path, public libraries alone, and never the
+# admin unit, whose session server is examples/trail_session. MIT-licensed (examples/LICENSE), so
+# you copy it freely. Never published.
+name: mountaya_trail
+description: Trail, the sample app every native SDK ships.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.0
+  flutter: ">=3.44.0"
+
+dependencies:
+  # The clock the arrival time is read from, as the SDK reads it, so a test moves it.
+  clock: ^1.1.2
+  flutter:
+    sdk: flutter
+  mountaya_client:
+    path: ../../packages/mountaya_client
+  mountaya_elements_flutter:
+    path: ../../packages/mountaya_elements_flutter
+  mountaya_geo:
+    path: ../../packages/mountaya_geo
+  mountaya_navigation_flutter:
+    path: ../../packages/mountaya_navigation_flutter
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+
+# The packages pin each other exactly, as published versions. Outside the workspace those versions
+# are not on pub.dev yet, so each is taken from its directory instead. An app of your own names the
+# published versions and needs no override.
+dependency_overrides:
+  mountaya_client:
+    path: ../../packages/mountaya_client
+  mountaya_elements_flutter:
+    path: ../../packages/mountaya_elements_flutter
+  mountaya_geo:
+    path: ../../packages/mountaya_geo
+  mountaya_navigation_flutter:
+    path: ../../packages/mountaya_navigation_flutter
+
+flutter:
+  assets:
+    # The demo itinerary, a byte-identical copy of the contract's sdk/trail/itinerary.json.
+    - assets/itinerary.json

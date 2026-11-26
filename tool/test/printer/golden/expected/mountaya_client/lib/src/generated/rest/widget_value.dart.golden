@@ -1,0 +1,45 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `dart run tool/generate.dart` from `sdk/model.json` of
+// mountaya/schemas, contract v0.0.0-golden, model digest
+// 0000000000000000000000000000000000000000000000000000000000000000.
+// Every name is the contract's, verbatim, its casing included, but an
+// enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
+// a wrong shape is a defect in the contract's description, fixed there and
+// printed again.
+
+// ignore_for_file: non_constant_identifier_names, unintended_html_in_doc_comment
+
+import 'dart:core' as core;
+
+import '../wire.dart' as wire;
+import 'unknown_widget_value.dart';
+import 'widget_position.dart';
+import 'widget_value_integer.dart';
+import 'widget_value_list.dart';
+import 'widget_value_string.dart';
+import 'widget_value_widget_position.dart';
+
+/// A value the contract writes inline as one of several types, with nothing
+/// naming which, which it names `WidgetValue`.
+///
+/// It is read by trying each member in the contract's order, the first that
+/// reads winning, and a value none reads decodes as `UnknownWidgetValue`,
+/// holding what arrived.
+abstract class WidgetValue {
+  /// The value as its wire JSON.
+  core.Object? toJson();
+
+  /// Reads the first member the value is, or an `UnknownWidgetValue` where none
+  /// is.
+  static WidgetValue fromJson(core.Object? json) =>
+      wire.attempt<WidgetValue>(() => WidgetValueString(wire.string(json))) ??
+      wire.attempt<WidgetValue>(() => WidgetValueInteger(wire.integer(json))) ??
+      wire.attempt<WidgetValue>(
+        () => WidgetValueList(wire.listOf(wire.string)(json)),
+      ) ??
+      wire.attempt<WidgetValue>(
+        () => WidgetValueWidgetPosition(WidgetPosition.fromJson(json)),
+      ) ??
+      UnknownWidgetValue(json);
+}

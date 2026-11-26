@@ -1,0 +1,2502 @@
+{
+  "//": "A miniature sdk/model.json holding one of every kind the printer reads, whose printed files are the goldens beside it. MOUNTAYA_GOLDEN=write rewrites them after a deliberate change.",
+  "modelVersion": 2,
+  "contract": "v0.0.0-golden",
+  "rest": {
+    "origin": "https://api.example.com",
+    "operations": [
+      {
+        "operationId": "getWidgets",
+        "method": "GET",
+        "path": "/v1/organizations/{organization_id}/widgets",
+        "unit": "core",
+        "namespace": "studio.widgets",
+        "scope": "studio-embedded",
+        "idempotent": true,
+        "timeoutMs": 30000,
+        "idempotencyKey": false,
+        "conditional": false,
+        "credentials": {
+          "actingUser": "optional",
+          "acceptsShareToken": true,
+          "requiresSession": false,
+          "requiresSecretKey": false,
+          "takesNoCredential": false,
+          "pendingInvitee": false
+        },
+        "pathParameters": [
+          {
+            "name": "organization_id",
+            "type": {
+              "kind": "string",
+              "format": "uuid"
+            },
+            "description": "The organization the widgets belong to."
+          }
+        ],
+        "queryParameters": [
+          {
+            "name": "cursor",
+            "required": false,
+            "type": {
+              "kind": "string"
+            },
+            "description": "Where the page starts."
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "type": {
+              "kind": "integer",
+              "format": "int32"
+            },
+            "default": 50,
+            "description": "How many widgets a page holds."
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "type": {
+              "kind": "string",
+              "name": "GetWidgetsSort",
+              "enum": [
+                "-created_at",
+                "name"
+              ]
+            },
+            "default": "-created_at",
+            "description": "The order the listing is served in."
+          },
+          {
+            "name": "updated_since",
+            "required": false,
+            "type": {
+              "kind": "string",
+              "format": "date-time"
+            },
+            "description": "Lists only what changed at or after this instant."
+          },
+          {
+            "name": "kind",
+            "required": false,
+            "type": {
+              "kind": "ref",
+              "name": "WidgetKind"
+            },
+            "description": "Lists only widgets of this kind."
+          },
+          {
+            "name": "tags",
+            "required": false,
+            "type": {
+              "kind": "array",
+              "items": {
+                "kind": "string"
+              }
+            },
+            "description": "Lists only widgets carrying every one of these tags."
+          }
+        ],
+        "headerParameters": [],
+        "pagination": {
+          "sort": [
+            "-created_at",
+            "name"
+          ],
+          "defaultSort": "-created_at"
+        },
+        "success": {
+          "kind": "envelope",
+          "data": {
+            "type": {
+              "kind": "array",
+              "items": {
+                "kind": "ref",
+                "name": "Widget"
+              }
+            }
+          },
+          "metadata": {
+            "required": true,
+            "type": {
+              "kind": "ref",
+              "name": "ListMetadata"
+            }
+          },
+          "responses": [
+            {
+              "status": 200,
+              "headers": [
+                {
+                  "name": "X-Request-Id",
+                  "required": true,
+                  "type": {
+                    "kind": "string"
+                  },
+                  "description": "The request's identifier."
+                }
+              ]
+            }
+          ]
+        },
+        "errors": [
+          {
+            "status": 400
+          },
+          {
+            "status": 401
+          }
+        ],
+        "summary": "List widgets.",
+        "description": "Lists the widgets of an organization, a page at a time."
+      },
+      {
+        "operationId": "postWidget",
+        "method": "POST",
+        "path": "/v1/organizations/{organization_id}/widgets",
+        "unit": "core",
+        "namespace": "studio.widgets",
+        "scope": "studio-embedded",
+        "idempotent": false,
+        "timeoutMs": 60000,
+        "idempotencyKey": true,
+        "conditional": false,
+        "credentials": {
+          "actingUser": "required",
+          "acceptsShareToken": false,
+          "requiresSession": true,
+          "requiresSecretKey": false,
+          "takesNoCredential": false,
+          "pendingInvitee": true
+        },
+        "pathParameters": [
+          {
+            "name": "organization_id",
+            "type": {
+              "kind": "string",
+              "format": "uuid"
+            },
+            "description": "The organization the widget is created in."
+          }
+        ],
+        "queryParameters": [],
+        "headerParameters": [],
+        "requestBody": {
+          "required": true,
+          "content": [
+            {
+              "mediaType": "application/json",
+              "type": {
+                "kind": "ref",
+                "name": "WidgetCreateParams"
+              }
+            }
+          ]
+        },
+        "success": {
+          "kind": "envelope",
+          "data": {
+            "type": {
+              "kind": "ref",
+              "name": "Widget"
+            }
+          },
+          "metadata": {
+            "required": false,
+            "type": {
+              "kind": "ref",
+              "name": "WidgetMetadata"
+            }
+          },
+          "responses": [
+            {
+              "status": 201,
+              "headers": [
+                {
+                  "name": "Location",
+                  "required": true,
+                  "type": {
+                    "kind": "string"
+                  },
+                  "description": "Where the widget is read."
+                },
+                {
+                  "name": "X-Request-Id",
+                  "required": true,
+                  "type": {
+                    "kind": "string"
+                  },
+                  "description": "The request's identifier."
+                }
+              ]
+            },
+            {
+              "status": 200,
+              "headers": [
+                {
+                  "name": "X-Request-Id",
+                  "required": true,
+                  "type": {
+                    "kind": "string"
+                  },
+                  "description": "The request's identifier."
+                }
+              ]
+            }
+          ]
+        },
+        "errors": [
+          {
+            "status": 400
+          },
+          {
+            "status": 409,
+            "metadata": {
+              "required": false,
+              "type": {
+                "kind": "union",
+                "name": "PostWidget409Metadata",
+                "members": [
+                  {
+                    "kind": "ref",
+                    "name": "WidgetMetadata"
+                  },
+                  {
+                    "kind": "string"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "tasks": [
+          "widget.create"
+        ],
+        "summary": "Create a widget.",
+        "description": "Creates a widget. A write repeated with the same `Idempotency-Key` is one write."
+      },
+      {
+        "operationId": "patchWidget",
+        "method": "PATCH",
+        "path": "/v1/widgets/{widget_id}",
+        "unit": "core",
+        "namespace": "studio.widgets",
+        "idempotent": true,
+        "timeoutMs": 30000,
+        "idempotencyKey": true,
+        "conditional": true,
+        "credentials": {
+          "actingUser": "required",
+          "acceptsShareToken": false,
+          "requiresSession": true,
+          "requiresSecretKey": false,
+          "takesNoCredential": false,
+          "pendingInvitee": false
+        },
+        "pathParameters": [
+          {
+            "name": "widget_id",
+            "type": {
+              "kind": "string",
+              "format": "uuid"
+            },
+            "description": "The widget changed."
+          }
+        ],
+        "queryParameters": [],
+        "headerParameters": [],
+        "requestBody": {
+          "required": true,
+          "content": [
+            {
+              "mediaType": "application/json",
+              "type": {
+                "kind": "ref",
+                "name": "WidgetUpdateParams"
+              }
+            }
+          ]
+        },
+        "success": {
+          "kind": "envelope",
+          "data": {
+            "type": {
+              "kind": "ref",
+              "name": "Widget"
+            }
+          },
+          "responses": [
+            {
+              "status": 200,
+              "headers": [
+                {
+                  "name": "ETag",
+                  "required": true,
+                  "type": {
+                    "kind": "string"
+                  },
+                  "description": "The widget's version."
+                },
+                {
+                  "name": "X-Request-Id",
+                  "required": true,
+                  "type": {
+                    "kind": "string"
+                  },
+                  "description": "The request's identifier."
+                }
+              ]
+            }
+          ]
+        },
+        "errors": [
+          {
+            "status": 404
+          },
+          {
+            "status": 412
+          }
+        ],
+        "tasks": [
+          "widget.update",
+          "widget.rename"
+        ],
+        "summary": "Update a widget.",
+        "description": "Changes the fields a request names, and no other.",
+        "deprecated": true
+      },
+      {
+        "operationId": "postWidgetImport",
+        "method": "POST",
+        "path": "/v1/widgets/import",
+        "unit": "core",
+        "namespace": "studio.widgets",
+        "idempotent": false,
+        "timeoutMs": 120000,
+        "idempotencyKey": true,
+        "conditional": false,
+        "credentials": {
+          "actingUser": "required",
+          "acceptsShareToken": false,
+          "requiresSession": true,
+          "requiresSecretKey": false,
+          "takesNoCredential": false,
+          "pendingInvitee": false
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headerParameters": [],
+        "requestBody": {
+          "required": true,
+          "content": [
+            {
+              "mediaType": "multipart/form-data",
+              "type": {
+                "kind": "object",
+                "name": "PostWidgetImportMultipartBody",
+                "properties": [
+                  {
+                    "name": "file",
+                    "required": true,
+                    "type": {
+                      "kind": "string",
+                      "format": "binary"
+                    },
+                    "description": "The file read."
+                  },
+                  {
+                    "name": "kind",
+                    "required": true,
+                    "type": {
+                      "kind": "ref",
+                      "name": "WidgetKind"
+                    },
+                    "description": "The kind imported."
+                  },
+                  {
+                    "name": "note",
+                    "required": false,
+                    "type": {
+                      "kind": "string"
+                    },
+                    "description": "A note kept with the import."
+                  },
+                  {
+                    "name": "copies",
+                    "required": false,
+                    "type": {
+                      "kind": "integer",
+                      "format": "int32"
+                    },
+                    "description": "How many copies are made."
+                  },
+                  {
+                    "name": "taken_at",
+                    "required": false,
+                    "type": {
+                      "kind": "string",
+                      "format": "date-time"
+                    },
+                    "description": "When the file was made."
+                  }
+                ],
+                "closed": true
+              },
+              "encoding": [
+                {
+                  "property": "file",
+                  "contentType": "application/gpx+xml"
+                }
+              ]
+            }
+          ]
+        },
+        "success": {
+          "kind": "envelope",
+          "data": {
+            "type": {
+              "kind": "ref",
+              "name": "Widget"
+            }
+          },
+          "responses": [
+            {
+              "status": 201,
+              "headers": []
+            }
+          ]
+        },
+        "errors": [
+          {
+            "status": 413
+          }
+        ],
+        "tasks": [
+          "widget.import"
+        ],
+        "summary": "Import a widget.",
+        "description": "Reads a widget from a file."
+      },
+      {
+        "operationId": "putWidgetPicture",
+        "method": "PUT",
+        "path": "/v1/widgets/{widget_id}/picture",
+        "unit": "core",
+        "namespace": "studio.widgets",
+        "idempotent": true,
+        "timeoutMs": 30000,
+        "idempotencyKey": false,
+        "conditional": false,
+        "credentials": {
+          "actingUser": "required",
+          "acceptsShareToken": false,
+          "requiresSession": true,
+          "requiresSecretKey": false,
+          "takesNoCredential": false,
+          "pendingInvitee": false
+        },
+        "pathParameters": [
+          {
+            "name": "widget_id",
+            "type": {
+              "kind": "string",
+              "format": "uuid"
+            },
+            "description": "The widget pictured."
+          }
+        ],
+        "queryParameters": [],
+        "headerParameters": [],
+        "requestBody": {
+          "required": false,
+          "content": [
+            {
+              "mediaType": "application/json",
+              "type": {
+                "kind": "ref",
+                "name": "WidgetPictureParams"
+              }
+            },
+            {
+              "mediaType": "multipart/form-data",
+              "type": {
+                "kind": "object",
+                "name": "PutWidgetPictureMultipartBody",
+                "properties": [
+                  {
+                    "name": "file",
+                    "required": true,
+                    "type": {
+                      "kind": "string",
+                      "format": "binary"
+                    },
+                    "description": "The picture."
+                  }
+                ],
+                "closed": true
+              }
+            }
+          ]
+        },
+        "success": {
+          "kind": "envelope",
+          "data": {
+            "type": {
+              "kind": "null"
+            }
+          },
+          "responses": [
+            {
+              "status": 200,
+              "headers": []
+            }
+          ]
+        },
+        "errors": [],
+        "summary": "Set a widget's picture."
+      },
+      {
+        "operationId": "getWidgetEvents",
+        "method": "GET",
+        "path": "/v1/widgets/{widget_id}/events",
+        "unit": "core",
+        "namespace": "agent.widgets",
+        "idempotent": true,
+        "idempotencyKey": false,
+        "conditional": false,
+        "credentials": {
+          "actingUser": "optional",
+          "acceptsShareToken": false,
+          "requiresSession": true,
+          "requiresSecretKey": false,
+          "takesNoCredential": false,
+          "pendingInvitee": false
+        },
+        "pathParameters": [
+          {
+            "name": "widget_id",
+            "type": {
+              "kind": "string",
+              "format": "uuid"
+            },
+            "description": "The widget followed."
+          }
+        ],
+        "queryParameters": [
+          {
+            "name": "since",
+            "required": true,
+            "type": {
+              "kind": "string"
+            },
+            "description": "The record the stream resumes after."
+          }
+        ],
+        "headerParameters": [],
+        "success": {
+          "kind": "event-stream",
+          "event": {
+            "kind": "ref",
+            "name": "WidgetEvent"
+          },
+          "responses": [
+            {
+              "status": 200,
+              "headers": []
+            }
+          ]
+        },
+        "errors": [
+          {
+            "status": 404
+          }
+        ],
+        "summary": "Follow a widget's events."
+      },
+      {
+        "operationId": "getWidgetExport",
+        "method": "GET",
+        "path": "/v1/widgets/{widget_id}/versions/{version}/export.{format}",
+        "unit": "admin",
+        "namespace": "admin.exports",
+        "idempotent": true,
+        "timeoutMs": 30000,
+        "idempotencyKey": false,
+        "conditional": false,
+        "credentials": {
+          "actingUser": "none",
+          "acceptsShareToken": false,
+          "requiresSession": false,
+          "requiresSecretKey": true,
+          "takesNoCredential": false,
+          "pendingInvitee": false
+        },
+        "pathParameters": [
+          {
+            "name": "widget_id",
+            "type": {
+              "kind": "string",
+              "format": "uuid"
+            },
+            "description": "The widget exported."
+          },
+          {
+            "name": "format",
+            "type": {
+              "kind": "ref",
+              "name": "WidgetFormat"
+            },
+            "description": "The file format."
+          },
+          {
+            "name": "version",
+            "type": {
+              "kind": "integer",
+              "format": "int64"
+            },
+            "description": "The version exported."
+          }
+        ],
+        "queryParameters": [],
+        "headerParameters": [],
+        "success": {
+          "kind": "binary",
+          "mediaTypes": [
+            "application/gpx+xml",
+            "text/csv"
+          ],
+          "responses": [
+            {
+              "status": 200,
+              "headers": [
+                {
+                  "name": "Content-Disposition",
+                  "required": true,
+                  "type": {
+                    "kind": "string"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "errors": [
+          {
+            "status": 404
+          }
+        ],
+        "summary": "Export a widget."
+      },
+      {
+        "operationId": "deleteWidget",
+        "method": "DELETE",
+        "path": "/v1/widgets/{widget_id}",
+        "unit": "admin",
+        "namespace": "admin.exports",
+        "idempotent": true,
+        "timeoutMs": 30000,
+        "idempotencyKey": true,
+        "conditional": true,
+        "notModified": true,
+        "credentials": {
+          "actingUser": "required",
+          "acceptsShareToken": false,
+          "requiresSession": true,
+          "requiresSecretKey": false,
+          "takesNoCredential": false,
+          "pendingInvitee": false
+        },
+        "pathParameters": [
+          {
+            "name": "widget_id",
+            "type": {
+              "kind": "string",
+              "format": "uuid"
+            },
+            "description": "The widget deleted."
+          }
+        ],
+        "queryParameters": [],
+        "headerParameters": [],
+        "success": {
+          "kind": "envelope",
+          "data": {
+            "type": {
+              "kind": "ref",
+              "name": "WidgetPosition",
+              "nullable": true
+            }
+          },
+          "responses": [
+            {
+              "status": 200,
+              "headers": []
+            }
+          ]
+        },
+        "errors": [
+          {
+            "status": 404
+          }
+        ],
+        "tasks": [
+          "widget.delete"
+        ],
+        "summary": "Delete a widget."
+      }
+    ],
+    "templates": [],
+    "schemas": [
+      {
+        "name": "Widget",
+        "kind": "object",
+        "usage": [
+          "response"
+        ],
+        "unit": "core",
+        "description": "A widget, as a read answers it.",
+        "properties": [
+          {
+            "name": "id",
+            "required": true,
+            "type": {
+              "kind": "string",
+              "format": "uuid"
+            },
+            "description": "The widget's identifier."
+          },
+          {
+            "name": "object",
+            "required": true,
+            "type": {
+              "kind": "string",
+              "const": "widget"
+            },
+            "description": "Always `widget`."
+          },
+          {
+            "name": "name",
+            "required": true,
+            "type": {
+              "kind": "string"
+            },
+            "description": "The widget's name."
+          },
+          {
+            "name": "description",
+            "required": true,
+            "type": {
+              "kind": "string",
+              "nullable": true
+            },
+            "description": "Free text, or null where it has none."
+          },
+          {
+            "name": "kind",
+            "required": true,
+            "type": {
+              "kind": "ref",
+              "name": "WidgetKind"
+            },
+            "description": "What it is."
+          },
+          {
+            "name": "size",
+            "required": false,
+            "type": {
+              "kind": "ref",
+              "name": "WidgetSize"
+            },
+            "description": "Its size, in pixels."
+          },
+          {
+            "name": "weight",
+            "required": false,
+            "type": {
+              "kind": "number",
+              "format": "double",
+              "nullable": true
+            },
+            "description": "Its weight, in grams."
+          },
+          {
+            "name": "count",
+            "required": true,
+            "type": {
+              "kind": "integer",
+              "format": "int64"
+            },
+            "description": "How many there are."
+          },
+          {
+            "name": "created_at",
+            "required": true,
+            "type": {
+              "kind": "string",
+              "format": "date-time"
+            },
+            "description": "When it was made."
+          },
+          {
+            "name": "updated_at",
+            "required": false,
+            "type": {
+              "kind": "string",
+              "format": "date-time",
+              "nullable": true
+            },
+            "description": "When it last changed."
+          },
+          {
+            "name": "homepage",
+            "required": false,
+            "type": {
+              "kind": "string",
+              "format": "uri"
+            },
+            "description": "Where it is shown."
+          },
+          {
+            "name": "tags",
+            "required": true,
+            "type": {
+              "kind": "array",
+              "items": {
+                "kind": "string"
+              }
+            },
+            "description": "Its tags."
+          },
+          {
+            "name": "moments",
+            "required": false,
+            "type": {
+              "kind": "array",
+              "items": {
+                "kind": "string",
+                "format": "date-time",
+                "nullable": true
+              }
+            },
+            "description": "When it was seen."
+          },
+          {
+            "name": "labels",
+            "required": false,
+            "type": {
+              "kind": "ref",
+              "name": "LocaleMap"
+            },
+            "description": "Its name in each language."
+          },
+          {
+            "name": "by_kind",
+            "required": false,
+            "type": {
+              "kind": "map",
+              "keys": {
+                "kind": "ref",
+                "name": "WidgetKind"
+              },
+              "values": {
+                "kind": "integer",
+                "format": "int32"
+              }
+            },
+            "description": "How many of each kind it holds."
+          },
+          {
+            "name": "positions",
+            "required": false,
+            "type": {
+              "kind": "map",
+              "values": {
+                "kind": "ref",
+                "name": "WidgetPosition"
+              }
+            },
+            "description": "Where it stands, by map."
+          },
+          {
+            "name": "extra",
+            "required": false,
+            "type": {
+              "kind": "any"
+            },
+            "description": "Whatever the owner keeps with it."
+          },
+          {
+            "name": "area",
+            "required": false,
+            "type": {
+              "kind": "ref",
+              "name": "GeoJSONPolygon"
+            },
+            "description": "The area it covers."
+          },
+          {
+            "name": "shape",
+            "required": false,
+            "type": {
+              "kind": "ref",
+              "name": "GeoJSONGeometry"
+            },
+            "description": "Its shape."
+          },
+          {
+            "name": "dimensions",
+            "required": false,
+            "type": {
+              "kind": "object",
+              "name": "WidgetDimensions",
+              "properties": [
+                {
+                  "name": "width",
+                  "required": true,
+                  "type": {
+                    "kind": "number",
+                    "format": "double"
+                  },
+                  "description": "The width."
+                },
+                {
+                  "name": "height",
+                  "required": true,
+                  "type": {
+                    "kind": "number",
+                    "format": "double"
+                  },
+                  "description": "The height."
+                }
+              ]
+            },
+            "description": "How large it is."
+          },
+          {
+            "name": "mode",
+            "required": false,
+            "type": {
+              "kind": "string",
+              "name": "WidgetMode",
+              "enum": [
+                "auto",
+                "manual"
+              ]
+            },
+            "description": "How it runs."
+          },
+          {
+            "name": "value",
+            "required": false,
+            "type": {
+              "kind": "union",
+              "name": "WidgetValue",
+              "members": [
+                {
+                  "kind": "string"
+                },
+                {
+                  "kind": "integer",
+                  "format": "int32"
+                },
+                {
+                  "kind": "array",
+                  "items": {
+                    "kind": "string"
+                  }
+                },
+                {
+                  "kind": "ref",
+                  "name": "WidgetPosition"
+                }
+              ]
+            },
+            "description": "A value of one of several types."
+          },
+          {
+            "name": "revision",
+            "required": true,
+            "readOnly": true,
+            "type": {
+              "kind": "integer",
+              "format": "int32"
+            },
+            "description": "The revision the server counts."
+          },
+          {
+            "name": "legacy_name",
+            "required": false,
+            "deprecated": true,
+            "type": {
+              "kind": "string"
+            },
+            "description": "The name it had before. Read `name` instead."
+          }
+        ]
+      },
+      {
+        "name": "WidgetCreateParams",
+        "kind": "object",
+        "usage": [
+          "request"
+        ],
+        "unit": "core",
+        "closed": true,
+        "description": "What a widget is created from.",
+        "properties": [
+          {
+            "name": "name",
+            "required": true,
+            "type": {
+              "kind": "string"
+            },
+            "description": "The widget's name."
+          },
+          {
+            "name": "kind",
+            "required": true,
+            "type": {
+              "kind": "ref",
+              "name": "WidgetKind"
+            },
+            "description": "What it is."
+          },
+          {
+            "name": "description",
+            "required": false,
+            "type": {
+              "kind": "string",
+              "nullable": true
+            },
+            "description": "Free text."
+          },
+          {
+            "name": "tags",
+            "required": false,
+            "type": {
+              "kind": "array",
+              "items": {
+                "kind": "string"
+              }
+            },
+            "description": "Its tags."
+          },
+          {
+            "name": "secret",
+            "required": false,
+            "writeOnly": true,
+            "type": {
+              "kind": "string"
+            },
+            "description": "A secret the server keeps."
+          },
+          {
+            "name": "visible",
+            "required": false,
+            "type": {
+              "kind": "boolean"
+            },
+            "default": true,
+            "description": "Whether it is shown."
+          }
+        ]
+      },
+      {
+        "name": "WidgetUpdateParams",
+        "kind": "object",
+        "usage": [
+          "request"
+        ],
+        "unit": "core",
+        "closed": true,
+        "description": "What a widget's update changes.",
+        "properties": [
+          {
+            "name": "name",
+            "required": false,
+            "type": {
+              "kind": "string"
+            },
+            "description": "The widget's name."
+          },
+          {
+            "name": "description",
+            "required": false,
+            "type": {
+              "kind": "string",
+              "nullable": true
+            },
+            "description": "Free text; `null` clears it."
+          },
+          {
+            "name": "position",
+            "required": false,
+            "type": {
+              "kind": "ref",
+              "name": "WidgetPosition",
+              "nullable": true
+            },
+            "description": "Where it stands; `null` clears it."
+          },
+          {
+            "name": "seen_at",
+            "required": false,
+            "type": {
+              "kind": "array",
+              "items": {
+                "kind": "string",
+                "format": "date-time"
+              },
+              "nullable": true
+            },
+            "description": "When it was seen; `null` clears it."
+          }
+        ]
+      },
+      {
+        "name": "WidgetPosition",
+        "kind": "object",
+        "usage": [
+          "request",
+          "response"
+        ],
+        "unit": "core",
+        "description": "Where a widget stands.",
+        "properties": [
+          {
+            "name": "lat",
+            "required": true,
+            "type": {
+              "kind": "number",
+              "format": "double"
+            },
+            "description": "Its latitude."
+          },
+          {
+            "name": "lng",
+            "required": true,
+            "type": {
+              "kind": "number",
+              "format": "double"
+            },
+            "description": "Its longitude."
+          },
+          {
+            "name": "label",
+            "required": false,
+            "type": {
+              "kind": "string",
+              "nullable": true
+            },
+            "description": "A label shown beside it."
+          }
+        ]
+      },
+      {
+        "name": "WidgetPictureParams",
+        "kind": "object",
+        "usage": [
+          "request"
+        ],
+        "unit": "core",
+        "closed": true,
+        "description": "A picture named by its address.",
+        "properties": [
+          {
+            "name": "url",
+            "required": true,
+            "type": {
+              "kind": "string",
+              "format": "uri"
+            },
+            "description": "Where the picture is."
+          }
+        ]
+      },
+      {
+        "name": "WidgetKind",
+        "kind": "enum",
+        "usage": [
+          "request",
+          "response"
+        ],
+        "unit": "core",
+        "description": "What a widget is.",
+        "valueType": "string",
+        "members": [
+          {
+            "value": "gear",
+            "name": "WidgetKindGear",
+            "description": "A gear."
+          },
+          {
+            "value": "tool",
+            "name": "WidgetKindTool",
+            "description": "A tool. Use `gear` instead.",
+            "deprecated": true
+          },
+          {
+            "value": "all",
+            "name": "WidgetKindAll",
+            "description": "Every kind.",
+            "includes": [
+              "gear",
+              "tool"
+            ]
+          },
+          {
+            "value": "paired",
+            "name": "WidgetKindPaired",
+            "description": "A pair.",
+            "needs": [
+              "gear"
+            ]
+          },
+          {
+            "value": "default",
+            "name": "WidgetKindDefault",
+            "description": "The kind a widget takes where none is named."
+          }
+        ]
+      },
+      {
+        "name": "WidgetSize",
+        "kind": "enum",
+        "usage": [
+          "response"
+        ],
+        "unit": "core",
+        "description": "A widget's size, in pixels.",
+        "valueType": "integer",
+        "format": "int32",
+        "members": [
+          {
+            "value": 256,
+            "name": "WidgetSize256",
+            "description": "256 pixels."
+          },
+          {
+            "value": 512,
+            "name": "WidgetSize512",
+            "description": "512 pixels."
+          }
+        ]
+      },
+      {
+        "name": "WidgetFormat",
+        "kind": "enum",
+        "usage": [
+          "request"
+        ],
+        "unit": "admin",
+        "description": "A file format.",
+        "valueType": "string",
+        "members": [
+          {
+            "value": "gpx",
+            "name": "WidgetFormatGpx",
+            "description": "GPX."
+          },
+          {
+            "value": "csv",
+            "name": "WidgetFormatCsv",
+            "description": "CSV."
+          },
+          {
+            "value": "3mf",
+            "name": "WidgetFormat3mf",
+            "description": "3MF."
+          }
+        ]
+      },
+      {
+        "name": "ListMetadata",
+        "kind": "object",
+        "usage": [
+          "response"
+        ],
+        "unit": "core",
+        "description": "What a page says about the listing.",
+        "properties": [
+          {
+            "name": "pagination",
+            "required": true,
+            "type": {
+              "kind": "ref",
+              "name": "Pagination"
+            },
+            "description": "Where the next page starts."
+          }
+        ]
+      },
+      {
+        "name": "Pagination",
+        "kind": "object",
+        "usage": [
+          "response"
+        ],
+        "unit": "core",
+        "description": "A page's position in its listing.",
+        "properties": [
+          {
+            "name": "next_cursor",
+            "required": true,
+            "type": {
+              "kind": "string",
+              "nullable": true
+            },
+            "description": "The next page's cursor, null on the last."
+          },
+          {
+            "name": "limit",
+            "required": true,
+            "type": {
+              "kind": "integer",
+              "format": "int32"
+            },
+            "description": "The page size."
+          }
+        ]
+      },
+      {
+        "name": "WidgetMetadata",
+        "kind": "object",
+        "usage": [
+          "response"
+        ],
+        "unit": "core",
+        "description": "What a write says about what it made.",
+        "properties": [
+          {
+            "name": "created",
+            "required": true,
+            "type": {
+              "kind": "object",
+              "name": "WidgetMetadataCreated",
+              "properties": [
+                {
+                  "name": "id",
+                  "required": true,
+                  "type": {
+                    "kind": "string"
+                  },
+                  "description": "The part made."
+                }
+              ]
+            },
+            "description": "The part made."
+          }
+        ]
+      },
+      {
+        "name": "WidgetEvent",
+        "kind": "union",
+        "usage": [
+          "response"
+        ],
+        "unit": "core",
+        "description": "One frame of a widget's event stream.",
+        "discriminator": "type",
+        "members": [
+          {
+            "value": "created",
+            "type": "WidgetCreatedEvent"
+          },
+          {
+            "value": "deleted",
+            "type": "WidgetDeletedEvent"
+          }
+        ]
+      },
+      {
+        "name": "WidgetCreatedEvent",
+        "kind": "object",
+        "usage": [
+          "response"
+        ],
+        "unit": "core",
+        "description": "A widget was made.",
+        "properties": [
+          {
+            "name": "type",
+            "required": true,
+            "discriminatorValue": "created",
+            "type": {
+              "kind": "ref",
+              "name": "WidgetEventType"
+            },
+            "description": "The frame's kind."
+          },
+          {
+            "name": "widget",
+            "required": true,
+            "type": {
+              "kind": "ref",
+              "name": "Widget"
+            },
+            "description": "The widget made."
+          }
+        ]
+      },
+      {
+        "name": "WidgetDeletedEvent",
+        "kind": "object",
+        "usage": [
+          "response"
+        ],
+        "unit": "core",
+        "description": "A widget was deleted.",
+        "properties": [
+          {
+            "name": "type",
+            "required": true,
+            "discriminatorValue": "deleted",
+            "type": {
+              "kind": "ref",
+              "name": "WidgetEventType"
+            },
+            "description": "The frame's kind."
+          },
+          {
+            "name": "id",
+            "required": true,
+            "type": {
+              "kind": "string"
+            },
+            "description": "The widget deleted."
+          }
+        ]
+      },
+      {
+        "name": "WidgetEventType",
+        "kind": "enum",
+        "usage": [
+          "response"
+        ],
+        "unit": "core",
+        "description": "A frame's kind.",
+        "valueType": "string",
+        "members": [
+          {
+            "value": "created",
+            "name": "WidgetEventTypeCreated",
+            "description": "Made."
+          },
+          {
+            "value": "deleted",
+            "name": "WidgetEventTypeDeleted",
+            "description": "Deleted."
+          }
+        ]
+      },
+      {
+        "name": "LocaleMap",
+        "kind": "alias",
+        "usage": [
+          "response"
+        ],
+        "unit": "core",
+        "description": "A text in each language, by its tag.",
+        "type": {
+          "kind": "map",
+          "values": {
+            "kind": "string",
+            "nullable": true
+          }
+        }
+      },
+      {
+        "name": "WidgetTileJson",
+        "kind": "alias",
+        "usage": [
+          "response"
+        ],
+        "unit": "core",
+        "description": "A TileJSON document.",
+        "type": {
+          "kind": "map",
+          "values": {
+            "kind": "any"
+          }
+        }
+      },
+      {
+        "name": "GeoJSONGeometry",
+        "kind": "geojson",
+        "usage": [
+          "request",
+          "response"
+        ],
+        "unit": "core",
+        "description": "A GeoJSON geometry.",
+        "geometry": "Geometry"
+      },
+      {
+        "name": "GeoJSONPolygon",
+        "kind": "geojson",
+        "usage": [
+          "request",
+          "response"
+        ],
+        "unit": "core",
+        "description": "A GeoJSON polygon.",
+        "geometry": "Polygon"
+      },
+      {
+        "name": "Error",
+        "kind": "object",
+        "role": "envelope",
+        "usage": [
+          "response"
+        ],
+        "unit": "core",
+        "description": "One error of a failed answer.",
+        "properties": [
+          {
+            "name": "message",
+            "required": true,
+            "type": {
+              "kind": "string"
+            },
+            "description": "What went wrong."
+          },
+          {
+            "name": "path",
+            "required": false,
+            "type": {
+              "kind": "array",
+              "items": {
+                "kind": "union",
+                "name": "ErrorPathItem",
+                "members": [
+                  {
+                    "kind": "string"
+                  },
+                  {
+                    "kind": "integer"
+                  }
+                ]
+              }
+            },
+            "description": "Where."
+          },
+          {
+            "name": "extensions",
+            "required": true,
+            "type": {
+              "kind": "object",
+              "name": "ErrorExtensions",
+              "properties": [
+                {
+                  "name": "code",
+                  "required": true,
+                  "type": {
+                    "kind": "string",
+                    "name": "ErrorExtensionsCode",
+                    "enum": [
+                      "BAD_REQUEST",
+                      "NOT_FOUND",
+                      "LIMIT_REACHED"
+                    ]
+                  },
+                  "description": "What a program branches on."
+                }
+              ]
+            },
+            "description": "What the entry says to a program."
+          }
+        ]
+      },
+      {
+        "name": "OkResponse",
+        "kind": "alias",
+        "role": "envelope",
+        "usage": [
+          "response"
+        ],
+        "unit": "core",
+        "description": "A success.",
+        "type": {
+          "kind": "map",
+          "values": {
+            "kind": "any"
+          }
+        }
+      },
+      {
+        "name": "WebhookEvent",
+        "kind": "object",
+        "usage": [
+          "response"
+        ],
+        "unit": "admin",
+        "description": "A change, as an endpoint receives it.",
+        "properties": [
+          {
+            "name": "id",
+            "required": true,
+            "type": {
+              "kind": "string",
+              "format": "uuid"
+            },
+            "description": "The event's identifier."
+          },
+          {
+            "name": "object",
+            "required": true,
+            "type": {
+              "kind": "string",
+              "const": "webhook_event"
+            },
+            "description": "Always `webhook_event`."
+          },
+          {
+            "name": "type",
+            "required": true,
+            "type": {
+              "kind": "ref",
+              "name": "WebhookEventType"
+            },
+            "description": "What happened."
+          },
+          {
+            "name": "created_at",
+            "required": true,
+            "type": {
+              "kind": "string",
+              "format": "date-time"
+            },
+            "description": "When it happened."
+          },
+          {
+            "name": "data",
+            "required": true,
+            "type": {
+              "kind": "ref",
+              "name": "WebhookEventData"
+            },
+            "description": "The object, and what the change moved."
+          },
+          {
+            "name": "request",
+            "required": true,
+            "type": {
+              "kind": "ref",
+              "name": "WebhookEventRequest",
+              "nullable": true
+            },
+            "description": "The request that made the change."
+          }
+        ]
+      },
+      {
+        "name": "WebhookEventData",
+        "kind": "object",
+        "usage": [
+          "response"
+        ],
+        "unit": "admin",
+        "description": "What an event says about its object.",
+        "properties": [
+          {
+            "name": "object",
+            "required": true,
+            "type": {
+              "kind": "ref",
+              "name": "WebhookEventObject"
+            },
+            "description": "The object once the change was made."
+          },
+          {
+            "name": "previous_attributes",
+            "required": false,
+            "type": {
+              "kind": "map",
+              "values": {
+                "kind": "any"
+              }
+            },
+            "description": "The fields the change moved."
+          }
+        ]
+      },
+      {
+        "name": "WebhookEventObject",
+        "kind": "union",
+        "usage": [
+          "response"
+        ],
+        "unit": "admin",
+        "description": "The object an event carries.",
+        "discriminator": "object",
+        "members": [
+          {
+            "value": "widget",
+            "type": "WidgetEventObject"
+          },
+          {
+            "value": "gadget",
+            "type": "GadgetEventObject"
+          }
+        ]
+      },
+      {
+        "name": "WidgetEventObject",
+        "kind": "object",
+        "usage": [
+          "response"
+        ],
+        "unit": "admin",
+        "description": "A widget, as an event carries it.",
+        "properties": [
+          {
+            "name": "object",
+            "required": true,
+            "discriminatorValue": "widget",
+            "type": {
+              "kind": "string",
+              "const": "widget"
+            },
+            "description": "Always `widget`."
+          },
+          {
+            "name": "id",
+            "required": true,
+            "type": {
+              "kind": "string"
+            },
+            "description": "The widget's identifier."
+          },
+          {
+            "name": "name",
+            "required": true,
+            "type": {
+              "kind": "string"
+            },
+            "description": "Its name."
+          },
+          {
+            "name": "description",
+            "required": true,
+            "type": {
+              "kind": "string",
+              "nullable": true
+            },
+            "description": "Its description."
+          }
+        ]
+      },
+      {
+        "name": "GadgetEventObject",
+        "kind": "object",
+        "usage": [
+          "response"
+        ],
+        "unit": "admin",
+        "description": "A gadget, as an event carries it.",
+        "properties": [
+          {
+            "name": "object",
+            "required": true,
+            "discriminatorValue": "gadget",
+            "type": {
+              "kind": "string",
+              "const": "gadget"
+            },
+            "description": "Always `gadget`."
+          },
+          {
+            "name": "id",
+            "required": true,
+            "type": {
+              "kind": "string"
+            },
+            "description": "The gadget's identifier."
+          }
+        ]
+      },
+      {
+        "name": "WebhookEventType",
+        "kind": "enum",
+        "usage": [
+          "request",
+          "response"
+        ],
+        "unit": "admin",
+        "description": "What happened.",
+        "valueType": "string",
+        "members": [
+          {
+            "value": "gadget.deleted",
+            "name": "WebhookEventTypeGadgetDeleted",
+            "description": "A gadget was deleted."
+          },
+          {
+            "value": "widget.created",
+            "name": "WebhookEventTypeWidgetCreated",
+            "description": "A widget was made."
+          },
+          {
+            "value": "widget.updated",
+            "name": "WebhookEventTypeWidgetUpdated",
+            "description": "A widget changed."
+          }
+        ]
+      },
+      {
+        "name": "WebhookEventRequest",
+        "kind": "object",
+        "usage": [
+          "response"
+        ],
+        "unit": "admin",
+        "description": "The request that made a change.",
+        "properties": [
+          {
+            "name": "id",
+            "required": true,
+            "type": {
+              "kind": "string"
+            },
+            "description": "The request's identifier."
+          }
+        ]
+      }
+    ],
+    "webhooks": [
+      {
+        "type": "gadget.deleted",
+        "unit": "admin",
+        "envelope": "WebhookEvent",
+        "object": "GadgetEventObject",
+        "summary": "A gadget was deleted.",
+        "description": "A gadget was deleted.\n\nRecorded by:\n- `gadget.delete`, triggered by a cleanup. Always."
+      },
+      {
+        "type": "widget.created",
+        "unit": "admin",
+        "envelope": "WebhookEvent",
+        "object": "WidgetEventObject",
+        "summary": "A widget was made.",
+        "description": "A widget was made."
+      },
+      {
+        "type": "widget.updated",
+        "unit": "admin",
+        "envelope": "WebhookEvent",
+        "object": "WidgetEventObject",
+        "previousAttributes": [
+          "name",
+          "description"
+        ],
+        "summary": "A widget changed.",
+        "description": "A widget changed. `data.previous_attributes` carries the former `name` and `description`."
+      }
+    ]
+  },
+  "tiles": {
+    "origin": "https://tiles.example.com",
+    "operations": [
+      {
+        "operationId": "getWidgetLayers",
+        "method": "GET",
+        "path": "/v1/widget-layers",
+        "unit": "core",
+        "scope": "tiles",
+        "idempotent": true,
+        "timeoutMs": 30000,
+        "idempotencyKey": false,
+        "conditional": false,
+        "credentials": {
+          "actingUser": "none",
+          "acceptsShareToken": true,
+          "requiresSession": false,
+          "requiresSecretKey": false,
+          "takesNoCredential": true,
+          "pendingInvitee": false
+        },
+        "pathParameters": [],
+        "queryParameters": [],
+        "headerParameters": [],
+        "success": {
+          "kind": "envelope",
+          "data": {
+            "type": {
+              "kind": "ref",
+              "name": "TileLayers"
+            }
+          },
+          "responses": [
+            {
+              "status": 200,
+              "headers": []
+            }
+          ]
+        },
+        "errors": [
+          {
+            "status": 429
+          }
+        ],
+        "summary": "List the widget layers."
+      }
+    ],
+    "templates": [
+      {
+        "operationId": "getWidgetTile",
+        "method": "GET",
+        "path": "/v1/widgets/{variant}/{z}/{x}/{y}",
+        "unit": "core",
+        "scope": "tiles",
+        "idempotent": true,
+        "timeoutMs": 30000,
+        "idempotencyKey": false,
+        "conditional": false,
+        "credentials": {
+          "actingUser": "none",
+          "acceptsShareToken": true,
+          "requiresSession": false,
+          "requiresSecretKey": false,
+          "takesNoCredential": false,
+          "pendingInvitee": false
+        },
+        "pathParameters": [
+          {
+            "name": "variant",
+            "type": {
+              "kind": "ref",
+              "name": "TileSize"
+            },
+            "description": "The tile size."
+          },
+          {
+            "name": "z",
+            "type": {
+              "kind": "integer",
+              "format": "int32"
+            },
+            "description": "Zoom."
+          },
+          {
+            "name": "x",
+            "type": {
+              "kind": "integer",
+              "format": "int32"
+            },
+            "description": "Column."
+          },
+          {
+            "name": "y",
+            "type": {
+              "kind": "integer",
+              "format": "int32"
+            },
+            "description": "Row."
+          }
+        ],
+        "queryParameters": [
+          {
+            "name": "surface",
+            "required": false,
+            "type": {
+              "kind": "string"
+            },
+            "description": "Which surface is drawn."
+          }
+        ],
+        "headerParameters": [],
+        "success": {
+          "kind": "binary",
+          "mediaTypes": [
+            "application/x-protobuf",
+            "application/json"
+          ],
+          "documents": [
+            {
+              "mediaType": "application/json",
+              "type": {
+                "kind": "ref",
+                "name": "TileLayers"
+              }
+            }
+          ],
+          "responses": [
+            {
+              "status": 200,
+              "headers": []
+            }
+          ]
+        },
+        "errors": [
+          {
+            "status": 404
+          }
+        ],
+        "summary": "A widget tile.",
+        "description": "A vector tile of the widgets."
+      }
+    ],
+    "schemas": [
+      {
+        "name": "TileLayers",
+        "kind": "object",
+        "usage": [
+          "response"
+        ],
+        "unit": "core",
+        "description": "The widget layers.",
+        "properties": [
+          {
+            "name": "layers",
+            "required": true,
+            "type": {
+              "kind": "array",
+              "items": {
+                "kind": "ref",
+                "name": "TileLayer"
+              }
+            },
+            "description": "Each layer."
+          }
+        ]
+      },
+      {
+        "name": "TileLayer",
+        "kind": "object",
+        "usage": [
+          "response"
+        ],
+        "unit": "core",
+        "description": "One widget layer.",
+        "properties": [
+          {
+            "name": "size",
+            "required": true,
+            "type": {
+              "kind": "ref",
+              "name": "TileSize"
+            },
+            "description": "Its tile size."
+          },
+          {
+            "name": "name",
+            "required": true,
+            "type": {
+              "kind": "string"
+            },
+            "description": "Its name."
+          }
+        ]
+      },
+      {
+        "name": "TileSize",
+        "kind": "enum",
+        "usage": [
+          "request",
+          "response"
+        ],
+        "unit": "core",
+        "description": "A tile size, in pixels.",
+        "valueType": "integer",
+        "format": "int32",
+        "members": [
+          {
+            "value": 512,
+            "name": "TileSize512",
+            "description": "512 pixels."
+          }
+        ]
+      },
+      {
+        "name": "Error",
+        "kind": "object",
+        "role": "envelope",
+        "usage": [
+          "response"
+        ],
+        "unit": "core",
+        "description": "One error of a failed tile answer.",
+        "properties": [
+          {
+            "name": "message",
+            "required": true,
+            "type": {
+              "kind": "string"
+            },
+            "description": "What went wrong."
+          },
+          {
+            "name": "extensions",
+            "required": true,
+            "type": {
+              "kind": "object",
+              "name": "ErrorExtensions",
+              "properties": [
+                {
+                  "name": "code",
+                  "required": true,
+                  "type": {
+                    "kind": "string",
+                    "name": "ErrorExtensionsCode",
+                    "enum": [
+                      "NOT_FOUND",
+                      "GATEWAY_TIMEOUT"
+                    ]
+                  },
+                  "description": "What a program branches on."
+                }
+              ]
+            },
+            "description": "What the entry says to a program."
+          }
+        ]
+      }
+    ]
+  },
+  "data": {
+    "origin": "https://data.example.com",
+    "endpoint": "/graphql",
+    "operations": [
+      {
+        "name": "widgets",
+        "input": "WidgetsInput",
+        "inputType": "WidgetsInput!",
+        "resultType": "WidgetsResult",
+        "scopes": [
+          "DATA"
+        ],
+        "timeoutMs": 30000,
+        "credentials": {
+          "acceptsShareToken": false,
+          "actingUser": "none",
+          "pendingInvitee": false,
+          "requiresSecretKey": false,
+          "requiresSession": true,
+          "takesNoCredential": false
+        },
+        "success": {
+          "responses": [
+            {
+              "headers": [],
+              "status": 200
+            }
+          ]
+        },
+        "selection": [
+          {
+            "name": "widgets",
+            "fields": [
+              {
+                "name": "id"
+              },
+              {
+                "name": "kind"
+              },
+              {
+                "name": "shape"
+              },
+              {
+                "name": "seenAt"
+              },
+              {
+                "name": "page"
+              },
+              {
+                "name": "tags"
+              },
+              {
+                "name": "parts",
+                "fields": [
+                  {
+                    "name": "name"
+                  },
+                  {
+                    "name": "weight"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "total"
+          }
+        ],
+        "document": "query Widgets($input: WidgetsInput!) {\n  widgets(input: $input) {\n    widgets {\n      id\n      kind\n      shape\n      seenAt\n      page\n      tags\n      parts {\n        name\n        weight\n      }\n    }\n    total\n  }\n}\n",
+        "description": "Finds the widgets near a place."
+      }
+    ],
+    "objects": [
+      {
+        "name": "WidgetsResult",
+        "description": "The widgets found.",
+        "fields": [
+          {
+            "name": "widgets",
+            "type": {
+              "kind": "array",
+              "items": {
+                "kind": "ref",
+                "name": "DataWidget"
+              }
+            },
+            "description": "Each widget."
+          },
+          {
+            "name": "total",
+            "type": {
+              "kind": "ref",
+              "name": "Int"
+            },
+            "description": "How many there are."
+          }
+        ]
+      },
+      {
+        "name": "DataWidget",
+        "description": "A widget.",
+        "fields": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "ref",
+              "name": "ID"
+            },
+            "description": "Its identifier."
+          },
+          {
+            "name": "kind",
+            "type": {
+              "kind": "ref",
+              "name": "DataWidgetKind"
+            },
+            "description": "What it is."
+          },
+          {
+            "name": "shape",
+            "type": {
+              "kind": "ref",
+              "name": "GeoJSON",
+              "nullable": true
+            },
+            "description": "Its shape."
+          },
+          {
+            "name": "seenAt",
+            "type": {
+              "kind": "ref",
+              "name": "DateTime",
+              "nullable": true
+            },
+            "description": "When it was seen."
+          },
+          {
+            "name": "page",
+            "type": {
+              "kind": "ref",
+              "name": "URL",
+              "nullable": true
+            },
+            "description": "Where it is shown."
+          },
+          {
+            "name": "tags",
+            "type": {
+              "kind": "array",
+              "items": {
+                "kind": "ref",
+                "name": "String",
+                "nullable": true
+              }
+            },
+            "description": "Its tags."
+          },
+          {
+            "name": "parts",
+            "type": {
+              "kind": "array",
+              "items": {
+                "kind": "ref",
+                "name": "DataPart"
+              }
+            },
+            "description": "Its parts.",
+            "deprecated": true
+          }
+        ]
+      },
+      {
+        "name": "DataPart",
+        "description": "A part.",
+        "fields": [
+          {
+            "name": "name",
+            "type": {
+              "kind": "ref",
+              "name": "String"
+            },
+            "description": "Its name."
+          },
+          {
+            "name": "weight",
+            "type": {
+              "kind": "ref",
+              "name": "Float",
+              "nullable": true
+            },
+            "description": "Its weight."
+          }
+        ]
+      }
+    ],
+    "inputs": [
+      {
+        "name": "WidgetsInput",
+        "description": "Where to look.",
+        "fields": [
+          {
+            "name": "near",
+            "required": true,
+            "type": {
+              "kind": "array",
+              "items": {
+                "kind": "array",
+                "items": {
+                  "kind": "ref",
+                  "name": "Float"
+                }
+              }
+            },
+            "description": "The positions looked near."
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "default": 10,
+            "type": {
+              "kind": "ref",
+              "name": "Int",
+              "nullable": true
+            },
+            "description": "How many widgets at most."
+          },
+          {
+            "name": "kind",
+            "required": false,
+            "type": {
+              "kind": "ref",
+              "name": "DataWidgetKind",
+              "nullable": true
+            },
+            "description": "Only widgets of this kind."
+          },
+          {
+            "name": "since",
+            "required": false,
+            "type": {
+              "kind": "ref",
+              "name": "DateTime",
+              "nullable": true
+            },
+            "description": "Only widgets seen since."
+          },
+          {
+            "name": "verified",
+            "required": false,
+            "default": false,
+            "type": {
+              "kind": "ref",
+              "name": "Boolean",
+              "nullable": true
+            },
+            "description": "Only verified widgets."
+          }
+        ]
+      }
+    ],
+    "enums": [
+      {
+        "name": "DataWidgetKind",
+        "description": "What a widget is.",
+        "members": [
+          {
+            "name": "GEAR",
+            "description": "A gear."
+          },
+          {
+            "name": "TOOL",
+            "description": "A tool. Use GEAR instead.",
+            "deprecated": true
+          },
+          {
+            "name": "POWER_TOOL",
+            "description": "A tool that runs on power."
+          },
+          {
+            "name": "GEAR_2",
+            "description": "A gear of the second generation."
+          }
+        ]
+      },
+      {
+        "name": "ErrorCode",
+        "description": "The codes a Data API error carries.",
+        "members": [
+          {
+            "name": "BAD_REQUEST",
+            "description": "The request was malformed."
+          },
+          {
+            "name": "PERSISTED_QUERY_NOT_SUPPORTED",
+            "description": "A code only the Data API declares."
+          }
+        ]
+      }
+    ],
+    "scalars": [
+      {
+        "name": "Boolean",
+        "builtin": true
+      },
+      {
+        "name": "DateTime",
+        "wire": {
+          "kind": "string",
+          "format": "date-time"
+        },
+        "description": "An instant."
+      },
+      {
+        "name": "Float",
+        "builtin": true
+      },
+      {
+        "name": "GeoJSON",
+        "wire": {
+          "kind": "geojson",
+          "geometry": "Geometry"
+        },
+        "description": "A geometry."
+      },
+      {
+        "name": "ID",
+        "builtin": true
+      },
+      {
+        "name": "Int",
+        "builtin": true
+      },
+      {
+        "name": "String",
+        "builtin": true
+      },
+      {
+        "name": "URL",
+        "wire": {
+          "kind": "string",
+          "format": "uri"
+        },
+        "description": "An absolute URL."
+      }
+    ]
+  }
+}

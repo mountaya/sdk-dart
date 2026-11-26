@@ -1,0 +1,79 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `dart run tool/generate.dart` from `sdk/model.json` of
+// mountaya/schemas, contract v0.0.0-golden, model digest
+// 0000000000000000000000000000000000000000000000000000000000000000.
+// Every name is the contract's, verbatim, its casing included, but an
+// enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
+// a wrong shape is a defect in the contract's description, fixed there and
+// printed again.
+
+// ignore_for_file: non_constant_identifier_names, unintended_html_in_doc_comment
+
+import 'dart:core' as core;
+
+import '../wire.dart' as wire;
+import 'data_widget_kind.dart';
+
+/// Where to look.
+final class WidgetsInput {
+  /// Creates a `WidgetsInput` from the properties it is given.
+  const WidgetsInput({
+    required this.near,
+    this.limit,
+    this.kind,
+    this.since,
+    this.verified,
+  });
+
+  /// The positions looked near.
+  final core.List<core.List<core.double>> near;
+
+  /// How many widgets at most.
+  final core.int? limit;
+
+  /// Only widgets of this kind.
+  final DataWidgetKind? kind;
+
+  /// Only widgets seen since.
+  final core.DateTime? since;
+
+  /// Only verified widgets.
+  final core.bool? verified;
+
+  /// Reads a `WidgetsInput` from the JSON object the contract describes,
+  /// ignoring every key it does not declare.
+  static WidgetsInput fromJson(core.Object? json) {
+    final map = wire.object(json);
+    return WidgetsInput(
+      near: wire.field(map, 'near', wire.listOf(wire.listOf(wire.number))),
+      limit: wire.fieldOrNull(map, 'limit', wire.integer),
+      kind: wire.fieldOrNull(map, 'kind', DataWidgetKind.fromJson),
+      since: wire.fieldOrNull(map, 'since', wire.dateTime),
+      verified: wire.fieldOrNull(map, 'verified', wire.boolean),
+    );
+  }
+
+  /// The JSON object the contract describes.
+  core.Map<core.String, core.Object?> toJson() => {
+    'near': near,
+    'limit': ?limit,
+    'kind': ?kind,
+    'since': ?wire.orNull(since, wire.writeDateTime),
+    'verified': ?verified,
+  };
+
+  @core.override
+  core.bool operator ==(core.Object other) =>
+      core.identical(this, other) ||
+      (other is WidgetsInput &&
+          wire.same(other.near, near) &&
+          other.limit == limit &&
+          other.kind == kind &&
+          other.since == since &&
+          other.verified == verified);
+
+  @core.override
+  core.int get hashCode =>
+      core.Object.hashAll([wire.hashOf(near), limit, kind, since, verified]);
+}

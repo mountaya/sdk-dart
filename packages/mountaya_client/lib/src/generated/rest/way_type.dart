@@ -1,0 +1,61 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `dart run tool/generate.dart` from `sdk/model.json` of
+// mountaya/schemas, contract v0.9.0, model digest
+// f9ded6dd4ca71cb8f89c6974c42adec77509ee9a19e5afd01c31b6ea9dcc33ea.
+// Every name is the contract's, verbatim, its casing included, but an
+// enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
+// a wrong shape is a defect in the contract's description, fixed there and
+// printed again.
+
+// ignore_for_file: non_constant_identifier_names, unintended_html_in_doc_comment
+
+import 'dart:core' as core;
+
+import '../wire.dart' as wire;
+
+/// Classification of the kind of way a stretch of route follows: the character
+/// of the path itself, rather than what it is paved with.
+///
+/// It is open: a value this build has never seen decodes as itself, and the
+/// constants below are the values the contract names today. It is an extension
+/// type, erased at run time, so `is` cannot tell it from a `String`: compare
+/// values.
+extension type const WayType(core.String value) implements core.String {
+  /// Unknown or unclassified way type.
+  static const WayType unknown = WayType('unknown');
+
+  /// State road or highway.
+  static const WayType stateRoad = WayType('state-road');
+
+  /// Standard road.
+  static const WayType road = WayType('road');
+
+  /// Urban street.
+  static const WayType street = WayType('street');
+
+  /// Walking or hiking path.
+  static const WayType path = WayType('path');
+
+  /// Unpaved track.
+  static const WayType track = WayType('track');
+
+  /// Designated cycleway.
+  static const WayType cycleway = WayType('cycleway');
+
+  /// Pedestrian footway.
+  static const WayType footway = WayType('footway');
+
+  /// Stairs or steps.
+  static const WayType steps = WayType('steps');
+
+  /// Ferry crossing.
+  static const WayType ferry = WayType('ferry');
+
+  /// Road under construction.
+  static const WayType construction = WayType('construction');
+
+  /// Reads a `WayType` from its wire value, which may be one this build has
+  /// never seen.
+  static WayType fromJson(core.Object? json) => WayType(wire.string(json));
+}

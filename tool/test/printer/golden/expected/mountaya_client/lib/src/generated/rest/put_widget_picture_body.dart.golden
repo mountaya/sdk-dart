@@ -1,0 +1,57 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `dart run tool/generate.dart` from `sdk/model.json` of
+// mountaya/schemas, contract v0.0.0-golden, model digest
+// 0000000000000000000000000000000000000000000000000000000000000000.
+// Every name is the contract's, verbatim, its casing included, but an
+// enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
+// a wrong shape is a defect in the contract's description, fixed there and
+// printed again.
+
+// ignore_for_file: non_constant_identifier_names, unintended_html_in_doc_comment
+
+import 'dart:core' as core;
+
+import '../../transport/contracts/operation_caller.dart' as transport;
+import 'put_widget_picture_multipart_body.dart';
+import 'widget_picture_params.dart';
+
+/// The body of `putWidgetPicture`, which the contract takes in more than one
+/// media type: one constructor to a media type, in the contract's order.
+final class PutWidgetPictureBody {
+  /// The body sent as `application/json`.
+  const PutWidgetPictureBody.json(WidgetPictureParams this.json)
+    : multipart = null;
+
+  /// The body sent as `multipart/form-data`.
+  const PutWidgetPictureBody.multipart(
+    PutWidgetPictureMultipartBody this.multipart,
+  ) : json = null;
+
+  /// The body as `application/json`, where it is sent so.
+  final WidgetPictureParams? json;
+
+  /// The body as `multipart/form-data`, where it is sent so.
+  final PutWidgetPictureMultipartBody? multipart;
+
+  /// The body as the request carries it.
+  transport.RequestBody toRequestBody() {
+    if (json case final value?) {
+      return transport.JsonBody(value.toJson());
+    }
+    if (multipart case final value?) {
+      return value.toMultipart();
+    }
+    throw core.StateError('a body in no media type');
+  }
+
+  @core.override
+  core.bool operator ==(core.Object other) =>
+      core.identical(this, other) ||
+      (other is PutWidgetPictureBody &&
+          other.json == json &&
+          other.multipart == multipart);
+
+  @core.override
+  core.int get hashCode => core.Object.hashAll([json, multipart]);
+}

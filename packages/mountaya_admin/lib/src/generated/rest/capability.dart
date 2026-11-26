@@ -1,0 +1,105 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `dart run tool/generate.dart` from `sdk/model.json` of
+// mountaya/schemas, contract v0.9.0, model digest
+// f9ded6dd4ca71cb8f89c6974c42adec77509ee9a19e5afd01c31b6ea9dcc33ea.
+// Every name is the contract's, verbatim, its casing included, but an
+// enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
+// a wrong shape is a defect in the contract's description, fixed there and
+// printed again.
+
+// ignore_for_file: implementation_imports, non_constant_identifier_names, unintended_html_in_doc_comment
+
+import 'dart:core' as core;
+
+import 'package:mountaya_client/src/generated/wire.dart' as wire;
+
+/// A product capability an organization holds. These are the units of access
+/// the account is entitled to, and four of them share a name with the
+/// publishable key scope they open: `publishing`, `studio-embedded`, `tiles`
+/// and `data`. A request under one of those scopes answers `402` while the
+/// organization does not hold the capability, and `data` opens the `mcp` scope
+/// as well. The other two do not. `studio-online` has no key scope of its own:
+/// it is what every change to an organization's itineraries, collections and
+/// zones needs, whichever credential sends it. `white-label` gates no request
+/// at all.
+///
+/// `publishing` is asked beyond its scope as well, whichever credential sends
+/// the request: publishing an itinerary or a zone needs it beside
+/// `studio-online`, downloading a draft as a file needs it, and what an
+/// organization has published, its share links and its hosted embed included,
+/// is served only while it holds it.
+///
+/// `data` is the one capability an organization obtains on its own: the first
+/// card it saves opens the metered Data API subscription, unless the customer,
+/// or that card, still owes an invoice, which is the `402` and opens nothing,
+/// and `data` is held while that subscription is in force. Every other
+/// capability is granted by the organization's agreement with Mountaya, and
+/// `data` can be granted that way as well. A new organization holds none of
+/// them.
+///
+/// An agreement grants what each product needs beside it. Embedded Studio
+/// (`studio-embedded`) is granted with Map Studio (`studio-online`), the Tile
+/// API (`tiles`) and the Data API (`data`), since the editor it mounts edits
+/// through Map Studio, draws its map on the Tile API and asks its previews of
+/// the Data API. Map Publishing (`publishing`) is granted with the
+/// `published-itineraries` and `published-zones` limits it is held to. Mountaya
+/// does not record an agreement that leaves one of them out.
+///
+/// It is open: a value this build has never seen decodes as itself, and the
+/// constants below are the values the contract names today. It is an extension
+/// type, erased at run time, so `is` cannot tell it from a `String`: compare
+/// values.
+extension type const Capability(core.String value) implements core.String {
+  /// Map Studio, the editor, with live collaboration and the in-studio agent.
+  /// Every change to an organization's itineraries, collections and zones needs
+  /// it, so an organization that does not hold it reads, deletes and takes down
+  /// what it has and makes nothing new. Publishing an itinerary or a zone needs
+  /// Map Publishing beside it. Granted by the organization's agreement. A
+  /// person's personal space, owned by no organization, is a separate matter
+  /// that no organization's agreement decides.
+  static const Capability studioOnline = Capability('studio-online');
+
+  /// Map Publishing, for putting an organization's maps in front of people
+  /// outside it. It covers publishing an itinerary or a zone, within the
+  /// `published-itineraries` and `published-zones` limits the organization's
+  /// agreement sets, Mountaya's hosted embed, which renders an interactive map
+  /// inside another site, share links, downloading an itinerary as a route file
+  /// such as GPX, the draft included, and video export. While the organization
+  /// does not hold it, what it has published is withdrawn rather than refused,
+  /// its share links, its hosted embed and its published snapshots answering as
+  /// if nothing were published, and taking an itinerary or a zone down never
+  /// needs it. Granted by the organization's agreement. The tiles Mountaya's
+  /// hosted embed draws are recorded as the organization's Tile API usage on
+  /// the `embedding` surface and counted toward its per-minute limit and its
+  /// monthly allowance, as its own clients' tiles are.
+  static const Capability publishing = Capability('publishing');
+
+  /// The Tile API. Granted by the organization's agreement. The hosted embed
+  /// does not need it, since the tiles it draws are gated on Map Publishing,
+  /// and share-link tiles do not either; each is recorded on a surface of its
+  /// own. The hosted embed's tiles count toward the organization's per-minute
+  /// limit and its monthly allowance, and share-link tiles never do.
+  static const Capability tiles = Capability('tiles');
+
+  /// The Data API, the Agent Skills and the MCP server, which a key reaches
+  /// through the `mcp` scope. Held while the metered Data API subscription the
+  /// organization's first card opens is in force, or by the organization's
+  /// agreement.
+  static const Capability data = Capability('data');
+
+  /// Embedded Studio, the editor mounted inside a customer's own product, which
+  /// is what a publishable key needs to act as a member. Granted by the
+  /// organization's agreement.
+  static const Capability studioEmbedded = Capability('studio-embedded');
+
+  /// Suppression of the Mountaya mark on an embedded map and on exported video.
+  /// Granted by the organization's agreement. Tile attribution is a licence
+  /// obligation and is never suppressed by it.
+  static const Capability whiteLabel = Capability('white-label');
+
+  /// Reads a `Capability` from its wire value, which may be one this build has
+  /// never seen.
+  static Capability fromJson(core.Object? json) =>
+      Capability(wire.string(json));
+}

@@ -1,0 +1,44 @@
+# The outside-in Flutter consumer (SPEC.md section 7): an app on Android and iOS that takes all
+# four packages by path and compiles against their public libraries alone. It sits outside the
+# workspace, so it resolves the packages the way an app does, and it is what `mise run build`
+# compiles for Android and iOS, the plugins' native sides with it. Never published.
+name: mountaya_consumer_app
+description: The outside-in Flutter app the SDK's Android and iOS builds compile.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.0
+  flutter: ">=3.44.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  mountaya_client:
+    path: ../../packages/mountaya_client
+  mountaya_elements_flutter:
+    path: ../../packages/mountaya_elements_flutter
+  mountaya_geo:
+    path: ../../packages/mountaya_geo
+  mountaya_navigation_flutter:
+    path: ../../packages/mountaya_navigation_flutter
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+
+# The packages pin each other exactly, as published versions. Outside the workspace those versions
+# are not on pub.dev yet, so each is taken from its directory instead, the one place a consumer
+# here departs from an app's pubspec.
+dependency_overrides:
+  mountaya_client:
+    path: ../../packages/mountaya_client
+  mountaya_elements_flutter:
+    path: ../../packages/mountaya_elements_flutter
+  mountaya_geo:
+    path: ../../packages/mountaya_geo
+  mountaya_navigation_flutter:
+    path: ../../packages/mountaya_navigation_flutter

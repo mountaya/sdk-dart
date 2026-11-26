@@ -1,0 +1,49 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `dart run tool/generate.dart` from `sdk/model.json` of
+// mountaya/schemas, contract v0.0.0-golden, model digest
+// 0000000000000000000000000000000000000000000000000000000000000000.
+// Every name is the contract's, verbatim, its casing included, but an
+// enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
+// a wrong shape is a defect in the contract's description, fixed there and
+// printed again.
+
+// ignore_for_file: non_constant_identifier_names, unintended_html_in_doc_comment
+
+import 'dart:core' as core;
+
+import '../wire.dart' as wire;
+
+/// What a widget is.
+///
+/// It is open: a value this build has never seen decodes as itself, and the
+/// constants below are the values the contract names today. It is an extension
+/// type, erased at run time, so `is` cannot tell it from a `String`: compare
+/// values.
+extension type const WidgetKind(core.String value) implements core.String {
+  /// A gear.
+  static const WidgetKind gear = WidgetKind('gear');
+
+  /// A tool. Use `gear` instead.
+  @core.Deprecated('A tool.')
+  static const WidgetKind tool = WidgetKind('tool');
+
+  /// Every kind.
+  ///
+  /// It includes `gear` and `tool`: a key carrying it reaches what those scopes
+  /// reach.
+  static const WidgetKind all = WidgetKind('all');
+
+  /// A pair.
+  ///
+  /// A key carrying it carries `gear` beside it.
+  static const WidgetKind paired = WidgetKind('paired');
+
+  /// The kind a widget takes where none is named.
+  static const WidgetKind default_ = WidgetKind('default');
+
+  /// Reads a `WidgetKind` from its wire value, which may be one this build has
+  /// never seen.
+  static WidgetKind fromJson(core.Object? json) =>
+      WidgetKind(wire.string(json));
+}

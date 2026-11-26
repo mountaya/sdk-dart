@@ -1,0 +1,77 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `dart run tool/generate.dart` from `sdk/model.json` of
+// mountaya/schemas, contract v0.0.0-golden, model digest
+// 0000000000000000000000000000000000000000000000000000000000000000.
+// Every name is the contract's, verbatim, its casing included, but an
+// enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
+// a wrong shape is a defect in the contract's description, fixed there and
+// printed again.
+
+// ignore_for_file: non_constant_identifier_names, unintended_html_in_doc_comment
+
+import 'dart:core' as core;
+import 'dart:typed_data' as typed_data;
+
+import '../../transport/contracts/operation_caller.dart' as transport;
+import '../wire.dart' as wire;
+import 'widget_kind.dart';
+
+/// The `multipart/form-data` body the contract writes inline, one part to a
+/// property.
+final class PostWidgetImportMultipartBody {
+  /// Creates the form from the parts it is given.
+  const PostWidgetImportMultipartBody({
+    required this.file,
+    required this.kind,
+    this.note,
+    this.copies,
+    this.taken_at,
+  });
+
+  /// The file read.
+  final typed_data.Uint8List file;
+
+  /// The kind imported.
+  final WidgetKind kind;
+
+  /// A note kept with the import.
+  final core.String? note;
+
+  /// How many copies are made.
+  final core.int? copies;
+
+  /// When the file was made.
+  final core.DateTime? taken_at;
+
+  /// The form as the request carries it: one part to a property, in the
+  /// contract's order, and none for a property left `null`.
+  transport.MultipartBody toMultipart() => transport.MultipartBody(
+    fields: {
+      'kind': kind,
+      'note': ?note,
+      if (copies case final value?) 'copies': value.toString(),
+      if (taken_at case final value?) 'taken_at': wire.writeDateTime(value),
+    },
+    files: {
+      'file': transport.MultipartFile(
+        bytes: file,
+        contentType: 'application/gpx+xml',
+      ),
+    },
+  );
+
+  @core.override
+  core.bool operator ==(core.Object other) =>
+      core.identical(this, other) ||
+      (other is PostWidgetImportMultipartBody &&
+          wire.same(other.file, file) &&
+          other.kind == kind &&
+          other.note == note &&
+          other.copies == copies &&
+          other.taken_at == taken_at);
+
+  @core.override
+  core.int get hashCode =>
+      core.Object.hashAll([wire.hashOf(file), kind, note, copies, taken_at]);
+}

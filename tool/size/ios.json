@@ -1,0 +1,92 @@
+{
+  "platform": "ios",
+  "scenario": 2,
+  "build": "flutter build ios --release --no-codesign --analyze-size --dart-define=MOUNTAYA_PUBLISHABLE_KEY=pk_size_gate --dart-define=MOUNTAYA_ITINERARY_ID=itin_size_gate --dart-define=MOUNTAYA_SESSION_URL=https://size-gate.invalid/session",
+  "flutter": "3.50.1",
+  "snapshot": 6908256,
+  "packages": {
+    "mountaya_admin": 0,
+    "mountaya_client": 333846,
+    "mountaya_elements_flutter": 622845,
+    "mountaya_geo": 621911,
+    "mountaya_navigation_flutter": 56839
+  },
+  "brought": {
+    "archive": {
+      "version": "4.7.1",
+      "bytes": 0
+    },
+    "async": {
+      "version": "2.13.1",
+      "bytes": 0
+    },
+    "crypto": {
+      "version": "3.0.8",
+      "bytes": 11738
+    },
+    "ffi": {
+      "version": "2.2.0",
+      "bytes": 0
+    },
+    "http": {
+      "version": "1.6.0",
+      "bytes": 12542
+    },
+    "http_parser": {
+      "version": "4.1.2",
+      "bytes": 0
+    },
+    "image": {
+      "version": "4.13.1",
+      "bytes": 0
+    },
+    "intl": {
+      "version": "0.20.3",
+      "bytes": 116271
+    },
+    "maplibre_gl": {
+      "version": "0.28.0",
+      "bytes": 263045
+    },
+    "maplibre_gl_platform_interface": {
+      "version": "0.28.0",
+      "bytes": 43157
+    },
+    "maplibre_gl_web": {
+      "version": "0.28.0",
+      "bytes": 0
+    },
+    "path": {
+      "version": "1.9.1",
+      "bytes": 0
+    },
+    "posix": {
+      "version": "6.5.4",
+      "bytes": 0
+    },
+    "source_span": {
+      "version": "1.10.2",
+      "bytes": 0
+    },
+    "string_scanner": {
+      "version": "1.4.1",
+      "bytes": 0
+    },
+    "term_glyph": {
+      "version": "1.2.2",
+      "bytes": 0
+    },
+    "timezone": {
+      "version": "0.11.2",
+      "bytes": 454228
+    },
+    "typed_data": {
+      "version": "1.4.0",
+      "bytes": 0
+    },
+    "web": {
+      "version": "1.1.2",
+      "bytes": 0
+    }
+  }
+}

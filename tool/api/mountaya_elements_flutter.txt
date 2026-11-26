@@ -1,0 +1,782 @@
+# The public API of mountaya_elements_flutter, printed from the analyzer by tool/api_baseline.dart.
+# Never edit it: after a deliberate change, `mise run api:update` rewrites it, and a
+# break needs the version bump SPEC.md section 10 names.
+
+library package:mountaya_elements_flutter/mountaya_elements_flutter.dart
+  final class AnalysisHandle<R>
+    constructor AnalysisHandle<R>({required String id, required R result})
+    field R result
+    field String id
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class CameraFit
+    constructor CameraFit({PixelPadding? padding, double? maxZoom, Duration? duration})
+    field Duration? duration
+    field PixelPadding? padding
+    field double? maxZoom
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class CameraMotion
+    constructor CameraMotion.ease([Duration? duration])
+    field CameraMotionKind kind
+    field Duration? duration
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+    static field CameraMotion fly
+    static field CameraMotion jump
+  enum CameraMotionKind
+    value ease
+    value fly
+    value jump
+  final class CameraTarget
+    constructor CameraTarget({List<double>? center, double? zoom, double? bearing, double? pitch})
+    field List<double>? center
+    field double? bearing
+    field double? pitch
+    field double? zoom
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class CompassControl extends StatelessWidget
+    constructor CompassControl({Key? key, MapEngine? map, bool enabled = true, void Function()? onTap, Map<String, String>? strings})
+    field Map<String, String>? strings
+    field MapEngine? map
+    field bool enabled
+    field void Function()? onTap
+    method Widget build(BuildContext context)
+  final class CursorMarkerPin
+    constructor CursorMarkerPin({required String? color, required String glyph})
+    field String glyph
+    field String? color
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class CursorMarkerPoint
+    constructor CursorMarkerPoint({required String id, required List<double> lngLat, String? color, String glyph = cursorMarkerGlyph})
+    field List<double> lngLat
+    field String glyph
+    field String id
+    field String? color
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  abstract interface class CursorMarkerTarget
+    constructor CursorMarkerTarget()
+    method void addMarker(MapMarker marker)
+    method void editMarker(String id, {List<double>? position, String? color, String? glyph, String? label})
+    method void removeMarker(String id)
+  final class DeviceGeolocation implements Geolocation
+    constructor DeviceGeolocation()
+    method Future<GeolocationFix> locate()
+    method Future<GeolocationPermission> permission()
+    method String toString()
+  final class DirectionsControl extends StatelessWidget
+    constructor DirectionsControl({Key? key, required void Function() onTap, bool enabled = true, Map<String, String>? strings})
+    field Map<String, String>? strings
+    field bool enabled
+    field void Function() onTap
+    method Widget build(BuildContext context)
+  final class DownloadControl extends StatelessWidget
+    constructor DownloadControl({Key? key, required void Function() onTap, bool enabled = true, Map<String, String>? strings})
+    field Map<String, String>? strings
+    field bool enabled
+    field void Function() onTap
+    method Widget build(BuildContext context)
+  final class EngineListenable<S> extends ChangeNotifier implements ValueListenable<S>
+    constructor EngineListenable<S>(Engine<S> engine)
+    field Engine<S> engine
+    getter S get value
+    method void addListener(void Function() listener)
+    method void dispose()
+    method void removeListener(void Function() listener)
+  extension EngineValueListenable<S> on Engine<S>
+    method ValueListenable<S> asValueListenable()
+  final class GeolocateControl extends StatefulWidget
+    constructor GeolocateControl({Key? key, MapEngine? map, bool enabled = true, bool? isLocating, void Function()? onTap, void Function(Object)? onError, Map<String, String>? strings})
+    field Map<String, String>? strings
+    field MapEngine? map
+    field bool enabled
+    field bool? isLocating
+    field void Function()? onTap
+    field void Function(Object)? onError
+    method State<GeolocateControl> createState()
+  abstract interface class Geolocation
+    constructor Geolocation.fromFunctions({required Future<GeolocationFix> Function() locate, required Future<GeolocationPermission> Function() permission})
+    method Future<GeolocationFix> locate()
+    method Future<GeolocationPermission> permission()
+  sealed class GeolocationFix
+    constructor GeolocationFix()
+    constructor GeolocationFix.located({required List<double> position, required double accuracyMeters})
+    constructor GeolocationFix.refused(GeolocationRefusal reason)
+  final class GeolocationLocated extends GeolocationFix
+    constructor GeolocationLocated({required List<double> position, required double accuracyMeters})
+    field List<double> position
+    field double accuracyMeters
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  enum GeolocationPermission
+    value denied
+    value granted
+    value prompt
+    value unknown
+  enum GeolocationRefusal
+    field String id
+    value denied
+    value noApi
+    value unavailable
+  final class GeolocationRefused extends GeolocationFix
+    constructor GeolocationRefused(GeolocationRefusal reason)
+    field GeolocationRefusal reason
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  enum GeometrySlot
+    field String id
+    value emphasis
+    value highlight
+    value preview
+  final class Glyph extends StatelessWidget
+    constructor Glyph({Key? key, required String name, GlyphSet? set, double size = 16, Color? color, String? label})
+    field Color? color
+    field GlyphSet? set
+    field String name
+    field String? label
+    field double size
+    method Widget build(BuildContext context)
+  final class InertGeolocation implements Geolocation
+    constructor InertGeolocation()
+    method Future<GeolocationFix> locate()
+    method Future<GeolocationPermission> permission()
+    method String toString()
+  final class ItineraryProfile extends StatefulWidget
+    constructor ItineraryProfile({Key? key, required ItineraryResourceCache cache, String? itineraryId, ReadSurface? surface, List<ItineraryLeg>? legs, MapEngine? map, UnitPreferences? units, List<StatStripStat> stats = defaultStatStripStats, ProfileColoring coloring = const ProfileColoring.plain(), List<ProfileClass> bands = const [], Set<ProfilePart> parts = ProfilePart.standard, ProfileAnchor anchor = ProfileAnchor.route, ProfileRange? window, String? highlighted, String? emphasisColor, String markerId = profileCursorMarkerId, String? markerColor, String Function(DateTime)? formatCutoffAt, bool enabled = true, void Function(ElevationPoint?)? onHover, void Function(ProfileRange)? onWindowChanged, void Function(String)? onSegmentTap, void Function(String)? onWaypointTap, void Function(Object)? onError, Map<String, String>? strings})
+    constructor ItineraryProfile.engine({Key? key, required ItineraryResourceEngine engine, List<ItineraryLeg>? legs, MapEngine? map, UnitPreferences? units, List<StatStripStat> stats = defaultStatStripStats, ProfileColoring coloring = const ProfileColoring.plain(), List<ProfileClass> bands = const [], Set<ProfilePart> parts = ProfilePart.standard, ProfileAnchor anchor = ProfileAnchor.route, ProfileRange? window, String? highlighted, String? emphasisColor, String markerId = profileCursorMarkerId, String? markerColor, String Function(DateTime)? formatCutoffAt, bool enabled = true, void Function(ElevationPoint?)? onHover, void Function(ProfileRange)? onWindowChanged, void Function(String)? onSegmentTap, void Function(String)? onWaypointTap, void Function(Object)? onError, Map<String, String>? strings})
+    field ItineraryResourceCache? cache
+    field ItineraryResourceEngine? engine
+    field List<ItineraryLeg>? legs
+    field List<ProfileClass> bands
+    field List<StatStripStat> stats
+    field Map<String, String>? strings
+    field MapEngine? map
+    field ProfileAnchor anchor
+    field ProfileColoring coloring
+    field ProfileRange? window
+    field ReadSurface? surface
+    field Set<ProfilePart> parts
+    field String Function(DateTime)? formatCutoffAt
+    field String markerId
+    field String? emphasisColor
+    field String? highlighted
+    field String? itineraryId
+    field String? markerColor
+    field UnitPreferences? units
+    field bool enabled
+    field void Function(ElevationPoint?)? onHover
+    field void Function(Object)? onError
+    field void Function(ProfileRange)? onWindowChanged
+    field void Function(String)? onSegmentTap
+    field void Function(String)? onWaypointTap
+    method State<ItineraryProfile> createState()
+  final class ItinerarySegmentTable extends StatefulWidget
+    constructor ItinerarySegmentTable({Key? key, required ItineraryResourceCache cache, String? itineraryId, ReadSurface? surface, List<ItineraryLeg>? legs, MapEngine? map, UnitPreferences? units, List<SegmentTableColumn> columns = defaultSegmentTableColumns, String? highlighted, String? emphasisColor, String markerId = segmentTableCursorMarkerId, String? markerColor, bool enabled = true, void Function(ItinerarySegmentRow?)? onHover, void Function(String)? onSegmentTap, void Function(Object)? onError, Map<String, String>? strings})
+    constructor ItinerarySegmentTable.engine({Key? key, required ItineraryResourceEngine engine, List<ItineraryLeg>? legs, MapEngine? map, UnitPreferences? units, List<SegmentTableColumn> columns = defaultSegmentTableColumns, String? highlighted, String? emphasisColor, String markerId = segmentTableCursorMarkerId, String? markerColor, bool enabled = true, void Function(ItinerarySegmentRow?)? onHover, void Function(String)? onSegmentTap, void Function(Object)? onError, Map<String, String>? strings})
+    field ItineraryResourceCache? cache
+    field ItineraryResourceEngine? engine
+    field List<ItineraryLeg>? legs
+    field List<SegmentTableColumn> columns
+    field Map<String, String>? strings
+    field MapEngine? map
+    field ReadSurface? surface
+    field String markerId
+    field String? emphasisColor
+    field String? highlighted
+    field String? itineraryId
+    field String? markerColor
+    field UnitPreferences? units
+    field bool enabled
+    field void Function(ItinerarySegmentRow?)? onHover
+    field void Function(Object)? onError
+    field void Function(String)? onSegmentTap
+    method State<ItinerarySegmentTable> createState()
+  final class ItinerarySparkline extends StatelessWidget
+    constructor ItinerarySparkline({Key? key, required ElevationSeries series, ProfileRange? lit, String? color})
+    field ElevationSeries series
+    field ProfileRange? lit
+    field String? color
+    method Widget build(BuildContext context)
+  final class ItineraryWaypointTable extends StatefulWidget
+    constructor ItineraryWaypointTable({Key? key, required ItineraryResourceCache cache, String? itineraryId, ReadSurface? surface, MapEngine? map, UnitPreferences? units, List<WaypointTableColumn> columns = defaultWaypointTableColumns, List<WaypointAmenity>? picked, String markerId = waypointTableCursorMarkerId, String? markerColor, String Function(DateTime)? formatCutoffAt, bool enabled = true, void Function(List<WaypointAmenity>)? onPickedChanged, void Function(ItineraryWaypointRow?)? onHover, void Function(String)? onWaypointTap, void Function(Object)? onError, Map<String, String>? strings})
+    constructor ItineraryWaypointTable.engine({Key? key, required ItineraryResourceEngine engine, MapEngine? map, UnitPreferences? units, List<WaypointTableColumn> columns = defaultWaypointTableColumns, List<WaypointAmenity>? picked, String markerId = waypointTableCursorMarkerId, String? markerColor, String Function(DateTime)? formatCutoffAt, bool enabled = true, void Function(List<WaypointAmenity>)? onPickedChanged, void Function(ItineraryWaypointRow?)? onHover, void Function(String)? onWaypointTap, void Function(Object)? onError, Map<String, String>? strings})
+    field ItineraryResourceCache? cache
+    field ItineraryResourceEngine? engine
+    field List<WaypointAmenity>? picked
+    field List<WaypointTableColumn> columns
+    field Map<String, String>? strings
+    field MapEngine? map
+    field ReadSurface? surface
+    field String Function(DateTime)? formatCutoffAt
+    field String markerId
+    field String? itineraryId
+    field String? markerColor
+    field UnitPreferences? units
+    field bool enabled
+    field void Function(ItineraryWaypointRow?)? onHover
+    field void Function(List<WaypointAmenity>)? onPickedChanged
+    field void Function(Object)? onError
+    field void Function(String)? onWaypointTap
+    method State<ItineraryWaypointTable> createState()
+  final class LayersPanel extends StatefulWidget
+    constructor LayersPanel({Key? key, required LayersSelectionEngine selection, bool Function(String)? isLocked, void Function(String)? onLockedTap, ImageProvider<Object>? Function(LayersPanelChoice, String)? thumbnail, bool offersTime = false, Map<String, String>? strings})
+    field ImageProvider<Object>? Function(LayersPanelChoice, String)? thumbnail
+    field LayersSelectionEngine selection
+    field Map<String, String>? strings
+    field bool Function(String)? isLocked
+    field bool offersTime
+    field void Function(String)? onLockedTap
+    method State<LayersPanel> createState()
+  abstract interface class LegEmphasisTarget
+    constructor LegEmphasisTarget()
+    method void clearGeometry(GeometrySlot slot)
+    method void setGeometry(GeoJsonGeometry? geometry, GeometrySlot slot, {String? color})
+  final class MapControls extends StatefulWidget
+    constructor MapControls({Key? key, MapEngine? map, bool zoom = true, bool compass = true, bool geolocate = false, bool layers = true, ImageProvider<Object>? Function(LayersPanelChoice, String)? thumbnail, bool offersTime = false, bool pois = false, bool preferences = true, MapCorner corner = MapCorner.topRight, MapPanel? openPanel, void Function(MapPanel?)? onOpenPanelChanged, UnitPreferences? unitPreferences, void Function(UnitPreferences)? onUnitPreferencesChanged, bool enabled = true, Map<String, String>? strings, List<Widget> children = const []})
+    field ImageProvider<Object>? Function(LayersPanelChoice, String)? thumbnail
+    field List<Widget> children
+    field Map<String, String>? strings
+    field MapCorner corner
+    field MapEngine? map
+    field MapPanel? openPanel
+    field UnitPreferences? unitPreferences
+    field bool compass
+    field bool enabled
+    field bool geolocate
+    field bool layers
+    field bool offersTime
+    field bool pois
+    field bool preferences
+    field bool zoom
+    field void Function(MapPanel?)? onOpenPanelChanged
+    field void Function(UnitPreferences)? onUnitPreferencesChanged
+    method State<MapControls> createState()
+  enum MapCorner
+    value bottomLeft
+    value bottomRight
+    value topLeft
+    value topRight
+  final class MapEngine implements Engine<MapState>, LayersSelectionTarget, GeolocateControlTarget, CursorMarkerTarget, LegEmphasisTarget
+    constructor MapEngine(Mountaya client, {Uri? style, TerrainVariant terrainVariant = tile_schema.TerrainVariant.light, CameraPose camera = const CameraPose(center: [0, 0], zoom: 0, pitch: 0, bearing: 0), Language? labelLanguage, MapPaint? paint, GlyphSet glyphs = GlyphSet.marker, Geolocation? geolocation, List<MapRequestRule> requestRules = const []})
+    field GlyphSet glyphs
+    field MapPaint paint
+    getter DateTime? get instant
+    getter Layers? get layersManifest
+    getter List<String> get credits
+    getter List<String> get enrichments
+    getter List<String> get specifications
+    getter MapState get state
+    getter Organization? get organization
+    getter OrganizationRead get organizationRead
+    getter String? get terrain
+    getter bool get isAccessRestrictionsVisible
+    method Future<AnalysisHandle<DirectionsResult>> addDirections(DirectionsInput input, {CameraFit? fit})
+    method Future<AnalysisHandle<DirectionsResult>> addDirectionsResult(DirectionsResult result, {CameraFit? fit})
+    method Future<AnalysisHandle<GeocodeResult>> addPlaces(GeocodeInput input, {CameraFit? fit})
+    method Future<AnalysisHandle<GeocodeResult>> addPlacesResult(GeocodeResult result, {CameraFit? fit})
+    method Future<AnalysisHandle<IsochronesResult>> addIsochrones(IsochronesInput input, {CameraFit? fit})
+    method Future<AnalysisHandle<IsochronesResult>> addIsochronesResult(IsochronesResult result, {CameraFit? fit})
+    method Future<AnalysisHandle<MatrixResult>> addMatrix(MatrixInput input, {MatrixResult? answered, CameraFit? fit})
+    method Future<AnalysisHandle<SuggestionsResult>> addSuggestions(SuggestionsInput input, {int chosen = 0, CameraFit? fit})
+    method Future<AnalysisHandle<SuggestionsResult>> addSuggestionsResult(SuggestionsResult result, {int chosen = 0, CameraFit? fit})
+    method Future<DirectionsResult> editDirections(String id, {DirectionsInput Function(DirectionsInput)? patch, CameraFit? fit})
+    method Future<GeocodeResult> editPlaces(String id, {GeocodeInput Function(GeocodeInput)? patch, CameraFit? fit})
+    method Future<IsochronesResult> editIsochrones(String id, {IsochronesInput Function(IsochronesInput)? patch, CameraFit? fit})
+    method Future<Layers> loadLayers()
+    method Future<List<QueriedFeature>> queryFeaturesAt(List<double> point)
+    method Future<List<double>> locate()
+    method Future<MatrixResult> editMatrix(String id, {MatrixInput Function(MatrixInput)? patch, CameraFit? fit})
+    method Future<Organization?> loadOrganization()
+    method Future<PoisResult> editPointsOfInterest({PoisInput Function(PoisInput)? patch, CameraFit? fit})
+    method Future<PoisResult> setPointsOfInterest(PoisInput input, {CameraFit? fit})
+    method Future<PoisResult> setPointsOfInterestResult(PoisResult result, {CameraFit? fit})
+    method Future<SuggestionsResult> editSuggestions(String id, {SuggestionsInput Function(SuggestionsInput)? patch, int? chosen, CameraFit? fit})
+    method Future<bool> isLocationRefused()
+    method Future<bool> setCollection(String id, {CameraFit? fit, AbortSignal? signal})
+    method Future<bool> setItinerary(String id, {CameraFit? fit, AbortSignal? signal})
+    method Future<double?> elevationAt(List<double> position)
+    method Future<void> addEnrichment(String slug)
+    method Future<void> clearOverlay()
+    method Future<void> removeEnrichment(String slug)
+    method Future<void> setInstant(DateTime? instant)
+    method Future<void> setItineraries({required bool shown})
+    method Future<void> setOverlay(String slug)
+    method Future<void> setTerrain([String? slug])
+    method Future<void> setTerrainVariant(TerrainVariant variant)
+    method Future<void> setZones({required bool shown})
+    method List<QueriedFeature> featuresAt(List<double> point)
+    method List<QueriedFeature> itinerariesAt(List<double> point)
+    method List<QueriedFeature> poisAt(List<double> point)
+    method List<QueriedFeature> zonesAt(List<double> point)
+    method List<String> drawnLayerKeys({int? rank})
+    method List<String> layerIds(String key)
+    method List<double> project(List<double> position)
+    method List<double> unproject(List<double> point)
+    method SlotGeometry geometry(GeometrySlot slot)
+    method Stream<MapEvent> events()
+    method Stream<MapState> subscribe()
+    method WaypointEdit? endWaypointEdit()
+    method bool isKeyVisible(String key)
+    method bool isLayerVisible(String id)
+    method void addLayer(MapLayer layer)
+    method void addMarker(MapMarker marker)
+    method void addSource(MapSource source)
+    method void beginWaypointEdit(String waypointId, {List<double>? position})
+    method void clearCollection()
+    method void clearDirections()
+    method void clearEnrichments()
+    method void clearGeometry(GeometrySlot slot)
+    method void clearIsochrones()
+    method void clearItinerary()
+    method void clearMarkers()
+    method void clearMatrix()
+    method void clearPlaces()
+    method void clearPointsOfInterest()
+    method void clearSpecifications()
+    method void clearSuggestions()
+    method void close()
+    method void ease(CameraTarget target)
+    method void easeIntoZoomRange(ZoomBounds window)
+    method void editGeometry(GeometrySlot slot, {GeoJsonGeometry? geometry, String? color})
+    method void editLayer(String id, {MapPatch? paint, MapPatch? layout})
+    method void editMarker(String id, {List<double>? position, String? color, String? glyph, String? label})
+    method void fitBounds(List<double> bounds, [CameraFit fit = const CameraFit()])
+    method void fly(CameraTarget target)
+    method void jump(CameraTarget target)
+    method void placeWaypoint(List<double> position, ScreenProjection projection)
+    method void removeAnalysis(String id)
+    method void removeLayer(String id)
+    method void removeMarker(String id)
+    method void removeSource(String id)
+    method void removeSpecification(String name)
+    method void resetNorth()
+    method void setAccessRestrictionsVisibility({required bool visible})
+    method void setActiveSegments(List<List<List<double>>> lines)
+    method void setGeometry(GeoJsonGeometry? geometry, GeometrySlot slot, {String? color})
+    method void setKeyVisibility(String key, {required bool visible})
+    method void setLabelLanguage(Language? language)
+    method void setLayerVisibility(String id, {required bool visible})
+    method void setLayersOrganization(String? organizationId)
+    method void setMaxBounds(List<double>? bounds)
+    method void setSearchHighlight(SearchHighlight? highlight, {HexColor? accent})
+    method void setSpecification(TileSpecification specification, String name)
+    method void setStyle(Uri? style)
+    method void setZoomBounds({ZoomLimit min = ZoomLimit.kept, ZoomLimit max = ZoomLimit.kept})
+    method void zoomIn()
+    method void zoomOut()
+    static field String poisAnalysisId
+  abstract final class MapEvent
+  final class MapEventAccessRefused extends MapEvent
+    constructor MapEventAccessRefused({required int status, required String url})
+    field String url
+    field int status
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class MapEventAccessRestored extends MapEvent
+    constructor MapEventAccessRestored()
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class MapEventFailure extends MapEvent
+    constructor MapEventFailure({required String url, required int? status, Object? cause})
+    field Object? cause
+    field String url
+    field int? status
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class MapEventFeatureHover extends MapEvent
+    constructor MapEventFeatureHover({required List<double> position, required List<QueriedFeature> features})
+    field List<QueriedFeature> features
+    field List<double> position
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class MapEventFeatureTap extends MapEvent
+    constructor MapEventFeatureTap({required List<double> position, required List<QueriedFeature> features})
+    field List<QueriedFeature> features
+    field List<double> position
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class MapEventLayersChange extends MapEvent
+    constructor MapEventLayersChange(Layers? layers)
+    field Layers? layers
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class MapEventLongTap extends MapEvent
+    constructor MapEventLongTap(MapTap tap)
+    field MapTap tap
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class MapEventTap extends MapEvent
+    constructor MapEventTap(MapTap tap)
+    field MapTap tap
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class MapException implements Exception
+    constructor MapException(MapExceptionKind kind, {required String name, GeolocationRefusal? reason})
+    field GeolocationRefusal? reason
+    field MapExceptionKind kind
+    field String name
+    getter String get message
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  extension type MapExceptionKind(String name)
+    field String name
+    getter String get id
+    static field MapExceptionKind analysisNotFound
+    static field MapExceptionKind cancelled
+    static field MapExceptionKind closed
+    static field MapExceptionKind fixRefused
+    static field MapExceptionKind kindMismatch
+    static field MapExceptionKind layerNotFound
+    static field MapExceptionKind markerNotFound
+    static field MapExceptionKind maxBoundsRefused
+    static field MapExceptionKind noInput
+    static field MapExceptionKind numberRefused
+    static field MapExceptionKind overlayNotFound
+    static field MapExceptionKind positionRefused
+    static field MapExceptionKind terrainNotFound
+    static field MapExceptionKind typeRefused
+    static field MapExceptionKind zoomBoundsRefused
+  final class MapLayer
+    constructor MapLayer({required String id, required TileLayerType type, required String source, required int rank, String? sourceLayer, String? key, Map<String, Object?> paint = const {}, Map<String, Object?> layout = const {}, Object? filter, ZoomBounds? zoom})
+    constructor MapLayer.fromTile(TileLayer layer, {required String source, Map<String, int>? ranks})
+    field Map<String, Object?> layout
+    field Map<String, Object?> paint
+    field Object? filter
+    field String id
+    field String source
+    field String? key
+    field String? sourceLayer
+    field TileLayerType type
+    field ZoomBounds? zoom
+    field int rank
+    getter bool get isHidden
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class MapMarker
+    constructor MapMarker({required String id, required List<double> position, String? color, String? glyph, String? label})
+    field List<double> position
+    field String id
+    field String? color
+    field String? glyph
+    field String? label
+    getter int get hashCode
+    method MapMarker copyWith({List<double>? position, String? color, String? glyph, String? label})
+    method String toString()
+    method bool ==(Object other)
+  extension type MapPanel(String name)
+    constructor MapPanel(String name)
+    field String name
+    static field MapPanel layers
+    static field MapPanel pois
+    static field MapPanel preferences
+  final class MapPatch
+    constructor MapPatch()
+    constructor MapPatch.of(Map<String, Object?> members)
+    getter Map<String, Object?> get stated
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+    method bool states(String name)
+    method void []=(String name, Object? value)
+    method void unstate(String name)
+  final class MapReadout
+    constructor MapReadout({required List<double> position, required List<double> point, required double zoom, ReadoutPoi? poi, ReadoutZone? zone, double? bandMin, double? bandMax, TerrainReading? terrain, String? overlay, Layers? layersManifest})
+    field Layers? layersManifest
+    field List<double> point
+    field List<double> position
+    field ReadoutPoi? poi
+    field ReadoutZone? zone
+    field String? overlay
+    field TerrainReading? terrain
+    field double zoom
+    field double? bandMax
+    field double? bandMin
+    getter int get hashCode
+    method MapReadout withTerrain(TerrainReading? terrain)
+    method String toString()
+    method bool ==(Object other)
+  final class MapRequestRule
+    constructor MapRequestRule({required RegExp pattern, required Map<String, String> headers})
+    field Map<String, String> headers
+    field RegExp pattern
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class MapSource
+    constructor MapSource.fromTile(TileSource source)
+    constructor MapSource.geoJson({required String id, required GeoJsonFeatureCollection data, String? attribution})
+    constructor MapSource.tiled({required String id, required MapSourceKind kind, required List<String> tiles, required ZoomBounds zoom, int? tileSize, String? attribution})
+    field GeoJsonFeatureCollection? data
+    field List<String> tiles
+    field MapSourceKind kind
+    field String id
+    field String? attribution
+    field ZoomBounds? zoom
+    field int? tileSize
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  extension type MapSourceKind(String value) implements String
+    constructor MapSourceKind(String value)
+    field String value
+    static field MapSourceKind geoJson
+    static field MapSourceKind raster
+    static field MapSourceKind rasterDem
+    static field MapSourceKind vector
+  final class MapState
+    constructor MapState({required Uri? style, required CameraPose camera, required Language labelLanguage, List<MapSource> sources = const [], List<MapLayer> layers = const [], List<MapMarker> markers = const [], List<double>? maxBounds, ZoomBounds zoomBounds = const ZoomBounds(minZoom: nativeZoomFloor, maxZoom: nativeZoomCeiling), List<List<List<double>>> activeSegments = const [], WaypointEdit? waypointEdit, bool isAccessRequired = false, String? terrain, TerrainVariant terrainVariant = tile_schema.TerrainVariant.light, OrganizationRead organizationRead = OrganizationRead.waiting, Organization? organization, DateTime? instant, MapReadout? readout})
+    field CameraPose camera
+    field DateTime? instant
+    field Language labelLanguage
+    field List<List<List<double>>> activeSegments
+    field List<MapLayer> layers
+    field List<MapMarker> markers
+    field List<MapSource> sources
+    field List<double>? maxBounds
+    field MapReadout? readout
+    field Organization? organization
+    field OrganizationRead organizationRead
+    field String? terrain
+    field TerrainVariant terrainVariant
+    field Uri? style
+    field WaypointEdit? waypointEdit
+    field ZoomBounds zoomBounds
+    field bool isAccessRequired
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class MapTap
+    constructor MapTap({required List<double> position, required List<double> point, String? marker})
+    field List<double> point
+    field List<double> position
+    field String? marker
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class MapView extends StatefulWidget
+    constructor MapView({Key? key, required MapEngine engine, void Function(MapLibreMapController)? onReady, void Function(MapTap)? onTap, void Function(CameraPose)? onCameraChanged, bool readout = true})
+    field MapEngine engine
+    field bool readout
+    field void Function(CameraPose)? onCameraChanged
+    field void Function(MapLibreMapController)? onReady
+    field void Function(MapTap)? onTap
+    method State<MapView> createState()
+  final class MountayaScope extends StatelessWidget
+    constructor MountayaScope({Key? key, ElementsScopeStatement statement = const ElementsScopeStatement(), ElementTokens? tokens, ThemeScheme? scheme, required Widget child})
+    field ElementTokens? tokens
+    field ElementsScopeStatement statement
+    field ThemeScheme? scheme
+    field Widget child
+    method Widget build(BuildContext context)
+    static method ElementTokens tokensOf(BuildContext context)
+    static method ElementsScope of(BuildContext context)
+    static method ThemeScheme schemeOf(BuildContext context)
+  final class PanelControl extends StatelessWidget
+    constructor PanelControl({Key? key, required MapPanel panel, required String label, required String glyph, String help = '', bool enabled = true, required Widget child})
+    field MapPanel panel
+    field String glyph
+    field String help
+    field String label
+    field Widget child
+    field bool enabled
+    method Widget build(BuildContext context)
+  final class PoiPanel extends StatelessWidget
+    constructor PoiPanel({Key? key, MapEngine? map, List<String>? keys, List<PoiPanelGroup>? groups, List<String>? activeGroups, Map<String, String> labels = const {}, double? minZoom, bool showsAllToggle = false, void Function(String, bool)? onToggled, void Function(String, bool)? onGroupToggled, void Function(bool)? onAllToggled, Map<String, String>? strings})
+    field List<PoiPanelGroup>? groups
+    field List<String>? activeGroups
+    field List<String>? keys
+    field Map<String, String> labels
+    field Map<String, String>? strings
+    field MapEngine? map
+    field bool showsAllToggle
+    field double? minZoom
+    field void Function(String, bool)? onGroupToggled
+    field void Function(String, bool)? onToggled
+    field void Function(bool)? onAllToggled
+    method Widget build(BuildContext context)
+  final class PreferencesPanel extends StatelessWidget
+    constructor PreferencesPanel({Key? key, required UnitPreferences preferences, required void Function(UnitPreferences) onPreferencesChanged, MapEngine? map, Map<String, String>? strings})
+    field Map<String, String>? strings
+    field MapEngine? map
+    field UnitPreferences preferences
+    field void Function(UnitPreferences) onPreferencesChanged
+    method Widget build(BuildContext context)
+  final class ProfileColoring
+    constructor ProfileColoring.classes(List<ProfileClass> classes)
+    constructor ProfileColoring.plain()
+    constructor ProfileColoring.slope([List<SlopeBucket> buckets = slopeBuckets])
+    constructor ProfileColoring.stretches(List<CurveColor> stretches)
+    field List<CurveColor> stretches
+    field List<ProfileClass> classes
+    field List<SlopeBucket> buckets
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  enum ProfilePart
+    static field Set<ProfilePart> standard
+    value amenities
+    value distanceAxis
+    value elevationAxis
+    value navigator
+    value sections
+    value tooltip
+  final class QueriedFeature
+    constructor QueriedFeature({required Map<String, Object?> properties, required GeoJsonGeometry geometry, required String layer, String? sourceLayer, Object? id})
+    field GeoJsonGeometry geometry
+    field Map<String, Object?> properties
+    field Object? id
+    field String layer
+    field String? sourceLayer
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method String toString()
+    method bool ==(Object other)
+  final class ScreenProjection
+    constructor ScreenProjection({required List<double> Function(List<double>) point, required List<double> Function(List<double>) position})
+    field List<double> Function(List<double>) point
+    field List<double> Function(List<double>) position
+    method String toString()
+  final class ScriptedFrame
+    constructor ScriptedFrame({required List<double> bounds, required CameraFit fit})
+    field CameraFit fit
+    field List<double> bounds
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class ScriptedLabel
+    constructor ScriptedLabel({required String id, required Object? textField})
+    field Object? textField
+    field String id
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class ScriptedMapSurface
+    constructor ScriptedMapSurface(MapEngine engine, {List<double> canvas = const [800, 600], ZoomBounds zoomLimits = const ZoomBounds(minZoom: nativeZoomFloor, maxZoom: nativeZoomCeiling)})
+    field Future<Uint8List?> Function(Uint8List) decodeImage
+    field List<QueriedFeature> rendered
+    field List<ScriptedLabel> baseLabels
+    field List<ScriptedSource> baseSources
+    field List<String>? heldSources
+    field List<String>? liveLayers
+    field List<double> canvas
+    field ScreenProjection projection
+    field ZoomBounds zoomLimits
+    getter List<List<String>> get queries
+    getter List<ScriptedFrame> get frames
+    getter List<ScriptedMove> get moves
+    getter List<String> get relabelled
+    method String toString()
+    method void drawFrame()
+    method void failRequest({String? url, int? status, String? source, bool superseded = false, Object? cause})
+    method void failStyle()
+    method void hover(List<double> point, List<double> position)
+    method void leave(List<double> point, List<double> position)
+    method void loadStyle()
+    method void loadTile(String source)
+    method void longTap(List<double> point, List<double> position)
+    method void tap(List<double> point, List<double> position)
+  final class ScriptedMove
+    constructor ScriptedMove({required CameraTarget target, required CameraMotion motion})
+    field CameraMotion motion
+    field CameraTarget target
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class ScriptedSource
+    constructor ScriptedSource({required String? attribution, required bool isDrawn})
+    field String? attribution
+    field bool isDrawn
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class SearchControl extends StatefulWidget
+    constructor SearchControl({Key? key, SearchEngine? engine, MapEngine? map, String? query, void Function(String)? onQueryChanged, bool? isConfined, void Function(bool)? onIsConfinedChanged, List<SearchTarget> targets = searchSectionOrder, Language? language, SearchLimit? limit, UnitPreferences? units, SearchWording? wording, Future<SearchResult> Function(SearchInput, AbortSignal)? fetch, bool enabled = true, void Function(SearchRow)? onSelected, void Function(Object)? onError, Map<String, String>? strings})
+    field Future<SearchResult> Function(SearchInput, AbortSignal)? fetch
+    field Language? language
+    field List<SearchTarget> targets
+    field Map<String, String>? strings
+    field MapEngine? map
+    field SearchEngine? engine
+    field SearchLimit? limit
+    field SearchWording? wording
+    field String? query
+    field UnitPreferences? units
+    field bool enabled
+    field bool? isConfined
+    field void Function(Object)? onError
+    field void Function(SearchRow)? onSelected
+    field void Function(String)? onQueryChanged
+    field void Function(bool)? onIsConfinedChanged
+    method State<SearchControl> createState()
+  final class SlotGeometry
+    constructor SlotGeometry({required GeoJsonGeometry? geometry, required String color})
+    field GeoJsonGeometry? geometry
+    field String color
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class WaypointCard extends StatelessWidget
+    constructor WaypointCard({Key? key, required ItineraryPlace place, UnitPreferences? units, String Function(DateTime)? formatCutoffAt, Widget Function(BuildContext, WaypointDetailsPhoto)? photoBuilder, void Function(String)? onLinkTap, Map<String, String>? strings})
+    field ItineraryPlace place
+    field Map<String, String>? strings
+    field String Function(DateTime)? formatCutoffAt
+    field UnitPreferences? units
+    field Widget Function(BuildContext, WaypointDetailsPhoto)? photoBuilder
+    field void Function(String)? onLinkTap
+    method Widget build(BuildContext context)
+  final class WaypointEdit
+    constructor WaypointEdit({required String waypointId, List<double>? position, bool isSnapped = false})
+    field List<double>? position
+    field String waypointId
+    field bool isSnapped
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+  final class ZoomControl extends StatelessWidget
+    constructor ZoomControl({Key? key, MapEngine? map, bool enabled = true, void Function()? onZoomInTap, void Function()? onZoomOutTap, Map<String, String>? strings})
+    field Map<String, String>? strings
+    field MapEngine? map
+    field bool enabled
+    field void Function()? onZoomInTap
+    field void Function()? onZoomOutTap
+    method Widget build(BuildContext context)
+  final class ZoomLimit
+    constructor ZoomLimit.zoom(double zoom)
+    field double? zoom
+    getter int get hashCode
+    method String toString()
+    method bool ==(Object other)
+    static field ZoomLimit kept
+    static field ZoomLimit released
+  getter String get cursorMarkerGlyph
+  function Future<String?> deviceTimeZone()
+  function void hideCursorMarker(CursorMarkerTarget map, CursorMarkerPin? pinned, String id)
+  getter Duration get locateFixWait
+  getter Duration get locateMaxFixAge
+  getter String get profileCursorMarkerId
+  getter String get segmentTableCursorMarkerId
+  function CursorMarkerPin showCursorMarker(CursorMarkerTarget map, CursorMarkerPin? pinned, CursorMarkerPoint point)
+  getter String get waypointTableCursorMarkerId
+  function R withDeviceTimeZone<R>(String? timeZone, R Function() body)
+  function bool writeLegEmphasis(LegEmphasisTarget map, {required bool isLit, required GeoJsonGeometry? stretch, String? color})

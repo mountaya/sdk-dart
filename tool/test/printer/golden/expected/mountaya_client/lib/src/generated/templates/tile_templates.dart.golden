@@ -1,0 +1,29 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `dart run tool/generate.dart` from `sdk/model.json` of
+// mountaya/schemas, contract v0.0.0-golden, model digest
+// 0000000000000000000000000000000000000000000000000000000000000000.
+// Every name is the contract's, verbatim, its casing included, but an
+// enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
+// a wrong shape is a defect in the contract's description, fixed there and
+// printed again.
+
+// ignore_for_file: non_constant_identifier_names, unintended_html_in_doc_comment
+
+import '../url_template.dart';
+
+/// The routes of the Tile API a map renderer fetches on its own, the tiles and
+/// the base map's style, TileJSON, sprite and glyph documents: URL templates,
+/// resolved against the surface's origin, which no method binds.
+abstract final class TileTemplates {
+  /// `getWidgetTile`: A widget tile.
+  ///
+  /// A vector tile of the widgets.
+  static const UrlTemplate getWidgetTile = UrlTemplate(
+    operationId: 'getWidgetTile',
+    path: '/v1/widgets/{variant}/{z}/{x}/{y}',
+    pathParameters: ['variant', 'z', 'x', 'y'],
+    queryParameters: ['surface'],
+    mediaTypes: ['application/x-protobuf', 'application/json'],
+  );
+}

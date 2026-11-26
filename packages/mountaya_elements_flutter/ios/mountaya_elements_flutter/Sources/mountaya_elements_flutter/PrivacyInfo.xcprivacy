@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  The privacy manifest of mountaya_elements_flutter's iOS side. It reads the device's location on the device, without prompting, and hands one fix at a time to the app's Dart code to frame the map. Nothing it reads leaves the device through it, it tracks nobody, and it calls none of the APIs Apple requires a reason for, so it declares no collected data type and no accessed API type. The location purpose strings are the host app's, in its own Info.plist.
+-->
+<plist version="1.0">
+<dict>
+	<key>NSPrivacyTracking</key>
+	<false/>
+	<key>NSPrivacyTrackingDomains</key>
+	<array/>
+	<key>NSPrivacyCollectedDataTypes</key>
+	<array/>
+	<key>NSPrivacyAccessedAPITypes</key>
+	<array/>
+</dict>
+</plist>

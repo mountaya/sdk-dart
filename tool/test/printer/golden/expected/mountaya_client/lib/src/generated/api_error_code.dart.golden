@@ -1,0 +1,52 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `dart run tool/generate.dart` from `sdk/model.json` of
+// mountaya/schemas, contract v0.0.0-golden, model digest
+// 0000000000000000000000000000000000000000000000000000000000000000.
+// Every name is the contract's, verbatim, its casing included, but an
+// enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
+// a wrong shape is a defect in the contract's description, fixed there and
+// printed again.
+
+// ignore_for_file: non_constant_identifier_names, unintended_html_in_doc_comment
+
+import 'dart:core' as core;
+
+import 'wire.dart' as wire;
+
+/// The code an error carries under `extensions.code`, whichever surface
+/// answered it: the union of the codes the Map Studio API's
+/// `ErrorExtensionsCode`, the Tile API's `ErrorExtensionsCode` and the Data
+/// API's `ErrorCode` declare, so one `switch` reads a failure of any of them
+/// (`transport.errors.envelope`).
+///
+/// `ApiException.code` and `ErrorEntry.code` take it, and
+/// `ApiException.hasCode` asks whether any entry of an error carries one.
+///
+/// It is open: a value this build has never seen decodes as itself, and the
+/// constants below are the values the contract names today. It is an extension
+/// type, erased at run time, so `is` cannot tell it from a `String`: compare
+/// values.
+extension type const ApiErrorCode(core.String value) implements core.String {
+  /// `BAD_REQUEST`, which the Map Studio API and the Data API declare.
+  static const ApiErrorCode badRequest = ApiErrorCode('BAD_REQUEST');
+
+  /// `NOT_FOUND`, which the Map Studio API and the Tile API declare.
+  static const ApiErrorCode notFound = ApiErrorCode('NOT_FOUND');
+
+  /// `LIMIT_REACHED`, which the Map Studio API declares.
+  static const ApiErrorCode limitReached = ApiErrorCode('LIMIT_REACHED');
+
+  /// `GATEWAY_TIMEOUT`, which the Tile API declares.
+  static const ApiErrorCode gatewayTimeout = ApiErrorCode('GATEWAY_TIMEOUT');
+
+  /// `PERSISTED_QUERY_NOT_SUPPORTED`, which the Data API declares.
+  static const ApiErrorCode persistedQueryNotSupported = ApiErrorCode(
+    'PERSISTED_QUERY_NOT_SUPPORTED',
+  );
+
+  /// Reads an `ApiErrorCode` from its wire value, which may be one this build
+  /// has never seen.
+  static ApiErrorCode fromJson(core.Object? json) =>
+      ApiErrorCode(wire.string(json));
+}

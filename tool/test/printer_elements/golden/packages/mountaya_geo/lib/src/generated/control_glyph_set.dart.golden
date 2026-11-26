@@ -1,0 +1,40 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `mise run generate` from `sdk/elements/glyphs.json` of
+// mountaya/schemas, model digest
+// 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.
+// A value that is wrong here is a defect in the contract's table, fixed
+// there and printed again, and the next print overwrites any edit
+// (SPEC.md section 3).
+//
+// The markup is that of icons from Lucide, read from lucide-static at version
+// 1.75.0, and carries the licences `sdk/elements/NOTICE` reproduces:
+//
+// ISC License
+//
+// Copyright (c) 2026 Lucide Icons and Contributors
+//
+// Permission to use, copy, modify, and/or distribute this software for any purpose.
+//
+// ---
+//
+// The following Lucide icons are derived from the Feather project:
+//
+// airplay, alert-circle, alert-octagon
+//
+// The MIT License (MIT) (for the icons listed above)
+//
+// Copyright (c) 2013-present Cole Bemis
+
+import '../icons/contracts/glyph_set.dart';
+import '../icons/contracts/glyph_set_paint.dart';
+
+/// The control set of the contract's glyph table, drawn from lucide-static
+/// 1.75.0: 1 glyphs, by name. `GlyphSet.control` publishes it.
+const GlyphSet controlGlyphSet = GlyphSet.drawable(
+  name: 'control',
+  paint: GlyphSetPaint.stroke,
+  strokeWidth: 2,
+  viewBox: 24,
+  markup: {'zoom-in': '<path d="M5 12h14" /><path d="M12 5v14" />'},
+);

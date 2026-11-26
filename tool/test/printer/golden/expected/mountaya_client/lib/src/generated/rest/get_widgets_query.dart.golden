@@ -1,0 +1,102 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `dart run tool/generate.dart` from `sdk/model.json` of
+// mountaya/schemas, contract v0.0.0-golden, model digest
+// 0000000000000000000000000000000000000000000000000000000000000000.
+// Every name is the contract's, verbatim, its casing included, but an
+// enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
+// a wrong shape is a defect in the contract's description, fixed there and
+// printed again.
+
+// ignore_for_file: non_constant_identifier_names, unintended_html_in_doc_comment
+
+import 'dart:core' as core;
+
+import '../../transport/contracts/operation_caller.dart' as transport;
+import '../wire.dart' as wire;
+import 'get_widgets_sort.dart';
+import 'widget_kind.dart';
+
+/// The query of `getWidgets`, one property to a parameter.
+final class GetWidgetsQuery implements transport.PagedQuery<GetWidgetsQuery> {
+  /// Creates the query from the parameters it is given.
+  const GetWidgetsQuery({
+    this.cursor,
+    this.limit,
+    this.sort,
+    this.updated_since,
+    this.kind,
+    this.tags,
+  });
+
+  /// Where the page starts.
+  @core.override
+  final core.String? cursor;
+
+  /// How many widgets a page holds.
+  ///
+  /// Left out, the server applies the default the contract states.
+  @core.override
+  final core.int? limit;
+
+  /// The order the listing is served in.
+  ///
+  /// Left out, the server applies the default the contract states.
+  final GetWidgetsSort? sort;
+
+  /// Lists only what changed at or after this instant.
+  final core.DateTime? updated_since;
+
+  /// Lists only widgets of this kind.
+  final WidgetKind? kind;
+
+  /// Lists only widgets carrying every one of these tags.
+  final core.List<core.String>? tags;
+
+  /// This query with its `cursor` and `limit` replaced, every other parameter
+  /// as it is, which is how a walk asks for each page.
+  @core.override
+  GetWidgetsQuery withPage({
+    required core.String? cursor,
+    required core.int limit,
+  }) => GetWidgetsQuery(
+    cursor: cursor,
+    limit: limit,
+    sort: sort,
+    updated_since: updated_since,
+    kind: kind,
+    tags: tags,
+  );
+
+  /// The query as the request carries it: one entry to a parameter, and none
+  /// for a parameter left `null`.
+  core.Map<core.String, core.Object?> toJson() => {
+    'cursor': ?cursor,
+    'limit': ?limit,
+    'sort': ?sort,
+    'updated_since': ?wire.orNull(updated_since, wire.writeDateTime),
+    'kind': ?kind,
+    'tags': ?tags,
+  };
+
+  @core.override
+  core.bool operator ==(core.Object other) =>
+      core.identical(this, other) ||
+      (other is GetWidgetsQuery &&
+          other.cursor == cursor &&
+          other.limit == limit &&
+          other.sort == sort &&
+          other.updated_since == updated_since &&
+          other.kind == kind &&
+          wire.same(other.tags, tags));
+
+  @core.override
+  core.int get hashCode => core.Object.hashAll([
+    cursor,
+    limit,
+    sort,
+    updated_since,
+    kind,
+    wire.hashOf(tags),
+  ]);
+}

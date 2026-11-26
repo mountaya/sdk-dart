@@ -1,0 +1,86 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `dart run tool/generate.dart` from `sdk/model.json` of
+// mountaya/schemas, contract v0.9.0, model digest
+// f9ded6dd4ca71cb8f89c6974c42adec77509ee9a19e5afd01c31b6ea9dcc33ea.
+// Every name is the contract's, verbatim, its casing included, but an
+// enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
+// a wrong shape is a defect in the contract's description, fixed there and
+// printed again.
+
+// ignore_for_file: non_constant_identifier_names, unintended_html_in_doc_comment
+
+import 'dart:core' as core;
+
+import '../wire.dart' as wire;
+
+/// Classification of the ground surface a stretch of route is carried on: what
+/// it is paved with, rather than the character of the way.
+///
+/// It is open: a value this build has never seen decodes as itself, and the
+/// constants below are the values the contract names today. It is an extension
+/// type, erased at run time, so `is` cannot tell it from a `String`: compare
+/// values.
+extension type const SurfaceType(core.String value) implements core.String {
+  /// Unknown or unclassified surface.
+  static const SurfaceType unknown = SurfaceType('unknown');
+
+  /// Generic paved surface.
+  static const SurfaceType paved = SurfaceType('paved');
+
+  /// Generic unpaved surface.
+  static const SurfaceType unpaved = SurfaceType('unpaved');
+
+  /// Asphalt surface.
+  static const SurfaceType asphalt = SurfaceType('asphalt');
+
+  /// Concrete surface.
+  static const SurfaceType concrete = SurfaceType('concrete');
+
+  /// Cobblestone surface.
+  static const SurfaceType cobblestone = SurfaceType('cobblestone');
+
+  /// Metal surface.
+  static const SurfaceType metal = SurfaceType('metal');
+
+  /// Wooden surface.
+  static const SurfaceType wood = SurfaceType('wood');
+
+  /// Compacted gravel surface.
+  static const SurfaceType compactedGravel = SurfaceType('compacted-gravel');
+
+  /// Fine gravel surface.
+  static const SurfaceType fineGravel = SurfaceType('fine-gravel');
+
+  /// Gravel surface.
+  static const SurfaceType gravel = SurfaceType('gravel');
+
+  /// Dirt surface.
+  static const SurfaceType dirt = SurfaceType('dirt');
+
+  /// Natural ground surface.
+  static const SurfaceType ground = SurfaceType('ground');
+
+  /// Ice surface.
+  static const SurfaceType ice = SurfaceType('ice');
+
+  /// Paving stones surface.
+  static const SurfaceType pavingStones = SurfaceType('paving-stones');
+
+  /// Sand surface.
+  static const SurfaceType sand = SurfaceType('sand');
+
+  /// Woodchips surface.
+  static const SurfaceType woodchips = SurfaceType('woodchips');
+
+  /// Grass surface.
+  static const SurfaceType grass = SurfaceType('grass');
+
+  /// Grass paver surface.
+  static const SurfaceType grassPaver = SurfaceType('grass-paver');
+
+  /// Reads a `SurfaceType` from its wire value, which may be one this build has
+  /// never seen.
+  static SurfaceType fromJson(core.Object? json) =>
+      SurfaceType(wire.string(json));
+}

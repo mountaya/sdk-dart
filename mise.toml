@@ -1,0 +1,351 @@
+# The one place a tool version is written. `mise install` installs what this file names, and
+# `mise run ci` is the gate.
+#
+# What the BUILD resolves is not here: Dart packages, Flutter plugins and the platform floors live
+# in each pubspec.yaml and each plugin's native build files, because pub, Gradle and Swift Package
+# Manager resolve those and mise does not. What RUNS the build is: the Flutter SDK, which carries
+# the Dart SDK every task compiles with, the JDK the Android builds run on, and the Android SDK's
+# command-line tools.
+#
+# Every pin is the newest stable release that works. Where a newer one exists and does not work,
+# the comment beside the pin names what stops it. `min_version` is a floor, not a pin.
+#
+# Kept to what mise loads without being asked to trust the file: `min_version`, plain version
+# strings, and tasks with no template in them.
+
+min_version = "2026.9.15"
+
+[tools]
+# The Flutter SDK, and through it the Dart SDK: no separate Dart is pinned, since a second pin
+# would drift from the one Flutter carries at the next release of either. The pure packages'
+# own resolution runs the `dart` this SDK carries (SPEC.md section 2).
+flutter = "3.50.1"
+# The JDK the Android builds run on. `maplibre_gl` builds its Android side for Java 21, and the
+# Gradle the Flutter SDK's Android template pins does not yet run on the JDK 26 `sdk-kotlin` pins.
+java = "temurin-21.0.13+9.0.LTS"
+# The Android SDK's command-line tools, shared with `sdk-kotlin`, which pins the same version so
+# the two repositories install one Android SDK. The platform, build tools and NDK are installed
+# by `mise run android:packages`.
+android-sdk = "23.0"
+# Reads CI's runs and runs its gate on local changes (`depot ci run --workflow .depot/workflows/ci.yml`).
+depot = "2.103.29"
+# Fetches, in CI, the git bundles of the siblings siblings.lock pins (`sh .agents/siblings checkout`).
+oras = "1.4.0"
+
+# The toolchain this repository builds on and mise cannot install, asserted rather than installed:
+# Xcode, which every iOS build goes through, at the version written here; and the JDK Flutter
+# picks for its Android builds, held to the `java` pin above.
+[tasks."toolchain:check"]
+description = "Refuse a toolchain other than the pinned one: Flutter, the JDK Flutter builds Android with, and Xcode on macOS"
+run = "bash scripts/check-toolchain.sh 27.2"
+
+# What the Android builds name, each at the exact version written here: the platform and the NDK
+# the Flutter SDK's Android plugin compiles against (`flutter.compileSdkVersion` and
+# `flutter.ndkVersion`), the build tools the Android Gradle plugin builds with, and the platform
+# tools whose `adb` the device tests and the release read. The platform tools are pinned as
+# sdk-kotlin pins them, so the two repositories share one Android SDK. `android sdk install` asks
+# nothing, but records each package's licence as accepted in the SDK's `licenses/` directory, so
+# running this task, or `android:emulator`, accepts those licences: both are the person's to run.
+[tasks."android:packages"]
+description = "Install the Android platform, build tools, NDK and platform tools the builds name"
+run = "android sdk install platforms/android-36@2.0.0 build-tools/36.0.0 ndk/28.2.13676358 platform-tools@37.0.3"
+
+# The emulator the device tests run on: the system image and device sdk-kotlin's
+# `android:emulator` creates, under the same name, so the two repositories share one emulator.
+[tasks."android:emulator"]
+description = "Install the emulator and the system image the device tests run on, and create the device"
+run = [
+  "android sdk install emulator@37.3.10 system-images/android-37.0/google_apis/arm64-v8a@8.0.0",
+  "avdmanager create avd --force --name mountaya-api37 --package 'system-images;android-37.0;google_apis;arm64-v8a' --device pixel_7",
+]
+
+# What this repository's builds leave behind and no longer use, inside this repository and nowhere
+# else: the Android sides' state for a Gradle no wrapper here names, and the build directories of a
+# package no longer in the workspace. The gate runs it first. `mise run clean -- --all` also
+# deletes every build directory here, and `mise run clean -- --dry-run` only lists.
+[tasks.clean]
+description = "Delete what this repository's builds left behind and no longer use; --all deletes every build directory too"
+run = "bash scripts/clean.sh"
+
+# The machine-wide toolchains no Mountaya checkout pins any more: a Flutter SDK or Android SDK
+# command-line tools mise installed, an Android platform, build tools, NDK or system image, and an
+# emulator device. It lists by default and deletes only with `-- --yes`, keeping what any
+# `../*/mise.toml` names, the version this checkout runs on and what a running process holds open.
+# It is the person's to run: the gate never runs it, and an agent is denied it.
+[tasks."clean:toolchains"]
+description = "List the machine-wide toolchains no Mountaya checkout pins; -- --yes deletes them. Yours to run"
+run = "bash scripts/clean-toolchains.sh"
+
+[tasks."disk:check"]
+description = "Refuse to start the gate where the disk it builds on lacks room for it"
+run = "bash scripts/check-disk.sh"
+
+# The format check leaves the printed files out: `generate:check` holds every byte of them.
+[tasks."lint:format"]
+description = "Report a hand-written Dart file dart format would change; it repairs nothing"
+run = "dart run tool/format.dart --check"
+
+[tasks.format]
+description = "Rewrite every hand-written Dart file with dart format; not part of the gate"
+run = "dart run tool/format.dart"
+
+# The examples sit outside the workspace, each with its own resolution, which `flutter pub get`
+# writes before the analyzer reads them, and so does the outside-in Flutter app: its build reaches
+# none of the README snippets printed into it, so the analyzer is what compiles them (SPEC.md
+# section 10). The pure consumer's are analysed by `test:pure`, on the Dart SDK alone.
+[tasks."lint:analyze"]
+description = "The analyzer over every member of the workspace, every example and the outside-in Flutter app, its README snippets among it, infos included"
+run = [
+  "flutter pub get --directory examples/trail",
+  "flutter pub get --directory examples/trail_session",
+  "flutter pub get --directory consumer/flutter_app",
+  "dart analyze --fatal-infos packages tool examples consumer/flutter_app",
+]
+
+[tasks."lint:structure"]
+description = "The layout law of SPEC.md section 6"
+run = "dart run tool/lint_file_structure.dart"
+
+[tasks."lint:naming"]
+description = "The naming law of SPEC.md section 5"
+run = "dart run tool/lint_naming.dart"
+
+[tasks."lint:language"]
+description = "What no lint refuses: a null assertion, late on a mutable field, print, debugPrint and log; and a package whose analysis options drop public_member_api_docs"
+run = "dart run tool/lint_language.dart"
+
+# What pre-commit runs, through `ci:quick`: the format check and the lints.
+[tasks.lint]
+description = "The format check, the analyzer, the layout law, the naming law and the language gate"
+run = [
+  { task = "lint:format" },
+  { task = "lint:analyze" },
+  { task = "lint:structure" },
+  { task = "lint:naming" },
+  { task = "lint:language" },
+]
+
+[tasks."lint:suppressions"]
+description = "Every ignore comment outside the printed files, each with its sentence"
+run = "dart run tool/lint_suppressions.dart"
+
+[tasks."lint:boundaries"]
+description = "The boundary table of SPEC.md section 7: imports, names, dependencies, the environment, dart:ffi, the negative gate and the native sides"
+run = "dart run tool/lint_boundaries.dart"
+
+# Reads the hot paths the contract's sdk/hot-paths.yaml lists for dart, from the schemas checkout.
+[tasks."lint:hot-paths"]
+description = "Every hot path the contract lists for Dart, held to a live budget test asserting a count against its constant"
+run = "dart run tool/lint_hot_paths.dart"
+
+# Reads Trail's scenario, the contract's sdk/trail.yaml, and its demo itinerary, from the schemas
+# checkout.
+[tasks."lint:trail"]
+description = "Trail, under examples/, held to the contract's sdk/trail.yaml: each step marked, no key's or session token's shape, the demo itinerary byte for byte, the examples' licence"
+run = "dart run tool/lint_trail.dart"
+
+# Reads consumer/pure/pubspec.lock, which `test:pure` writes.
+[tasks."lint:resolution"]
+description = "The resolution walk: no Flutter from the pure packages, maplibre_gl from the elements alone, no elements-to-navigation edge, the admin unit reached from no other package"
+run = "dart run tool/lint_resolution.dart"
+
+[tasks."lint:changelog"]
+description = "CHANGELOG.md in Keep a Changelog's form, with an [Unreleased] section"
+run = "dart run tool/lint_changelog.dart"
+
+[tasks."lint:licence"]
+description = "Every copy of the licence, byte for byte sdk-typescript's"
+run = "dart run tool/lint_licence.dart"
+
+[tasks."lint:readme"]
+description = "The README's Dart snippets, as printed into the consumers that compile them, and its floors table, held to the pubspecs and the plugins' build files"
+run = "dart run tool/readme_snippets.dart"
+
+# Reads the Dart skill from the ai checkout beside this one, `../ai/skills/mountaya-sdk-dart/`, at the
+# commit siblings.lock pins in CI. Its snippets are printed into consumers under build/ that are
+# never committed, and the floors it states are held to the pubspecs and the plugins' build files;
+# a missing checkout is a note on a laptop and a failure under CI, and a checkout holding no skill,
+# or a skill with no snippet, fails everywhere.
+[tasks."lint:skills"]
+description = "The Dart skill's snippets in ../ai, compiled against the real packages in uncommitted consumers, and its floors held to the packages'"
+run = "dart run tool/skill_snippets.dart"
+
+# The Dart fences of the Markdown documents named after `--`, which come from the command line
+# alone: no repository is named here. Each fence is printed into consumers under
+# build/doc_snippets/ that are never committed, the pure packages' and the Flutter app's, resolved
+# as consumer/pure and consumer/flutter_app are, and analysed with --fatal-infos. A relative path
+# is read from the directory mise was run in. No gate runs it, since it compiles documents this
+# repository does not hold.
+[tasks.snippets]
+description = "Compile the Dart fences of the Markdown documents named after --, in uncommitted consumers under build/"
+run = "dart run tool/doc_snippets.dart"
+
+[tasks.readme]
+description = "Print the README's Dart snippets into the consumers, after changing one"
+run = "dart run tool/readme_snippets.dart"
+env = { MOUNTAYA_README = "write" }
+
+[tasks."api:check"]
+description = "Each package's public API against its baseline under tool/api/"
+run = "dart run tool/api_baseline.dart"
+
+[tasks."api:update"]
+description = "Rewrite tool/api/<package>.txt after a deliberate change to the public API"
+run = "dart run tool/api_baseline.dart"
+env = { MOUNTAYA_API_BASELINE = "write" }
+
+# The gates beyond the lints, which read the tree, the resolution and the contract.
+[tasks.gates]
+description = "The suppression count, the boundaries, the hot-path budgets, Trail's scenario, the resolution walk, the API baseline, the changelog, the licence, the README's snippets and floors, and the Dart skill's snippets"
+run = [
+  { task = "lint:suppressions" },
+  { task = "lint:boundaries" },
+  { task = "lint:hot-paths" },
+  { task = "lint:trail" },
+  { task = "lint:resolution" },
+  { task = "api:check" },
+  { task = "lint:changelog" },
+  { task = "lint:licence" },
+  { task = "lint:readme" },
+  { task = "lint:skills" },
+]
+
+# The pure packages as a Dart backend takes them: consumer/pure resolved, analysed and tested with
+# the Dart SDK the pinned Flutter SDK carries, FLUTTER_ROOT unset and no Flutter SDK on the path.
+[tasks."test:pure"]
+description = "The pure packages on the Dart SDK alone, in the resolution of their own, on the VM"
+run = "bash scripts/test-pure.sh"
+
+# The workspace on the Flutter SDK: one resolution, the analyzer, and every member's suite with the
+# runner it needs, the `map` runners under Flutter's host runner included.
+[tasks."test:workspace"]
+description = "The workspace on the Flutter SDK: resolve, analyse, and run every member's suite"
+run = [
+  "flutter pub get",
+  "dart analyze --fatal-infos packages tool",
+  "dart run tool/workspace.dart --only test",
+]
+
+# The plugins' Android sides' unit tests, on the host's JVM: each plugin's `testDebugUnitTest`,
+# run from the outside-in app's Android project, where Flutter's plugin loader includes both
+# plugins. `flutter build apk --config-only` writes the Gradle wrapper and local.properties that
+# project leaves untracked, and builds nothing. The plugins' iOS sides hold no unit tests, so no
+# iOS twin runs here; the device tests read both sides on the platform.
+[tasks."test:plugins:android"]
+description = "The plugins' Android sides' unit tests on the JVM, through the outside-in app's Gradle project"
+run = "cd consumer/flutter_app && flutter pub get && flutter build apk --debug --config-only && cd android && ./gradlew :mountaya_elements_flutter:testDebugUnitTest :mountaya_navigation_flutter:testDebugUnitTest"
+
+[tasks.test]
+description = "Every suite on this machine: the VM's, Flutter's host runner and the plugins' Android sides on the JVM"
+run = ["dart run tool/workspace.dart --only test", { task = "test:plugins:android" }]
+
+# The floors the pubspecs admit, each run on the Flutter SDK that carries it: the pure packages'
+# Dart floor on the oldest Flutter whose Dart is that floor, and the Flutter packages' floor on the
+# oldest Flutter their constraint admits. The workspace itself asks for a newer Dart, so each floor
+# resolves an outside-in consumer: consumer/pure, analysed and tested, and consumer/flutter_app,
+# analysed and tested on the host.
+[tasks."test:floor"]
+description = "The consumers at the Dart and Flutter floors the pubspecs admit"
+run = "bash scripts/test-floor.sh flutter@3.38.1 flutter@3.44.0"
+
+# MOUNTAYA_DEVICE=<id> runs on that one device, as `flutter devices` names it, and leaves every
+# other booted simulator and emulator alone.
+[tasks."test:device"]
+description = "The plugins' native sides and the live map, then Trail's journey, on a booted simulator and emulator"
+run = [{ task = "disk:check" }, "bash scripts/test-device.sh"]
+
+# Trail's session server (examples/trail_session), which reads MOUNTAYA_PUBLISHABLE_KEY and
+# MOUNTAYA_SECRET_KEY from your shell and answers the app's POST /session on 127.0.0.1:8787 until
+# you stop it.
+[tasks."trail:session"]
+description = "Trail's session server on 127.0.0.1:8787, minting the app's sessions with the keys in your shell"
+run = "cd examples/trail_session && dart pub get >/dev/null && dart run bin/trail_session.dart"
+
+# The printer writes the client's surface and Geo's elements data from the schemas checkout, and
+# Pigeon each plugin's channel from its declaration under pigeons/, run inside the plugin's
+# directory on the Pigeon the workspace's lock pins.
+[tasks.generate]
+description = "Print the client's surface from sdk/model.json, Geo's elements data from sdk/elements/, and each plugin's channel with Pigeon"
+run = ["dart run tool/generate.dart", "dart run tool/pigeon.dart"]
+
+[tasks."generate:check"]
+description = "Fail where a printed file differs from what its source prints, Pigeon's channels included"
+run = ["dart run tool/generate.dart --check", "dart run tool/pigeon.dart --check"]
+
+[tasks."publish:check"]
+description = "pub publish --dry-run in each package, the root's changelog lent to it"
+run = "dart run tool/workspace.dart --only publish"
+
+[tasks."build:android"]
+description = "Build the outside-in Flutter app for Android, the plugins' Android sides with it"
+run = "cd consumer/flutter_app && flutter pub get && flutter build apk --debug"
+
+[tasks."build:ios"]
+description = "Build the outside-in Flutter app for iOS without signing, the plugins' iOS sides with it; macOS alone"
+run = "cd consumer/flutter_app && flutter pub get && flutter build ios --no-codesign --debug"
+
+[tasks.build]
+description = "Build the plugins' Android sides, and their iOS sides on macOS, through the outside-in app"
+run = [
+  { task = "build:android" },
+  "if [ \"$(uname -s)\" = Darwin ]; then mise run build:ios; else echo 'build:ios: macOS alone builds the iOS side'; fi",
+]
+
+# The size the SDK adds to an app (SPEC.md sections 3 and 7): Trail, the sample app, built in
+# release with Flutter's --analyze-size and the contract's sdk/trail.yaml placeholders as
+# --dart-defines, for Android everywhere and for iOS on macOS, its Dart AOT snapshot read package by
+# package and held to tool/size/<platform>.json. A share that grows past 2% of its baseline or
+# 16 KiB, whichever is larger, fails. MOUNTAYA_SIZE_BASELINE=write records the figures after a
+# deliberate change, or for a new Flutter pin or scenario.
+[tasks."size:check"]
+description = "Each share of Trail's release build the SDK adds, against tool/size/<platform>.json"
+run = "dart run tool/size_gate.dart"
+
+[tasks.conformance]
+description = "Run the contract's fixtures alone; MOUNTAYA_CONFORMANCE_ONLY narrows by id"
+run = "dart run tool/workspace.dart --only conformance"
+
+[tasks."conformance:report"]
+description = "Run the fixtures and write sdk/reports/dart.json into the contract checkout"
+run = "dart run tool/conformance_report.dart --write"
+
+# Its list is empty, so the gate runs it too (SPEC.md section 9).
+[tasks."ci:coverage"]
+description = "Every capability with no runner and no scope sentence, and every name of the registry's dart column the API baselines do not declare exactly"
+run = "dart run tool/coverage.dart"
+
+# A release is made where the whole gate runs: macOS for the iOS build, with a simulator and an
+# emulator booted for the device tests. `bash scripts/release.sh --help` says what it refuses and
+# what it does, and `--dry-run` proves all of it but git and the upload.
+[tasks.release]
+description = "Release a version: the preflight and the gate, the changelog, the pins, the tag, pub.dev in order, and the push"
+run = "bash scripts/release.sh"
+
+# What pre-commit runs: the format check and the lints.
+[tasks."ci:quick"]
+description = "What pre-commit runs: the format check and the lints"
+run = [{ task = "lint" }]
+
+# The gate, which CI runs on every push. It deletes what the builds left behind and checks the disk
+# has room, then the pure packages on the Dart SDK alone, the workspace on the Flutter SDK, the
+# plugins' Android sides on the JVM, the lints and the gates, the printed files, pub's own checks of
+# each package, the builds, the Android side everywhere and the iOS side on macOS, and the size the
+# SDK adds to the app's release build. The contract checkout is required.
+[tasks.ci]
+description = "The gate: clean, the disk check, the pure task, the workspace task, the plugins' JVM tests, every gate, the coverage, the publish dry runs, the builds and the size check"
+env = { MOUNTAYA_REQUIRE_SCHEMAS = "1" }
+run = [
+  { task = "clean" },
+  { task = "disk:check" },
+  { task = "toolchain:check" },
+  { task = "test:pure" },
+  { task = "test:workspace" },
+  { task = "test:plugins:android" },
+  { task = "lint" },
+  { task = "gates" },
+  { task = "ci:coverage" },
+  { task = "generate:check" },
+  { task = "publish:check" },
+  { task = "build" },
+  { task = "size:check" },
+]

@@ -1,0 +1,45 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `dart run tool/generate.dart` from `sdk/model.json` of
+// mountaya/schemas, contract v0.0.0-golden, model digest
+// 0000000000000000000000000000000000000000000000000000000000000000.
+// Every name is the contract's, verbatim, its casing included, but an
+// enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
+// a wrong shape is a defect in the contract's description, fixed there and
+// printed again.
+
+// ignore_for_file: non_constant_identifier_names, unintended_html_in_doc_comment
+
+import 'dart:core' as core;
+
+import '../wire.dart' as wire;
+import 'widget_metadata_created.dart';
+
+/// What a write says about what it made.
+final class WidgetMetadata {
+  /// Creates a `WidgetMetadata` from the properties it is given.
+  const WidgetMetadata({required this.created});
+
+  /// The part made.
+  final WidgetMetadataCreated created;
+
+  /// Reads a `WidgetMetadata` from the JSON object the contract describes,
+  /// ignoring every key it does not declare.
+  static WidgetMetadata fromJson(core.Object? json) {
+    final map = wire.object(json);
+    return WidgetMetadata(
+      created: wire.field(map, 'created', WidgetMetadataCreated.fromJson),
+    );
+  }
+
+  /// The JSON object the contract describes.
+  core.Map<core.String, core.Object?> toJson() => {'created': created.toJson()};
+
+  @core.override
+  core.bool operator ==(core.Object other) =>
+      core.identical(this, other) ||
+      (other is WidgetMetadata && other.created == created);
+
+  @core.override
+  core.int get hashCode => core.Object.hashAll([created]);
+}

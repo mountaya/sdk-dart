@@ -1,0 +1,48 @@
+{
+  "//": "A miniature of sdk/elements/words.json: a section, a group, a template, a counted word, a word that needs escaping and one that holds a dollar.",
+  "endonyms": {
+    "en": "English",
+    "fr": "Français",
+    "ja": "日本語"
+  },
+  "languages": {
+    "en": {
+      "controls": {
+        "close": "Close",
+        "quote": "Say \"hi\"\\now",
+        "price": "$5 a day"
+      },
+      "search": {
+        "resultCount": {
+          "one": "{count} result",
+          "other": "{count} results"
+        }
+      },
+      "tooltips": {
+        "zoomIn": {
+          "description": "Zoom in by one level.",
+          "title": "Zoom in"
+        }
+      }
+    },
+    "fr": {
+      "controls": {
+        "close": "Fermer",
+        "quote": "Dire « salut »",
+        "price": "5 $ par jour"
+      },
+      "search": {
+        "resultCount": {
+          "one": "{count} résultat",
+          "other": "{count} résultats"
+        }
+      },
+      "tooltips": {
+        "zoomIn": {
+          "description": "Zoomer d'un niveau.",
+          "title": "Zoomer"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "plugins": [
+    "mountaya-dart",
+    "mountaya-flutter"
+  ],
+  "mcp": [],
+  "permissions": {
+    "deny": [
+      "Bash(dart pub publish:*)",
+      "Bash(flutter pub publish:*)",
+      "Bash(mise run release:*)",
+      "Bash(bash scripts/release.sh:*)",
+      "Bash(mise run clean:toolchains:*)",
+      "Bash(bash scripts/clean-toolchains.sh:*)",
+      "Bash(mise run android:packages:*)",
+      "Bash(mise run android:emulator:*)",
+      "Bash(android sdk install:*)",
+      "Bash(sdkmanager:*)",
+      "Bash(avdmanager create:*)",
+      "Edit(./packages/*/lib/src/generated/**)",
+      "Edit(./packages/*/lib/src/seams/pigeon/**)",
+      "Edit(./packages/mountaya_client/lib/data_schema.dart)",
+      "Edit(./packages/mountaya_client/lib/rest_schema.dart)",
+      "Edit(./packages/mountaya_client/lib/tile_schema.dart)",
+      "Edit(./packages/mountaya_admin/lib/admin_schema.dart)",
+      "Edit(./packages/*/android/**/*.g.kt)",
+      "Edit(./packages/*/ios/**/*.g.swift)",
+      "Edit(./THIRD-PARTY-NOTICES.txt)",
+      "Edit(./packages/*/THIRD-PARTY-NOTICES.txt)",
+      "Edit(./consumer/*/lib/readme_snippets.dart)",
+      "Edit(./tool/api/**)"
+    ]
+  },
+  "siblings": [
+    "schemas",
+    "ai"
+  ],
+  "setup": [
+    "mise run android:packages"
+  ],
+  "clis": [
+    "adb",
+    "dart",
+    "flutter"
+  ],
+  "mirror": {
+    "tags": [
+      "v*"
+    ]
+  }
+}

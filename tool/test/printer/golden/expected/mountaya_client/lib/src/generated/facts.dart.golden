@@ -1,0 +1,105 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `dart run tool/generate.dart` from `sdk/model.json` of
+// mountaya/schemas, contract v0.0.0-golden, model digest
+// 0000000000000000000000000000000000000000000000000000000000000000.
+// Every name is the contract's, verbatim, its casing included, but an
+// enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
+// a wrong shape is a defect in the contract's description, fixed there and
+// printed again.
+
+// ignore_for_file: non_constant_identifier_names, unintended_html_in_doc_comment
+
+import 'dart:core' as core;
+
+import '../../data_schema.dart' as data_schema;
+import '../../rest_schema.dart' as rest_schema;
+import '../../tile_schema.dart' as tile_schema;
+import '../geojson/contracts/geojson.dart' as rfc7946;
+import '../transport/contracts/operation_declaration.dart';
+import 'accessors/agent_widgets.dart';
+import 'accessors/data.dart';
+import 'accessors/studio_widgets.dart';
+import 'accessors/tiles.dart';
+import 'wire.dart' as wire;
+
+/// Every REST operation's declaration the core prints, in the model's order.
+const core.List<OperationDeclaration> restOperations = [
+  getWidgetsDeclaration,
+  postWidgetDeclaration,
+  patchWidgetDeclaration,
+  postWidgetImportDeclaration,
+  putWidgetPictureDeclaration,
+  getWidgetEventsDeclaration,
+];
+
+/// Every Tile API operation's declaration, in the model's order.
+const core.List<OperationDeclaration> tileOperations = [
+  getWidgetLayersDeclaration,
+];
+
+/// Every Data API operation's declaration, in the model's order.
+const core.List<DataOperation> dataOperations = [widgetsDeclaration];
+
+/// Every Data API operation's field tree, by the operation's name.
+const core.Map<core.String, core.Map<core.String, core.Object?>>
+dataFieldTrees = {'widgets': widgetsFieldTree};
+
+/// Reads the wire JSON of each type the Map Studio API answers or is sent, by
+/// its name, and writes it back.
+final core.Map<core.String, core.Object? Function(core.Object?)>
+restRoundTrips = {
+  'Widget': (json) => rest_schema.Widget.fromJson(json).toJson(),
+  'WidgetCreateParams': (json) =>
+      rest_schema.WidgetCreateParams.fromJson(json).toJson(),
+  'WidgetUpdateParams': (json) =>
+      rest_schema.WidgetUpdateParams.fromJson(json).toJson(),
+  'WidgetPosition': (json) =>
+      rest_schema.WidgetPosition.fromJson(json).toJson(),
+  'WidgetPictureParams': (json) =>
+      rest_schema.WidgetPictureParams.fromJson(json).toJson(),
+  'WidgetKind': (json) => rest_schema.WidgetKind.fromJson(json),
+  'WidgetSize': (json) => rest_schema.WidgetSize.fromJson(json),
+  'ListMetadata': (json) => rest_schema.ListMetadata.fromJson(json).toJson(),
+  'Pagination': (json) => rest_schema.Pagination.fromJson(json).toJson(),
+  'WidgetMetadata': (json) =>
+      rest_schema.WidgetMetadata.fromJson(json).toJson(),
+  'WidgetEvent': (json) => rest_schema.WidgetEvent.fromJson(json).toJson(),
+  'WidgetCreatedEvent': (json) =>
+      rest_schema.WidgetCreatedEvent.fromJson(json).toJson(),
+  'WidgetDeletedEvent': (json) =>
+      rest_schema.WidgetDeletedEvent.fromJson(json).toJson(),
+  'WidgetEventType': (json) => rest_schema.WidgetEventType.fromJson(json),
+  'LocaleMap': (json) => wire.mapOf(wire.nullableOf(wire.string))(json),
+  'WidgetTileJson': (json) => wire.mapOf(wire.any)(json),
+  'GeoJSONGeometry': (json) => wire.geometry(json).toJson(),
+  'GeoJSONPolygon': (json) =>
+      wire.geometryOf<rfc7946.GeoJsonPolygon>(json).toJson(),
+  'WidgetDimensions': (json) =>
+      rest_schema.WidgetDimensions.fromJson(json).toJson(),
+  'WidgetMode': (json) => rest_schema.WidgetMode.fromJson(json),
+  'WidgetValue': (json) => rest_schema.WidgetValue.fromJson(json).toJson(),
+  'WidgetMetadataCreated': (json) =>
+      rest_schema.WidgetMetadataCreated.fromJson(json).toJson(),
+  'GetWidgetsSort': (json) => rest_schema.GetWidgetsSort.fromJson(json),
+};
+
+/// Reads the wire JSON of each type the Tile API answers or is sent, by its
+/// name, and writes it back.
+final core.Map<core.String, core.Object? Function(core.Object?)>
+tileRoundTrips = {
+  'TileLayers': (json) => tile_schema.TileLayers.fromJson(json).toJson(),
+  'TileLayer': (json) => tile_schema.TileLayer.fromJson(json).toJson(),
+  'TileSize': (json) => tile_schema.TileSize.fromJson(json),
+};
+
+/// Reads the wire JSON of each Data API type, by its name, and writes it back.
+final core.Map<core.String, core.Object? Function(core.Object?)>
+dataRoundTrips = {
+  'WidgetsResult': (json) => data_schema.WidgetsResult.fromJson(json).toJson(),
+  'DataWidget': (json) => data_schema.DataWidget.fromJson(json).toJson(),
+  'DataPart': (json) => data_schema.DataPart.fromJson(json).toJson(),
+  'WidgetsInput': (json) => data_schema.WidgetsInput.fromJson(json).toJson(),
+  'DataWidgetKind': (json) => data_schema.DataWidgetKind.fromJson(json),
+  'ErrorCode': (json) => data_schema.ErrorCode.fromJson(json),
+};

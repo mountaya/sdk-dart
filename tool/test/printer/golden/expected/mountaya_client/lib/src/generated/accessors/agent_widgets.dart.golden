@@ -1,0 +1,72 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `dart run tool/generate.dart` from `sdk/model.json` of
+// mountaya/schemas, contract v0.0.0-golden, model digest
+// 0000000000000000000000000000000000000000000000000000000000000000.
+// Every name is the contract's, verbatim, its casing included, but an
+// enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
+// a wrong shape is a defect in the contract's description, fixed there and
+// printed again.
+
+// ignore_for_file: non_constant_identifier_names, unintended_html_in_doc_comment
+
+import 'dart:core' as core;
+
+import '../../../rest_schema.dart' as rest_schema;
+import '../../events/contracts/event_stream.dart';
+import '../../transport/contracts/operation_caller.dart';
+import '../../transport/contracts/operation_declaration.dart';
+import '../../transport/contracts/request_options.dart';
+
+/// The facts of `getWidgetEvents` the transport reads at request time, as
+/// `sdk/model.json` states them.
+const OperationDeclaration getWidgetEventsDeclaration = OperationDeclaration(
+  surface: Surface.rest,
+  operationId: 'getWidgetEvents',
+  method: 'GET',
+  path: '/v1/widgets/{widget_id}/events',
+  idempotent: true,
+  credentials: CredentialDeclaration(
+    actingUser: ActingUser.optional,
+    acceptsShareToken: false,
+    requiresSession: true,
+    requiresSecretKey: false,
+    takesNoCredential: false,
+    pendingInvitee: false,
+  ),
+  declaresIdempotencyKey: false,
+  isConditional: false,
+  success: SuccessKind.eventStream,
+  successStatuses: [200],
+  errorStatuses: [404],
+  tasks: [],
+  successHeaders: {200: []},
+);
+
+/// The `agent.widgets` operations of the Map Studio API, one method to an
+/// operation.
+final class AgentWidgets {
+  /// The operations, each called through the transport handed in.
+  const AgentWidgets._(this._caller);
+
+  final OperationCaller _caller;
+
+  /// Follow a widget's events.
+  ///
+  /// `options` overrides what one call may of the client's configuration.
+  EventStream<rest_schema.WidgetEvent> getWidgetEvents({
+    required core.String widget_id,
+    required rest_schema.GetWidgetEventsQuery query,
+    RequestOptions? options,
+  }) => _caller.events(
+    getWidgetEventsDeclaration,
+    decodeEvent: rest_schema.WidgetEvent.fromJson,
+    pathParameters: {'widget_id': widget_id},
+    query: query.toJson(),
+    options: options,
+  );
+}
+
+/// Returns the accessor `AgentWidgets` over [caller], the transport every one
+/// of its operations is called through.
+AgentWidgets agentWidgetsOf(OperationCaller caller) => AgentWidgets._(caller);

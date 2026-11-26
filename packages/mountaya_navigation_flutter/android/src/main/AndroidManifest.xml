@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The plugin declares no location permission: asking for location access, and whether to read it
+  with the screen off, are the host app's decisions, written in its own manifest (SPEC.md section 8).
+  The one entry is the query Android 11 and later need before an app may bind the platform's
+  text-to-speech service.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+</manifest>

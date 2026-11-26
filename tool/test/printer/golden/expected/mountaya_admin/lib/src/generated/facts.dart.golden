@@ -1,0 +1,54 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `dart run tool/generate.dart` from `sdk/model.json` of
+// mountaya/schemas, contract v0.0.0-golden, model digest
+// 0000000000000000000000000000000000000000000000000000000000000000.
+// Every name is the contract's, verbatim, its casing included, but an
+// enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
+// a wrong shape is a defect in the contract's description, fixed there and
+// printed again.
+
+// ignore_for_file: implementation_imports, non_constant_identifier_names, unintended_html_in_doc_comment
+
+import 'dart:core' as core;
+
+import 'package:mountaya_client/src/transport/contracts/operation_declaration.dart';
+
+import '../../admin_schema.dart' as admin_schema;
+import 'accessors/admin_exports.dart';
+import 'webhooks/gadget_deleted_event.dart';
+import 'webhooks/widget_created_event.dart';
+import 'webhooks/widget_updated_event.dart';
+
+/// Every REST operation's declaration the admin unit prints, in the model's
+/// order.
+const core.List<OperationDeclaration> restOperations = [
+  getWidgetExportDeclaration,
+  deleteWidgetDeclaration,
+];
+
+/// Reads the wire JSON of each type the Map Studio API answers or is sent that
+/// the admin unit prints, by its name, and writes it back.
+final core.Map<core.String, core.Object? Function(core.Object?)>
+restRoundTrips = {
+  'WidgetFormat': (json) => admin_schema.WidgetFormat.fromJson(json),
+  'WebhookEvent': (json) => admin_schema.WebhookEvent.fromJson(json).toJson(),
+  'WebhookEventData': (json) =>
+      admin_schema.WebhookEventData.fromJson(json).toJson(),
+  'WebhookEventObject': (json) =>
+      admin_schema.WebhookEventObject.fromJson(json).toJson(),
+  'WidgetEventObject': (json) =>
+      admin_schema.WidgetEventObject.fromJson(json).toJson(),
+  'GadgetEventObject': (json) =>
+      admin_schema.GadgetEventObject.fromJson(json).toJson(),
+  'WebhookEventType': (json) => admin_schema.WebhookEventType.fromJson(json),
+  'WebhookEventRequest': (json) =>
+      admin_schema.WebhookEventRequest.fromJson(json).toJson(),
+};
+
+/// The class each webhook event type is read as, by the type.
+const core.Map<core.String, core.Type> webhookEventTypes = {
+  'gadget.deleted': GadgetDeletedEvent,
+  'widget.created': WidgetCreatedEvent,
+  'widget.updated': WidgetUpdatedEvent,
+};

@@ -1,0 +1,53 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `mise run generate` from `sdk/elements/words.json` of
+// mountaya/schemas, model digest
+// 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.
+// A value that is wrong here is a defect in the contract's table, fixed
+// there and printed again, and the next print overwrites any edit
+// (SPEC.md section 3).
+
+import 'package:mountaya_client/rest_schema.dart' as rest_schema;
+
+import '../i18n/contracts/word_bundle.dart';
+
+/// The words the elements put on screen, by section, as the contract's words
+/// table holds them: English, which every language falls back to, and the
+/// translations it carries (fr). A word is a string, a template a string
+/// holding `{name}` placeholders, and a counted word a map of the forms CLDR's
+/// plural rules name, `other` among them. `WordBundle.elements` publishes it,
+/// and a consumer's own words are folded over it by `resolveBundle`.
+const WordBundle elementsWordBundle = WordBundle(
+  english: _wordsEn,
+  translations: {rest_schema.Language('fr'): _wordsFr},
+);
+
+/// The elements' words in the language `en`.
+const Map<String, Object?> _wordsEn = {
+  'controls': {
+    'close': 'Close',
+    'quote': 'Say "hi"\\now',
+    'price': '\$5 a day',
+  },
+  'search': {
+    'resultCount': {'one': '{count} result', 'other': '{count} results'},
+  },
+  'tooltips': {
+    'zoomIn': {'description': 'Zoom in by one level.', 'title': 'Zoom in'},
+  },
+};
+
+/// The elements' words in the language `fr`.
+const Map<String, Object?> _wordsFr = {
+  'controls': {
+    'close': 'Fermer',
+    'quote': 'Dire « salut »',
+    'price': '5 \$ par jour',
+  },
+  'search': {
+    'resultCount': {'one': '{count} résultat', 'other': '{count} résultats'},
+  },
+  'tooltips': {
+    'zoomIn': {'description': "Zoomer d'un niveau.", 'title': 'Zoomer'},
+  },
+};

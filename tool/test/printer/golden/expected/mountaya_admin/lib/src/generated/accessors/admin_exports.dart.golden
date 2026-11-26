@@ -1,0 +1,137 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `dart run tool/generate.dart` from `sdk/model.json` of
+// mountaya/schemas, contract v0.0.0-golden, model digest
+// 0000000000000000000000000000000000000000000000000000000000000000.
+// Every name is the contract's, verbatim, its casing included, but an
+// enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
+// a wrong shape is a defect in the contract's description, fixed there and
+// printed again.
+
+// ignore_for_file: implementation_imports, non_constant_identifier_names, unintended_html_in_doc_comment
+
+import 'dart:core' as core;
+
+import 'package:mountaya_client/rest_schema.dart' as rest_schema;
+import 'package:mountaya_client/src/generated/wire.dart' as wire;
+import 'package:mountaya_client/src/transport/contracts/binary_response.dart';
+import 'package:mountaya_client/src/transport/contracts/operation_caller.dart';
+import 'package:mountaya_client/src/transport/contracts/operation_declaration.dart';
+import 'package:mountaya_client/src/transport/contracts/request_options.dart';
+import 'package:mountaya_client/src/transport/contracts/response.dart';
+
+import '../../../admin_schema.dart' as admin_schema;
+
+/// The facts of `getWidgetExport` the transport reads at request time, as
+/// `sdk/model.json` states them.
+const OperationDeclaration getWidgetExportDeclaration = OperationDeclaration(
+  surface: Surface.rest,
+  operationId: 'getWidgetExport',
+  method: 'GET',
+  path: '/v1/widgets/{widget_id}/versions/{version}/export.{format}',
+  idempotent: true,
+  timeout: core.Duration(milliseconds: 30000),
+  credentials: CredentialDeclaration(
+    actingUser: ActingUser.none,
+    acceptsShareToken: false,
+    requiresSession: false,
+    requiresSecretKey: true,
+    takesNoCredential: false,
+    pendingInvitee: false,
+  ),
+  declaresIdempotencyKey: false,
+  isConditional: false,
+  success: SuccessKind.binary,
+  successStatuses: [200],
+  errorStatuses: [404],
+  tasks: [],
+  successHeaders: {
+    200: ['Content-Disposition'],
+  },
+);
+
+/// The facts of `deleteWidget` the transport reads at request time, as
+/// `sdk/model.json` states them.
+const OperationDeclaration deleteWidgetDeclaration = OperationDeclaration(
+  surface: Surface.rest,
+  operationId: 'deleteWidget',
+  method: 'DELETE',
+  path: '/v1/widgets/{widget_id}',
+  idempotent: true,
+  timeout: core.Duration(milliseconds: 30000),
+  credentials: CredentialDeclaration(
+    actingUser: ActingUser.required,
+    acceptsShareToken: false,
+    requiresSession: true,
+    requiresSecretKey: false,
+    takesNoCredential: false,
+    pendingInvitee: false,
+  ),
+  declaresIdempotencyKey: true,
+  isConditional: true,
+  success: SuccessKind.envelope,
+  successStatuses: [200],
+  errorStatuses: [404],
+  tasks: ['widget.delete'],
+  successHeaders: {200: []},
+);
+
+/// The `admin.exports` operations of the Map Studio API, one method to an
+/// operation.
+final class AdminExports {
+  /// The operations, each called through the transport handed in.
+  const AdminExports._(this._caller);
+
+  final OperationCaller _caller;
+
+  /// Export a widget.
+  ///
+  /// `options` overrides what one call may of the client's configuration.
+  core.Future<BinaryResponse> getWidgetExport({
+    required core.String widget_id,
+    required core.int version,
+    required admin_schema.WidgetFormat format,
+    RequestOptions? options,
+  }) async => _caller.binary(
+    getWidgetExportDeclaration,
+    pathParameters: {
+      'widget_id': widget_id,
+      'version': version.toString(),
+      'format': format,
+    },
+    options: options,
+  );
+
+  /// Delete a widget.
+  ///
+  /// `idempotencyKey` is the `Idempotency-Key` every attempt of the call sends:
+  /// the caller's own, which makes two of its calls one write, or one the
+  /// client draws once.
+  ///
+  /// `ifMatch` is the `etag` the caller read the resource under, or `'*'`, sent
+  /// as `If-Match` exactly as given on every attempt, and nothing is sent where
+  /// it is `null`.
+  ///
+  /// `options` overrides what one call may of the client's configuration.
+  core.Future<
+    Response<rest_schema.WidgetPosition?, core.Map<core.String, core.Object?>?>
+  >
+  deleteWidget({
+    required core.String widget_id,
+    core.String? idempotencyKey,
+    core.String? ifMatch,
+    RequestOptions? options,
+  }) async => _caller.call(
+    deleteWidgetDeclaration,
+    decodeData: wire.nullableOf(rest_schema.WidgetPosition.fromJson),
+    decodeMetadata: wire.openMapOrNull,
+    pathParameters: {'widget_id': widget_id},
+    idempotencyKey: idempotencyKey,
+    ifMatch: ifMatch,
+    options: options,
+  );
+}
+
+/// Returns the accessor `AdminExports` over [caller], the transport every one
+/// of its operations is called through.
+AdminExports adminExportsOf(OperationCaller caller) => AdminExports._(caller);

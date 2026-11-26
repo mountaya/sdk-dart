@@ -1,0 +1,34 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `dart run tool/generate.dart` from `sdk/model.json` of
+// mountaya/schemas, contract v0.0.0-golden, model digest
+// 0000000000000000000000000000000000000000000000000000000000000000.
+// Every name is the contract's, verbatim, its casing included, but an
+// enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
+// a wrong shape is a defect in the contract's description, fixed there and
+// printed again.
+
+// ignore_for_file: non_constant_identifier_names, unintended_html_in_doc_comment
+
+/// Every type the Map Studio API sends or receives that only the admin unit
+/// reaches, named as the contract names it: the types of its operations and of
+/// the webhook events.
+///
+/// The core's are `package:mountaya_client/rest_schema.dart`'s.
+///
+/// Import it under a prefix, `import 'package:mountaya_admin/admin_schema.dart'
+/// as admin_schema;`, and name a type `admin_schema.<Type>`: many names exist
+/// on more than one surface, not always with one shape, and some would shadow a
+/// name `dart:core` publishes in every file that imported them bare.
+library;
+
+export 'src/generated/rest/gadget_event_object.dart' show GadgetEventObject;
+export 'src/generated/rest/unknown_webhook_event_object.dart'
+    show UnknownWebhookEventObject;
+export 'src/generated/rest/webhook_event.dart' show WebhookEvent;
+export 'src/generated/rest/webhook_event_data.dart' show WebhookEventData;
+export 'src/generated/rest/webhook_event_object.dart' show WebhookEventObject;
+export 'src/generated/rest/webhook_event_request.dart' show WebhookEventRequest;
+export 'src/generated/rest/webhook_event_type.dart' show WebhookEventType;
+export 'src/generated/rest/widget_event_object.dart' show WidgetEventObject;
+export 'src/generated/rest/widget_format.dart' show WidgetFormat;

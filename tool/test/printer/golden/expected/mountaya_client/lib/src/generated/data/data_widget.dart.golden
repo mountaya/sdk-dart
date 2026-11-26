@@ -1,0 +1,111 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `dart run tool/generate.dart` from `sdk/model.json` of
+// mountaya/schemas, contract v0.0.0-golden, model digest
+// 0000000000000000000000000000000000000000000000000000000000000000.
+// Every name is the contract's, verbatim, its casing included, but an
+// enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
+// a wrong shape is a defect in the contract's description, fixed there and
+// printed again.
+
+// ignore_for_file: non_constant_identifier_names, unintended_html_in_doc_comment
+
+import 'dart:core' as core;
+
+import '../../geojson/contracts/geojson.dart' as rfc7946;
+import '../../transport/contracts/url.dart' as rfc3986;
+import '../wire.dart' as wire;
+import 'data_part.dart';
+import 'data_widget_kind.dart';
+
+/// A widget.
+///
+/// Every property may be null: a field the caller did not select is absent from
+/// the answer, and Dart cannot compute a result type from a selection.
+final class DataWidget {
+  /// Creates a `DataWidget` from the properties it is given.
+  const DataWidget({
+    this.id,
+    this.kind,
+    this.shape,
+    this.seenAt,
+    this.page,
+    this.tags,
+    this.parts,
+  });
+
+  /// Its identifier.
+  final core.String? id;
+
+  /// What it is.
+  final DataWidgetKind? kind;
+
+  /// Its shape.
+  final rfc7946.GeoJsonGeometry? shape;
+
+  /// When it was seen.
+  final core.DateTime? seenAt;
+
+  /// Where it is shown.
+  final rfc3986.Url? page;
+
+  /// Its tags.
+  final core.List<core.String?>? tags;
+
+  /// Its parts.
+  @core.Deprecated('Its parts.')
+  final core.List<DataPart>? parts;
+
+  /// Reads a `DataWidget` from the JSON object the contract describes, ignoring
+  /// every key it does not declare.
+  static DataWidget fromJson(core.Object? json) {
+    final map = wire.object(json);
+    return DataWidget(
+      id: wire.fieldOrNull(map, 'id', wire.string),
+      kind: wire.fieldOrNull(map, 'kind', DataWidgetKind.fromJson),
+      shape: wire.fieldOrNull(map, 'shape', wire.geometry),
+      seenAt: wire.fieldOrNull(map, 'seenAt', wire.dateTime),
+      page: wire.fieldOrNull(map, 'page', wire.url),
+      tags: wire.fieldOrNull(
+        map,
+        'tags',
+        wire.listOf(wire.nullableOf(wire.string)),
+      ),
+      parts: wire.fieldOrNull(map, 'parts', wire.listOf(DataPart.fromJson)),
+    );
+  }
+
+  /// The JSON object the contract describes.
+  core.Map<core.String, core.Object?> toJson() => {
+    'id': ?id,
+    'kind': ?kind,
+    'shape': ?shape?.toJson(),
+    'seenAt': ?wire.orNull(seenAt, wire.writeDateTime),
+    'page': ?page,
+    'tags': ?tags,
+    'parts': ?wire.orNull(parts, (v0) => [for (final e0 in v0) e0.toJson()]),
+  };
+
+  @core.override
+  core.bool operator ==(core.Object other) =>
+      core.identical(this, other) ||
+      (other is DataWidget &&
+          other.id == id &&
+          other.kind == kind &&
+          other.shape == shape &&
+          other.seenAt == seenAt &&
+          other.page == page &&
+          wire.same(other.tags, tags) &&
+          wire.same(other.parts, parts));
+
+  @core.override
+  core.int get hashCode => core.Object.hashAll([
+    id,
+    kind,
+    shape,
+    seenAt,
+    page,
+    wire.hashOf(tags),
+    wire.hashOf(parts),
+  ]);
+}

@@ -1,0 +1,23 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `dart run tool/generate.dart` from `sdk/model.json` of
+// mountaya/schemas, contract v0.0.0-golden, model digest
+// 0000000000000000000000000000000000000000000000000000000000000000.
+// Every name is the contract's, verbatim, its casing included, but an
+// enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
+// a wrong shape is a defect in the contract's description, fixed there and
+// printed again.
+
+// ignore_for_file: non_constant_identifier_names, unintended_html_in_doc_comment
+
+/// Every type the Tile API sends or receives, named as the contract names it.
+///
+/// Import it under a prefix, `import 'package:mountaya_client/tile_schema.dart'
+/// as tile_schema;`, and name a type `tile_schema.<Type>`: many names exist on
+/// more than one surface, not always with one shape, and some would shadow a
+/// name `dart:core` publishes in every file that imported them bare.
+library;
+
+export 'src/generated/tiles/tile_layer.dart' show TileLayer;
+export 'src/generated/tiles/tile_layers.dart' show TileLayers;
+export 'src/generated/tiles/tile_size.dart' show TileSize;

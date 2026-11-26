@@ -1,0 +1,74 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `dart run tool/generate.dart` from `sdk/model.json` of
+// mountaya/schemas, contract v0.0.0-golden, model digest
+// 0000000000000000000000000000000000000000000000000000000000000000.
+// Every name is the contract's, verbatim, its casing included, but an
+// enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
+// a wrong shape is a defect in the contract's description, fixed there and
+// printed again.
+
+// ignore_for_file: non_constant_identifier_names, unintended_html_in_doc_comment
+
+import 'dart:core' as core;
+
+import '../wire.dart' as wire;
+
+/// Where a widget stands.
+final class WidgetPosition {
+  /// Creates a `WidgetPosition` from the properties it is given.
+  ///
+  /// `label` is a setter, assigned in a cascade after the type is built.
+  WidgetPosition({required this.lat, required this.lng});
+
+  /// Its latitude.
+  final core.double lat;
+
+  /// Its longitude.
+  final core.double lng;
+
+  /// A label shown beside it.
+  ///
+  /// It has three states. Left unassigned, it is not sent, and a value already
+  /// stored is left as it is. Assigned a value, it is sent. Assigned `null`, it
+  /// is sent as `null`, which clears a stored value. It is a setter, written in
+  /// a cascade after the type is built.
+  core.String? get label => _label?.value;
+
+  /// Assigns `label`, `null` included, which is then sent.
+  set label(core.String? value) => _label = wire.Assigned<core.String?>(value);
+
+  wire.Assigned<core.String?>? _label;
+
+  /// Reads a `WidgetPosition` from the JSON object the contract describes,
+  /// ignoring every key it does not declare.
+  static WidgetPosition fromJson(core.Object? json) {
+    final map = wire.object(json);
+    final result = WidgetPosition(
+      lat: wire.field(map, 'lat', wire.number),
+      lng: wire.field(map, 'lng', wire.number),
+    );
+    if (map.containsKey('label')) {
+      result.label = wire.fieldOrNull(map, 'label', wire.string);
+    }
+    return result;
+  }
+
+  /// The JSON object the contract describes.
+  core.Map<core.String, core.Object?> toJson() => {
+    'lat': lat,
+    'lng': lng,
+    if (_label case final assigned?) 'label': assigned.value,
+  };
+
+  @core.override
+  core.bool operator ==(core.Object other) =>
+      core.identical(this, other) ||
+      (other is WidgetPosition &&
+          other.lat == lat &&
+          other.lng == lng &&
+          other._label == _label);
+
+  @core.override
+  core.int get hashCode => core.Object.hashAll([lat, lng, _label]);
+}

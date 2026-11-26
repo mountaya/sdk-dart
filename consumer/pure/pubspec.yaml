@@ -1,0 +1,39 @@
+# The outside-in pure consumer (SPEC.md section 7): a Dart backend's view of the SDK. It sits
+# outside the workspace, depends on the three pure packages by path, the admin unit a server that
+# mints sessions or receives webhooks adds among them, and is resolved by
+# `mise run test:pure` with the Dart SDK the pinned Flutter SDK carries and no Flutter SDK on the
+# path, so a pure package that needs Flutter to resolve fails here. Never published.
+name: mountaya_consumer_pure
+publish_to: none
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  # The README's testing snippet answers the client with package:http's MockClient, as an app's
+  # own tests do.
+  http: ^1.6.0
+  mountaya_admin:
+    path: ../../packages/mountaya_admin
+  mountaya_client:
+    path: ../../packages/mountaya_client
+  mountaya_geo:
+    path: ../../packages/mountaya_geo
+
+dev_dependencies:
+  # The docs' testing snippets, which `mise run snippets` compiles in a copy of this consumer, drive
+  # the client's clock with fake_async, as an app's own tests do.
+  fake_async: ^1.3.3
+  lints: ^6.1.0
+  test: ^1.29.0
+
+# The packages pin each other exactly, as published versions. Outside the workspace those versions
+# are not on pub.dev yet, so each is taken from its directory instead, the one place a consumer
+# here departs from a backend's pubspec.
+dependency_overrides:
+  mountaya_admin:
+    path: ../../packages/mountaya_admin
+  mountaya_client:
+    path: ../../packages/mountaya_client
+  mountaya_geo:
+    path: ../../packages/mountaya_geo

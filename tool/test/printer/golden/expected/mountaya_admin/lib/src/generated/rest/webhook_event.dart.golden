@@ -1,0 +1,88 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `dart run tool/generate.dart` from `sdk/model.json` of
+// mountaya/schemas, contract v0.0.0-golden, model digest
+// 0000000000000000000000000000000000000000000000000000000000000000.
+// Every name is the contract's, verbatim, its casing included, but an
+// enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
+// a wrong shape is a defect in the contract's description, fixed there and
+// printed again.
+
+// ignore_for_file: implementation_imports, non_constant_identifier_names, unintended_html_in_doc_comment
+
+import 'dart:core' as core;
+
+import 'package:mountaya_client/src/generated/wire.dart' as wire;
+
+import 'webhook_event_data.dart';
+import 'webhook_event_request.dart';
+import 'webhook_event_type.dart';
+
+/// A change, as an endpoint receives it.
+final class WebhookEvent {
+  /// Creates a `WebhookEvent` from the properties it is given.
+  const WebhookEvent({
+    required this.id,
+    required this.type,
+    required this.created_at,
+    required this.data,
+    required this.request,
+  });
+
+  /// The event's identifier.
+  final core.String id;
+
+  /// Always `webhook_event`.
+  ///
+  /// It is always `webhook_event`, which the type writes itself.
+  core.String get object => 'webhook_event';
+
+  /// What happened.
+  final WebhookEventType type;
+
+  /// When it happened.
+  final core.DateTime created_at;
+
+  /// The object, and what the change moved.
+  final WebhookEventData data;
+
+  /// The request that made the change.
+  final WebhookEventRequest? request;
+
+  /// Reads a `WebhookEvent` from the JSON object the contract describes,
+  /// ignoring every key it does not declare.
+  static WebhookEvent fromJson(core.Object? json) {
+    final map = wire.object(json);
+    return WebhookEvent(
+      id: wire.field(map, 'id', wire.string),
+      type: wire.field(map, 'type', WebhookEventType.fromJson),
+      created_at: wire.field(map, 'created_at', wire.dateTime),
+      data: wire.field(map, 'data', WebhookEventData.fromJson),
+      request: wire.fieldOrNull(map, 'request', WebhookEventRequest.fromJson),
+    );
+  }
+
+  /// The JSON object the contract describes.
+  core.Map<core.String, core.Object?> toJson() => {
+    'id': id,
+    'object': object,
+    'type': type,
+    'created_at': wire.writeDateTime(created_at),
+    'data': data.toJson(),
+    'request': request?.toJson(),
+  };
+
+  @core.override
+  core.bool operator ==(core.Object other) =>
+      core.identical(this, other) ||
+      (other is WebhookEvent &&
+          other.id == id &&
+          other.type == type &&
+          other.created_at == created_at &&
+          other.data == data &&
+          other.request == request);
+
+  @core.override
+  core.int get hashCode =>
+      core.Object.hashAll([id, type, created_at, data, request]);
+}

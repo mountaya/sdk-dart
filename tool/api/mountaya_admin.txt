@@ -1,0 +1,2185 @@
+# The public API of mountaya_admin, printed from the analyzer by tool/api_baseline.dart.
+# Never edit it: after a deliberate change, `mise run api:update` rewrites it, and a
+# break needs the version bump SPEC.md section 10 names.
+
+library package:mountaya_admin/admin_schema.dart
+  final class Address
+    constructor Address({String? line1, String? line2, String? city, String? postal_code, String? state, String? country})
+    field String? city
+    field String? country
+    field String? line1
+    field String? line2
+    field String? postal_code
+    field String? state
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method Address fromJson(Object? json)
+  final class AiCredentialField
+    constructor AiCredentialField({required String key, required String label})
+    field String key
+    field String label
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method AiCredentialField fromJson(Object? json)
+  extension type AiProvider(String value) implements String
+    constructor AiProvider(String value)
+    field String value
+    static field AiProvider anthropic
+    static field AiProvider mistral
+    static method AiProvider fromJson(Object? json)
+  final class AiProviderCatalog
+    constructor AiProviderCatalog({required AiProvider provider, required String label, required List<String> models, required String default_model, required List<AiCredentialField> credential_fields})
+    field AiProvider provider
+    field List<AiCredentialField> credential_fields
+    field List<String> models
+    field String default_model
+    field String label
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method AiProviderCatalog fromJson(Object? json)
+  final class AiProviderConfig
+    constructor AiProviderConfig({required AiProvider provider, required String model, required Url? base_url, required String credential_hint, required String etag})
+    field AiProvider provider
+    field String credential_hint
+    field String etag
+    field String model
+    field Url? base_url
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method AiProviderConfig fromJson(Object? json)
+  final class AiProviderConfigCreateParams
+    constructor AiProviderConfigCreateParams({required AiProvider provider, required String model, Url? base_url, required Map<String, String> credential})
+    field AiProvider provider
+    field Map<String, String> credential
+    field String model
+    field Url? base_url
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method AiProviderConfigCreateParams fromJson(Object? json)
+  final class AiProviderConfigEventObject implements WebhookEventObject
+    constructor AiProviderConfigEventObject({required String organization_id, required AiProvider provider, required String model, required String credential_hint, required int version})
+    field AiProvider provider
+    field String credential_hint
+    field String model
+    field String organization_id
+    field int version
+    getter String get object
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method AiProviderConfigEventObject fromJson(Object? json)
+  final class AiProviderConfigUpdateParams
+    constructor AiProviderConfigUpdateParams({String? model, Map<String, String>? credential})
+    field Map<String, String>? credential
+    field String? model
+    getter Url? get base_url
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    setter set base_url(Url? value)
+    static method AiProviderConfigUpdateParams fromJson(Object? json)
+  extension type AssignableOrganizationRole(String value) implements String
+    constructor AssignableOrganizationRole(String value)
+    field String value
+    static field AssignableOrganizationRole admin
+    static field AssignableOrganizationRole contributor
+    static field AssignableOrganizationRole viewer
+    static method AssignableOrganizationRole fromJson(Object? json)
+  final class BillingInfo
+    constructor BillingInfo({required String name, required String email, Address? address, TaxId? tax_id})
+    field Address? address
+    field String email
+    field String name
+    field TaxId? tax_id
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method BillingInfo fromJson(Object? json)
+  final class BillingInfoEventObject implements WebhookEventObject
+    constructor BillingInfoEventObject({required String organization_id, required List<BillingInfoField> fields})
+    field List<BillingInfoField> fields
+    field String organization_id
+    getter String get object
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method BillingInfoEventObject fromJson(Object? json)
+  extension type BillingInfoField(String value) implements String
+    constructor BillingInfoField(String value)
+    field String value
+    static field BillingInfoField address
+    static field BillingInfoField email
+    static field BillingInfoField name
+    static field BillingInfoField taxId
+    static method BillingInfoField fromJson(Object? json)
+  final class BillingInfoTaxIdParams
+    constructor BillingInfoTaxIdParams({required String value, String? type})
+    field String value
+    field String? type
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method BillingInfoTaxIdParams fromJson(Object? json)
+  final class BillingInfoUpdateParams
+    constructor BillingInfoUpdateParams({String? name, String? email, Address? address, BillingInfoTaxIdParams? tax_id})
+    field Address? address
+    field BillingInfoTaxIdParams? tax_id
+    field String? email
+    field String? name
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method BillingInfoUpdateParams fromJson(Object? json)
+  extension type BillingInterval(String value) implements String
+    constructor BillingInterval(String value)
+    field String value
+    static field BillingInterval month
+    static field BillingInterval year
+    static method BillingInterval fromJson(Object? json)
+  final class BillingPricing
+    constructor BillingPricing({required int? unit_amount, required String currency, required BillingInterval interval, required bool metered})
+    field BillingInterval interval
+    field String currency
+    field bool metered
+    field int? unit_amount
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method BillingPricing fromJson(Object? json)
+  final class BillingProduct
+    constructor BillingProduct({required String key, required String label, required List<Capability> granted_capabilities, required BillingUnitKind unit_kind, required bool contact_sales_only, required List<BillingPricing> prices})
+    field BillingUnitKind unit_kind
+    field List<BillingPricing> prices
+    field List<Capability> granted_capabilities
+    field String key
+    field String label
+    field bool contact_sales_only
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method BillingProduct fromJson(Object? json)
+  extension type BillingUnitKind(String value) implements String
+    constructor BillingUnitKind(String value)
+    field String value
+    static field BillingUnitKind perRequest
+    static method BillingUnitKind fromJson(Object? json)
+  extension type Capability(String value) implements String
+    constructor Capability(String value)
+    field String value
+    static field Capability data
+    static field Capability publishing
+    static field Capability studioEmbedded
+    static field Capability studioOnline
+    static field Capability tiles
+    static field Capability whiteLabel
+    static method Capability fromJson(Object? json)
+  final class CollectionEventObject implements WebhookEventObject
+    constructor CollectionEventObject({required String id, required String organization_id, required String name, required String? description, required bool is_private, required int version, required RelationToUser created_by, required DateTime created_at, required DateTime updated_at})
+    field DateTime created_at
+    field DateTime updated_at
+    field RelationToUser created_by
+    field String id
+    field String name
+    field String organization_id
+    field String? description
+    field bool is_private
+    field int version
+    getter String get object
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method CollectionEventObject fromJson(Object? json)
+  final class CollectionItineraryEventObject implements WebhookEventObject
+    constructor CollectionItineraryEventObject({required String collection_id, required String itinerary_id, int? position, required int collection_version})
+    field String collection_id
+    field String itinerary_id
+    field int collection_version
+    field int? position
+    getter String get object
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method CollectionItineraryEventObject fromJson(Object? json)
+  final class CollectionShareLinkEventObject implements WebhookEventObject
+    constructor CollectionShareLinkEventObject({required String collection_id, required DateTime created_at})
+    field DateTime created_at
+    field String collection_id
+    getter String get object
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method CollectionShareLinkEventObject fromJson(Object? json)
+  final class CollectionZoneEventObject implements WebhookEventObject
+    constructor CollectionZoneEventObject({required String collection_id, required String zone_id, required int collection_version})
+    field String collection_id
+    field String zone_id
+    field int collection_version
+    getter String get object
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method CollectionZoneEventObject fromJson(Object? json)
+  final class GetMyInvitationsQuery implements PagedQuery<GetMyInvitationsQuery>
+    constructor GetMyInvitationsQuery({String? cursor, int? limit})
+    field String? cursor
+    field int? limit
+    getter int get hashCode
+    method GetMyInvitationsQuery withPage({required String? cursor, required int limit})
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+  final class GetMyOrganizationsQuery implements PagedQuery<GetMyOrganizationsQuery>
+    constructor GetMyOrganizationsQuery({String? cursor, int? limit})
+    field String? cursor
+    field int? limit
+    getter int get hashCode
+    method GetMyOrganizationsQuery withPage({required String? cursor, required int limit})
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+  final class GetOrganizationBillingInvoicesQuery implements PagedQuery<GetOrganizationBillingInvoicesQuery>
+    constructor GetOrganizationBillingInvoicesQuery({String? cursor, int? limit, InvoiceStatus? status})
+    field InvoiceStatus? status
+    field String? cursor
+    field int? limit
+    getter int get hashCode
+    method GetOrganizationBillingInvoicesQuery withPage({required String? cursor, required int limit})
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+  final class GetOrganizationBillingPaymentMethodsQuery implements PagedQuery<GetOrganizationBillingPaymentMethodsQuery>
+    constructor GetOrganizationBillingPaymentMethodsQuery({String? cursor, int? limit})
+    field String? cursor
+    field int? limit
+    getter int get hashCode
+    method GetOrganizationBillingPaymentMethodsQuery withPage({required String? cursor, required int limit})
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+  final class GetOrganizationInvitationsQuery implements PagedQuery<GetOrganizationInvitationsQuery>
+    constructor GetOrganizationInvitationsQuery({String? cursor, int? limit, AssignableOrganizationRole? role, GetOrganizationInvitationsSort? sort})
+    field AssignableOrganizationRole? role
+    field GetOrganizationInvitationsSort? sort
+    field String? cursor
+    field int? limit
+    getter int get hashCode
+    method GetOrganizationInvitationsQuery withPage({required String? cursor, required int limit})
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+  extension type GetOrganizationInvitationsSort(String value) implements String
+    constructor GetOrganizationInvitationsSort(String value)
+    field String value
+    static field GetOrganizationInvitationsSort createdAt
+    static field GetOrganizationInvitationsSort createdAtDescending
+    static method GetOrganizationInvitationsSort fromJson(Object? json)
+  final class GetOrganizationMembersQuery implements PagedQuery<GetOrganizationMembersQuery>
+    constructor GetOrganizationMembersQuery({String? cursor, int? limit, OrganizationRole? role, GetOrganizationMembersSort? sort})
+    field GetOrganizationMembersSort? sort
+    field OrganizationRole? role
+    field String? cursor
+    field int? limit
+    getter int get hashCode
+    method GetOrganizationMembersQuery withPage({required String? cursor, required int limit})
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+  extension type GetOrganizationMembersSort(String value) implements String
+    constructor GetOrganizationMembersSort(String value)
+    field String value
+    static field GetOrganizationMembersSort joinedAt
+    static field GetOrganizationMembersSort joinedAtDescending
+    static method GetOrganizationMembersSort fromJson(Object? json)
+  final class GetOrganizationPublishableKeysQuery implements PagedQuery<GetOrganizationPublishableKeysQuery>
+    constructor GetOrganizationPublishableKeysQuery({String? cursor, int? limit, PublishableKeyScope? scope, GetOrganizationPublishableKeysSort? sort})
+    field GetOrganizationPublishableKeysSort? sort
+    field PublishableKeyScope? scope
+    field String? cursor
+    field int? limit
+    getter int get hashCode
+    method GetOrganizationPublishableKeysQuery withPage({required String? cursor, required int limit})
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+  extension type GetOrganizationPublishableKeysSort(String value) implements String
+    constructor GetOrganizationPublishableKeysSort(String value)
+    field String value
+    static field GetOrganizationPublishableKeysSort createdAt
+    static field GetOrganizationPublishableKeysSort createdAtDescending
+    static field GetOrganizationPublishableKeysSort name
+    static field GetOrganizationPublishableKeysSort nameDescending
+    static method GetOrganizationPublishableKeysSort fromJson(Object? json)
+  final class GetOrganizationUsageDataQuery
+    constructor GetOrganizationUsageDataQuery({String? start_at, String? end_at, String? used_publishable_key, UsageDataResourceType? resource_type, UsageMetric? metric, UsageDataSurface? surface})
+    field String? end_at
+    field String? start_at
+    field String? used_publishable_key
+    field UsageDataResourceType? resource_type
+    field UsageDataSurface? surface
+    field UsageMetric? metric
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+  final class GetOrganizationUsageTilesQuery
+    constructor GetOrganizationUsageTilesQuery({String? start_at, String? end_at, String? used_publishable_key, UsageTileResourceType? resource_type, String? resource_id})
+    field String? end_at
+    field String? resource_id
+    field String? start_at
+    field String? used_publishable_key
+    field UsageTileResourceType? resource_type
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+  final class GetOrganizationWebhookDeliveriesQuery implements PagedQuery<GetOrganizationWebhookDeliveriesQuery>
+    constructor GetOrganizationWebhookDeliveriesQuery({String? cursor, int? limit, String? webhook_endpoint_id, String? event_id, WebhookDestinationKind? destination, WebhookDeliveryOutcome? outcome, WebhookFailureClass? failure_class, WebhookFailureKind? failure_kind, WebhookEventType? event_type, String? trigger_id, DateTime? start_at, DateTime? end_at})
+    field DateTime? end_at
+    field DateTime? start_at
+    field String? cursor
+    field String? event_id
+    field String? trigger_id
+    field String? webhook_endpoint_id
+    field WebhookDeliveryOutcome? outcome
+    field WebhookDestinationKind? destination
+    field WebhookEventType? event_type
+    field WebhookFailureClass? failure_class
+    field WebhookFailureKind? failure_kind
+    field int? limit
+    getter int get hashCode
+    method GetOrganizationWebhookDeliveriesQuery withPage({required String? cursor, required int limit})
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+  final class GetOrganizationWebhookEndpointsQuery implements PagedQuery<GetOrganizationWebhookEndpointsQuery>
+    constructor GetOrganizationWebhookEndpointsQuery({String? cursor, int? limit})
+    field String? cursor
+    field int? limit
+    getter int get hashCode
+    method GetOrganizationWebhookEndpointsQuery withPage({required String? cursor, required int limit})
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+  final class GetOrganizationWebhookEventsQuery implements PagedQuery<GetOrganizationWebhookEventsQuery>
+    constructor GetOrganizationWebhookEventsQuery({String? cursor, int? limit, WebhookEventType? type, String? family, String? related_object_id, String? request_id, WebhookEventActorType? actor_type, String? actor_user_id, WebhookDeliveryOutcome? delivery_outcome, DateTime? start_at, DateTime? end_at})
+    field DateTime? end_at
+    field DateTime? start_at
+    field String? actor_user_id
+    field String? cursor
+    field String? family
+    field String? related_object_id
+    field String? request_id
+    field WebhookDeliveryOutcome? delivery_outcome
+    field WebhookEventActorType? actor_type
+    field WebhookEventType? type
+    field int? limit
+    getter int get hashCode
+    method GetOrganizationWebhookEventsQuery withPage({required String? cursor, required int limit})
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+  final class GetOrganizationWebhookHealthQuery
+    constructor GetOrganizationWebhookHealthQuery({String? webhook_endpoint_id, WebhookHealthWindow? window, DateTime? start_at, DateTime? end_at})
+    field DateTime? end_at
+    field DateTime? start_at
+    field String? webhook_endpoint_id
+    field WebhookHealthWindow? window
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+  final class Invoice
+    constructor Invoice({required String id, String? number, required DateTime created_at, required int total, required int amount_due, required String currency, required InvoiceStatus status, Url? hosted_invoice_url, Url? invoice_pdf})
+    field DateTime created_at
+    field InvoiceStatus status
+    field String currency
+    field String id
+    field String? number
+    field Url? hosted_invoice_url
+    field Url? invoice_pdf
+    field int amount_due
+    field int total
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method Invoice fromJson(Object? json)
+  final class InvoiceEventObject implements WebhookEventObject
+    constructor InvoiceEventObject({required String id, required String organization_id, required InvoiceStatus status, required int total, required int amount_due, required String currency, required DateTime created_at})
+    field DateTime created_at
+    field InvoiceStatus status
+    field String currency
+    field String id
+    field String organization_id
+    field int amount_due
+    field int total
+    getter String get object
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method InvoiceEventObject fromJson(Object? json)
+  extension type InvoiceStatus(String value) implements String
+    constructor InvoiceStatus(String value)
+    field String value
+    static field InvoiceStatus draft
+    static field InvoiceStatus open
+    static field InvoiceStatus paid
+    static field InvoiceStatus uncollectible
+    static field InvoiceStatus void_
+    static method InvoiceStatus fromJson(Object? json)
+  final class ItineraryEventObject implements WebhookEventObject
+    constructor ItineraryEventObject({required String id, required String organization_id, required String activity_id, required String name, required String? description, required ItineraryStatus status, required bool is_private, required int version, ItineraryOrigin? origin, required RelationToUser created_by, required DateTime created_at, required DateTime updated_at})
+    field DateTime created_at
+    field DateTime updated_at
+    field ItineraryOrigin? origin
+    field ItineraryStatus status
+    field RelationToUser created_by
+    field String activity_id
+    field String id
+    field String name
+    field String organization_id
+    field String? description
+    field bool is_private
+    field int version
+    getter String get object
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method ItineraryEventObject fromJson(Object? json)
+  extension type ItineraryOrigin(String value) implements String
+    constructor ItineraryOrigin(String value)
+    field String value
+    static field ItineraryOrigin created
+    static field ItineraryOrigin duplicated
+    static field ItineraryOrigin imported
+    static method ItineraryOrigin fromJson(Object? json)
+  final class ItinerarySegmentEventObject implements WebhookEventObject
+    constructor ItinerarySegmentEventObject({required String id, required String itinerary_id, required String name, required SegmentMode mode, required int itinerary_version, required DateTime created_at})
+    field DateTime created_at
+    field SegmentMode mode
+    field String id
+    field String itinerary_id
+    field String name
+    field int itinerary_version
+    getter String get object
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method ItinerarySegmentEventObject fromJson(Object? json)
+  final class ItinerarySegmentGroupEventObject implements WebhookEventObject
+    constructor ItinerarySegmentGroupEventObject({required String id, required String itinerary_id, required String name, required String color, required int itinerary_version, required DateTime created_at})
+    field DateTime created_at
+    field String color
+    field String id
+    field String itinerary_id
+    field String name
+    field int itinerary_version
+    getter String get object
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method ItinerarySegmentGroupEventObject fromJson(Object? json)
+  final class ItineraryShareLinkEventObject implements WebhookEventObject
+    constructor ItineraryShareLinkEventObject({required String itinerary_id, required DateTime created_at})
+    field DateTime created_at
+    field String itinerary_id
+    getter String get object
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method ItineraryShareLinkEventObject fromJson(Object? json)
+  final class ItineraryWaypointEventObject implements WebhookEventObject
+    constructor ItineraryWaypointEventObject({required String id, required String itinerary_id, required String? name, required WaypointMode mode, required int itinerary_version, required DateTime created_at})
+    field DateTime created_at
+    field String id
+    field String itinerary_id
+    field String? name
+    field WaypointMode mode
+    field int itinerary_version
+    getter String get object
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method ItineraryWaypointEventObject fromJson(Object? json)
+  final class Membership
+    constructor Membership({required String user_id, required String organization_id, required String organization_name, required List<Capability> organization_capabilities, required List<StudioEntitlement> studio_entitlements, required OrganizationRole role, required DateTime joined_at})
+    field DateTime joined_at
+    field List<Capability> organization_capabilities
+    field List<StudioEntitlement> studio_entitlements
+    field OrganizationRole role
+    field String organization_id
+    field String organization_name
+    field String user_id
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method Membership fromJson(Object? json)
+  extension type MeterDimension(String value) implements String
+    constructor MeterDimension(String value)
+    field String value
+    static field MeterDimension data
+    static field MeterDimension tiles
+    static method MeterDimension fromJson(Object? json)
+  final class NotificationPreference
+    constructor NotificationPreference({required NotificationType notification, required bool email, required bool locked, required String? locked_reason})
+    field NotificationType notification
+    field String? locked_reason
+    field bool email
+    field bool locked
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method NotificationPreference fromJson(Object? json)
+  final class NotificationPreferenceUpdate
+    constructor NotificationPreferenceUpdate({required NotificationType notification, required bool email})
+    field NotificationType notification
+    field bool email
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method NotificationPreferenceUpdate fromJson(Object? json)
+  final class NotificationPreferences
+    constructor NotificationPreferences({required String organization_id, required String user_id, required List<NotificationPreference> notifications})
+    field List<NotificationPreference> notifications
+    field String organization_id
+    field String user_id
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method NotificationPreferences fromJson(Object? json)
+  final class NotificationPreferencesUpdateParams
+    constructor NotificationPreferencesUpdateParams({required List<NotificationPreferenceUpdate> notifications})
+    field List<NotificationPreferenceUpdate> notifications
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method NotificationPreferencesUpdateParams fromJson(Object? json)
+  extension type NotificationType(String value) implements String
+    constructor NotificationType(String value)
+    field String value
+    static field NotificationType collectionDeleted
+    static field NotificationType invitation
+    static field NotificationType memberRemoved
+    static field NotificationType memberRoleChanged
+    static field NotificationType webhookEndpointDisabled
+    static field NotificationType webhookEndpointFailing
+    static method NotificationType fromJson(Object? json)
+  final class OrganizationBillingPaymentMethodParams
+    constructor OrganizationBillingPaymentMethodParams({required String setup_intent_id})
+    field String setup_intent_id
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method OrganizationBillingPaymentMethodParams fromJson(Object? json)
+  final class OrganizationBillingProvisionParams
+    constructor OrganizationBillingProvisionParams({String? promotion_code})
+    field String? promotion_code
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method OrganizationBillingProvisionParams fromJson(Object? json)
+  final class OrganizationCreateParams
+    constructor OrganizationCreateParams({required String name, Url? website, bool? agreement_requested})
+    field String name
+    field Url? website
+    field bool? agreement_requested
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method OrganizationCreateParams fromJson(Object? json)
+  final class OrganizationEntitlementsEventObject implements WebhookEventObject
+    constructor OrganizationEntitlementsEventObject({required String organization_id, required List<Capability> capabilities, required List<StudioEntitlement> studio_entitlements})
+    field List<Capability> capabilities
+    field List<StudioEntitlement> studio_entitlements
+    field String organization_id
+    getter String get object
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method OrganizationEntitlementsEventObject fromJson(Object? json)
+  final class OrganizationEventObject implements WebhookEventObject
+    constructor OrganizationEventObject({required String id, required String name, required int version, required DateTime created_at, required DateTime updated_at})
+    field DateTime created_at
+    field DateTime updated_at
+    field String id
+    field String name
+    field int version
+    getter String get object
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method OrganizationEventObject fromJson(Object? json)
+  final class OrganizationInvitation
+    constructor OrganizationInvitation({required String id, required String email, required AssignableOrganizationRole role, required RelationToUser invited_by, required DateTime created_at, required DateTime expires_at})
+    field AssignableOrganizationRole role
+    field DateTime created_at
+    field DateTime expires_at
+    field RelationToUser invited_by
+    field String email
+    field String id
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method OrganizationInvitation fromJson(Object? json)
+  final class OrganizationInvitationCreateParams
+    constructor OrganizationInvitationCreateParams({required String email, required AssignableOrganizationRole role})
+    field AssignableOrganizationRole role
+    field String email
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method OrganizationInvitationCreateParams fromJson(Object? json)
+  final class OrganizationInvitationEventObject implements WebhookEventObject
+    constructor OrganizationInvitationEventObject({required String id, required String email, required AssignableOrganizationRole role, required RelationToUser invited_by, required DateTime created_at, required DateTime expires_at})
+    field AssignableOrganizationRole role
+    field DateTime created_at
+    field DateTime expires_at
+    field RelationToUser invited_by
+    field String email
+    field String id
+    getter String get object
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method OrganizationInvitationEventObject fromJson(Object? json)
+  final class OrganizationMember
+    constructor OrganizationMember({required String user_id, String? email, String? name, required OrganizationRole role, required DateTime joined_at})
+    field DateTime joined_at
+    field OrganizationRole role
+    field String user_id
+    field String? email
+    field String? name
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method OrganizationMember fromJson(Object? json)
+  extension type OrganizationMemberDeletionReason(String value) implements String
+    constructor OrganizationMemberDeletionReason(String value)
+    field String value
+    static field OrganizationMemberDeletionReason left
+    static field OrganizationMemberDeletionReason removed
+    static method OrganizationMemberDeletionReason fromJson(Object? json)
+  final class OrganizationMemberEventObject implements WebhookEventObject
+    constructor OrganizationMemberEventObject({required String user_id, required OrganizationRole role, required DateTime joined_at, OrganizationMemberDeletionReason? reason})
+    field DateTime joined_at
+    field OrganizationMemberDeletionReason? reason
+    field OrganizationRole role
+    field String user_id
+    getter String get object
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method OrganizationMemberEventObject fromJson(Object? json)
+  final class OrganizationMemberUpdateParams
+    constructor OrganizationMemberUpdateParams({required AssignableOrganizationRole role})
+    field AssignableOrganizationRole role
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method OrganizationMemberUpdateParams fromJson(Object? json)
+  final class OrganizationSettingsEventObject implements WebhookEventObject
+    constructor OrganizationSettingsEventObject({required String organization_id, required int version})
+    field String organization_id
+    field int version
+    getter String get object
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method OrganizationSettingsEventObject fromJson(Object? json)
+  final class OrganizationSettingsPatchParams
+    constructor OrganizationSettingsPatchParams({EmbeddedStudioDefaultProps? default_props, EmbeddedStudioTheme? theme, EmbeddedStudioSafetyRules? safety_rules})
+    field EmbeddedStudioDefaultProps? default_props
+    field EmbeddedStudioSafetyRules? safety_rules
+    field EmbeddedStudioTheme? theme
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method OrganizationSettingsPatchParams fromJson(Object? json)
+  final class OrganizationSubscription
+    constructor OrganizationSubscription({required SubscriptionStatus status, required SubscriptionCollectionMethod collection_method, required String currency, required List<OrganizationSubscriptionItem> items, required DateTime current_period_end_at, required bool cancel_at_period_end, required bool paused, SubscriptionDiscount? discount})
+    field DateTime current_period_end_at
+    field List<OrganizationSubscriptionItem> items
+    field String currency
+    field SubscriptionCollectionMethod collection_method
+    field SubscriptionDiscount? discount
+    field SubscriptionStatus status
+    field bool cancel_at_period_end
+    field bool paused
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method OrganizationSubscription fromJson(Object? json)
+  final class OrganizationSubscriptionEventObject implements WebhookEventObject
+    constructor OrganizationSubscriptionEventObject({required String id, required String organization_id, required SubscriptionStatus status, required bool paused, required bool cancel_at_period_end, required DateTime current_period_end_at})
+    field DateTime current_period_end_at
+    field String id
+    field String organization_id
+    field SubscriptionStatus status
+    field bool cancel_at_period_end
+    field bool paused
+    getter String get object
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method OrganizationSubscriptionEventObject fromJson(Object? json)
+  final class OrganizationSubscriptionItem
+    constructor OrganizationSubscriptionItem({required String price_id, required int quantity, MeterDimension? meter})
+    field MeterDimension? meter
+    field String price_id
+    field int quantity
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method OrganizationSubscriptionItem fromJson(Object? json)
+  final class OrganizationSubscriptionSummary
+    constructor OrganizationSubscriptionSummary({OrganizationSubscription? api, bool? has_payment_method})
+    field OrganizationSubscription? api
+    field bool? has_payment_method
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method OrganizationSubscriptionSummary fromJson(Object? json)
+  final class OrganizationUpdateParams
+    constructor OrganizationUpdateParams({String? name})
+    field String? name
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method OrganizationUpdateParams fromJson(Object? json)
+  final class PaymentMethod
+    constructor PaymentMethod({required String id, required String type, required bool is_default, PaymentMethodCard? card, PaymentMethodSepaDebit? sepa_debit})
+    field PaymentMethodCard? card
+    field PaymentMethodSepaDebit? sepa_debit
+    field String id
+    field String type
+    field bool is_default
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method PaymentMethod fromJson(Object? json)
+  final class PaymentMethodCard
+    constructor PaymentMethodCard({required String brand, required String last4, required int exp_month, required int exp_year})
+    field String brand
+    field String last4
+    field int exp_month
+    field int exp_year
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method PaymentMethodCard fromJson(Object? json)
+  final class PaymentMethodEventObject implements WebhookEventObject
+    constructor PaymentMethodEventObject({required String id, required String organization_id, required bool is_default})
+    field String id
+    field String organization_id
+    field bool is_default
+    getter String get object
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method PaymentMethodEventObject fromJson(Object? json)
+  final class PaymentMethodSepaDebit
+    constructor PaymentMethodSepaDebit({required String last4, required String country, String? bank_code, String? branch_code})
+    field String country
+    field String last4
+    field String? bank_code
+    field String? branch_code
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method PaymentMethodSepaDebit fromJson(Object? json)
+  final class Preferences
+    constructor Preferences({required Language language, required Theme theme, required UnitLength length, required UnitPace pace, required UnitSlope slope, required UnitTemperature temperature})
+    field Language language
+    field Theme theme
+    field UnitLength length
+    field UnitPace pace
+    field UnitSlope slope
+    field UnitTemperature temperature
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method Preferences fromJson(Object? json)
+  final class PreferencesUpdateParams
+    constructor PreferencesUpdateParams({Language? language, Theme? theme, UnitLength? length, UnitPace? pace, UnitSlope? slope, UnitTemperature? temperature})
+    field Language? language
+    field Theme? theme
+    field UnitLength? length
+    field UnitPace? pace
+    field UnitSlope? slope
+    field UnitTemperature? temperature
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method PreferencesUpdateParams fromJson(Object? json)
+  final class PromotionCodePreview
+    constructor PromotionCodePreview({required bool valid, String? label, double? percent_off, int? amount_off, String? currency, String? duration})
+    field String? currency
+    field String? duration
+    field String? label
+    field bool valid
+    field double? percent_off
+    field int? amount_off
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method PromotionCodePreview fromJson(Object? json)
+  final class PublishableKey
+    constructor PublishableKey({required DateTime created_at, required String etag, required String id, required String key, DateTime? last_used_at, required String name, required String organization_id, DateTime? revoked_at, required List<PublishableKeyScope> scopes})
+    field DateTime created_at
+    field DateTime? last_used_at
+    field DateTime? revoked_at
+    field List<PublishableKeyScope> scopes
+    field String etag
+    field String id
+    field String key
+    field String name
+    field String organization_id
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method PublishableKey fromJson(Object? json)
+  final class PublishableKeyCreateParams
+    constructor PublishableKeyCreateParams({required String name, required List<PublishableKeyScope> scopes})
+    field List<PublishableKeyScope> scopes
+    field String name
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method PublishableKeyCreateParams fromJson(Object? json)
+  final class PublishableKeyEventObject implements WebhookEventObject
+    constructor PublishableKeyEventObject({required String id, required String organization_id, required String name, required List<PublishableKeyScope> scopes, required String suffix, required int version, required DateTime created_at, DateTime? revoked_at})
+    field DateTime created_at
+    field DateTime? revoked_at
+    field List<PublishableKeyScope> scopes
+    field String id
+    field String name
+    field String organization_id
+    field String suffix
+    field int version
+    getter String get object
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method PublishableKeyEventObject fromJson(Object? json)
+  extension type PublishableKeyScope(String value) implements String
+    constructor PublishableKeyScope(String value)
+    field String value
+    static field PublishableKeyScope data
+    static field PublishableKeyScope management
+    static field PublishableKeyScope mcp
+    static field PublishableKeyScope publishing
+    static field PublishableKeyScope studioEmbedded
+    static field PublishableKeyScope tiles
+    static method PublishableKeyScope fromJson(Object? json)
+  final class PublishableKeyUpdateParams
+    constructor PublishableKeyUpdateParams({String? name, List<PublishableKeyScope>? scopes})
+    field List<PublishableKeyScope>? scopes
+    field String? name
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method PublishableKeyUpdateParams fromJson(Object? json)
+  final class ResponseMetadataPostOrganizationInvitation
+    constructor ResponseMetadataPostOrganizationInvitation({ResponseMetadataPostOrganizationInvitationMember? member, ResponseMetadataPostOrganizationInvitationInvitation? invitation})
+    field ResponseMetadataPostOrganizationInvitationInvitation? invitation
+    field ResponseMetadataPostOrganizationInvitationMember? member
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method ResponseMetadataPostOrganizationInvitation fromJson(Object? json)
+  final class ResponseMetadataPostOrganizationInvitationInvitation
+    constructor ResponseMetadataPostOrganizationInvitationInvitation({required String id})
+    field String id
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method ResponseMetadataPostOrganizationInvitationInvitation fromJson(Object? json)
+  final class ResponseMetadataPostOrganizationInvitationMember
+    constructor ResponseMetadataPostOrganizationInvitationMember({required String user_id})
+    field String user_id
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method ResponseMetadataPostOrganizationInvitationMember fromJson(Object? json)
+  final class SecretKeyEventObject implements WebhookEventObject
+    constructor SecretKeyEventObject({required String id, required String organization_id, required String name, required String suffix, required DateTime created_at, DateTime? revoked_at})
+    field DateTime created_at
+    field DateTime? revoked_at
+    field String id
+    field String name
+    field String organization_id
+    field String suffix
+    getter String get object
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method SecretKeyEventObject fromJson(Object? json)
+  final class SessionCreateParams
+    constructor SessionCreateParams({required String publishable_key, String? user_id, SessionSurface? surface})
+    field SessionSurface? surface
+    field String publishable_key
+    field String? user_id
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method SessionCreateParams fromJson(Object? json)
+  final class SetupIntentSession
+    constructor SetupIntentSession({required String client_secret})
+    field String client_secret
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method SetupIntentSession fromJson(Object? json)
+  extension type SubscriptionCollectionMethod(String value) implements String
+    constructor SubscriptionCollectionMethod(String value)
+    field String value
+    static field SubscriptionCollectionMethod chargeAutomatically
+    static field SubscriptionCollectionMethod sendInvoice
+    static method SubscriptionCollectionMethod fromJson(Object? json)
+  final class SubscriptionDiscount
+    constructor SubscriptionDiscount({required String duration, required DateTime? ends_at, required String label, double? percent_off, int? amount_off, String? currency})
+    field DateTime? ends_at
+    field String duration
+    field String label
+    field String? currency
+    field double? percent_off
+    field int? amount_off
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method SubscriptionDiscount fromJson(Object? json)
+  extension type SubscriptionStatus(String value) implements String
+    constructor SubscriptionStatus(String value)
+    field String value
+    static field SubscriptionStatus active
+    static field SubscriptionStatus canceled
+    static field SubscriptionStatus incomplete
+    static field SubscriptionStatus incompleteExpired
+    static field SubscriptionStatus pastDue
+    static field SubscriptionStatus paused
+    static field SubscriptionStatus trialing
+    static field SubscriptionStatus unpaid
+    static method SubscriptionStatus fromJson(Object? json)
+  final class TaxId
+    constructor TaxId({required String type, required String value})
+    field String type
+    field String value
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method TaxId fromJson(Object? json)
+  final class UnknownWebhookEventObject implements WebhookEventObject
+    constructor UnknownWebhookEventObject(Map<String, Object?> json)
+    field Map<String, Object?> json
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+  final class UsageDataPoint
+    constructor UsageDataPoint({required String date, required UsageDataResourceType resource_type, required UsageDataSurface surface, required UsageMetric metric, required UsageStatusClass status_class, required int value})
+    field String date
+    field UsageDataResourceType resource_type
+    field UsageDataSurface surface
+    field UsageMetric metric
+    field UsageStatusClass status_class
+    field int value
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method UsageDataPoint fromJson(Object? json)
+  extension type UsageDataResourceType(String value) implements String
+    constructor UsageDataResourceType(String value)
+    field String value
+    static field UsageDataResourceType analyzeGeometry
+    static field UsageDataResourceType directions
+    static field UsageDataResourceType exportItinerary
+    static field UsageDataResourceType geocode
+    static field UsageDataResourceType isochrones
+    static field UsageDataResourceType itinerary
+    static field UsageDataResourceType matrix
+    static field UsageDataResourceType pois
+    static field UsageDataResourceType reverseGeocode
+    static field UsageDataResourceType search
+    static field UsageDataResourceType suggestions
+    static field UsageDataResourceType terrainGrid
+    static field UsageDataResourceType terrainProfile
+    static field UsageDataResourceType terrainSamples
+    static method UsageDataResourceType fromJson(Object? json)
+  extension type UsageDataSurface(String value) implements String
+    constructor UsageDataSurface(String value)
+    field String value
+    static field UsageDataSurface api
+    static field UsageDataSurface mcp
+    static field UsageDataSurface studioEmbedded
+    static field UsageDataSurface studioOnline
+    static method UsageDataSurface fromJson(Object? json)
+  extension type UsageMetric(String value) implements String
+    constructor UsageMetric(String value)
+    field String value
+    static field UsageMetric coordinates
+    static field UsageMetric elements
+    static field UsageMetric polygons
+    static field UsageMetric requests
+    static field UsageMetric resultsReturned
+    static field UsageMetric routes
+    static field UsageMetric samples
+    static field UsageMetric targetsExecuted
+    static field UsageMetric waypoints
+    static method UsageMetric fromJson(Object? json)
+  extension type UsageStatusClass(String value) implements String
+    constructor UsageStatusClass(String value)
+    field String value
+    static field UsageStatusClass class2xx
+    static field UsageStatusClass class4xx
+    static field UsageStatusClass class5xx
+    static method UsageStatusClass fromJson(Object? json)
+  final class UsageTilePoint
+    constructor UsageTilePoint({required String date, required UsageTileResourceType resource_type, required UsageTileSurface surface, required UsageStatusClass status_class, required int requests})
+    field String date
+    field UsageStatusClass status_class
+    field UsageTileResourceType resource_type
+    field UsageTileSurface surface
+    field int requests
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method UsageTilePoint fromJson(Object? json)
+  extension type UsageTileResourceType(String value) implements String
+    constructor UsageTileResourceType(String value)
+    field String value
+    static field UsageTileResourceType collection
+    static field UsageTileResourceType itineraries
+    static field UsageTileResourceType itinerary
+    static field UsageTileResourceType overlay
+    static field UsageTileResourceType terrain
+    static field UsageTileResourceType zones
+    static method UsageTileResourceType fromJson(Object? json)
+  extension type UsageTileSurface(String value) implements String
+    constructor UsageTileSurface(String value)
+    field String value
+    static field UsageTileSurface api
+    static field UsageTileSurface embedding
+    static field UsageTileSurface share
+    static field UsageTileSurface studioEmbedded
+    static field UsageTileSurface studioOnline
+    static method UsageTileSurface fromJson(Object? json)
+  final class UserInvitation
+    constructor UserInvitation({required String id, required String organization_id, required String organization_name, required List<Capability> organization_capabilities, required AssignableOrganizationRole role, required DateTime created_at, required DateTime expires_at})
+    field AssignableOrganizationRole role
+    field DateTime created_at
+    field DateTime expires_at
+    field List<Capability> organization_capabilities
+    field String id
+    field String organization_id
+    field String organization_name
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method UserInvitation fromJson(Object? json)
+  extension type WebhookAttemptOutcome(String value) implements String
+    constructor WebhookAttemptOutcome(String value)
+    field String value
+    static field WebhookAttemptOutcome canceled
+    static field WebhookAttemptOutcome failed
+    static field WebhookAttemptOutcome succeeded
+    static method WebhookAttemptOutcome fromJson(Object? json)
+  final class WebhookDelivery
+    constructor WebhookDelivery({required String id, required String event_id, required WebhookEventType event_type, required WebhookDestinationKind destination, String? webhook_endpoint_id, WebhookDeliveryRecipient? recipient, NotificationType? notification, required WebhookDeliveryTriggerKind trigger, String? trigger_id, required WebhookDeliveryOutcome outcome, required int attempt_count, DateTime? last_attempt_at, required DateTime? next_attempt_at, WebhookFailureKind? failure_kind, WebhookFailureClass? failure_class, int? response_status, required DateTime created_at})
+    field DateTime created_at
+    field DateTime? last_attempt_at
+    field DateTime? next_attempt_at
+    field NotificationType? notification
+    field String event_id
+    field String id
+    field String? trigger_id
+    field String? webhook_endpoint_id
+    field WebhookDeliveryOutcome outcome
+    field WebhookDeliveryRecipient? recipient
+    field WebhookDeliveryTriggerKind trigger
+    field WebhookDestinationKind destination
+    field WebhookEventType event_type
+    field WebhookFailureClass? failure_class
+    field WebhookFailureKind? failure_kind
+    field int attempt_count
+    field int? response_status
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method WebhookDelivery fromJson(Object? json)
+  final class WebhookDeliveryAttempt
+    constructor WebhookDeliveryAttempt({required int attempt, required WebhookAttemptOutcome outcome, WebhookFailureKind? failure_kind, WebhookFailureClass? failure_class, required DateTime scheduled_at, DateTime? attempted_at, int? duration_ms, int? response_status, String? response_body})
+    field DateTime scheduled_at
+    field DateTime? attempted_at
+    field String? response_body
+    field WebhookAttemptOutcome outcome
+    field WebhookFailureClass? failure_class
+    field WebhookFailureKind? failure_kind
+    field int attempt
+    field int? duration_ms
+    field int? response_status
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method WebhookDeliveryAttempt fromJson(Object? json)
+  final class WebhookDeliveryCreateParams
+    constructor WebhookDeliveryCreateParams({required String webhook_endpoint_id, String? event_id, WebhookDeliveryTestParams? test, DateTime? since})
+    field DateTime? since
+    field String webhook_endpoint_id
+    field String? event_id
+    field WebhookDeliveryTestParams? test
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method WebhookDeliveryCreateParams fromJson(Object? json)
+  extension type WebhookDeliveryOutcome(String value) implements String
+    constructor WebhookDeliveryOutcome(String value)
+    field String value
+    static field WebhookDeliveryOutcome canceled
+    static field WebhookDeliveryOutcome exhausted
+    static field WebhookDeliveryOutcome pending
+    static field WebhookDeliveryOutcome retrying
+    static field WebhookDeliveryOutcome succeeded
+    static method WebhookDeliveryOutcome fromJson(Object? json)
+  final class WebhookDeliveryRecipient
+    constructor WebhookDeliveryRecipient({String? user_id, String? email})
+    field String? email
+    field String? user_id
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method WebhookDeliveryRecipient fromJson(Object? json)
+  final class WebhookDeliveryTestParams
+    constructor WebhookDeliveryTestParams({required WebhookEventType type})
+    field WebhookEventType type
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method WebhookDeliveryTestParams fromJson(Object? json)
+  final class WebhookDeliveryTrigger
+    constructor WebhookDeliveryTrigger({required String id, required WebhookDeliveryTriggerKind kind, required String webhook_endpoint_id, String? event_id, WebhookEventType? event_type, DateTime? since, required String? delivery_id, required DateTime created_at})
+    field DateTime created_at
+    field DateTime? since
+    field String id
+    field String webhook_endpoint_id
+    field String? delivery_id
+    field String? event_id
+    field WebhookDeliveryTriggerKind kind
+    field WebhookEventType? event_type
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method WebhookDeliveryTrigger fromJson(Object? json)
+  extension type WebhookDeliveryTriggerKind(String value) implements String
+    constructor WebhookDeliveryTriggerKind(String value)
+    field String value
+    static field WebhookDeliveryTriggerKind event
+    static field WebhookDeliveryTriggerKind redelivery
+    static field WebhookDeliveryTriggerKind resend
+    static field WebhookDeliveryTriggerKind test
+    static method WebhookDeliveryTriggerKind fromJson(Object? json)
+  final class WebhookDeliveryWithAttempts
+    constructor WebhookDeliveryWithAttempts({required String id, required String event_id, required WebhookEventType event_type, required WebhookDestinationKind destination, String? webhook_endpoint_id, WebhookDeliveryRecipient? recipient, NotificationType? notification, required WebhookDeliveryTriggerKind trigger, String? trigger_id, required WebhookDeliveryOutcome outcome, required int attempt_count, DateTime? last_attempt_at, required DateTime? next_attempt_at, WebhookFailureKind? failure_kind, WebhookFailureClass? failure_class, int? response_status, required DateTime created_at, required List<WebhookDeliveryAttempt> attempts})
+    field DateTime created_at
+    field DateTime? last_attempt_at
+    field DateTime? next_attempt_at
+    field List<WebhookDeliveryAttempt> attempts
+    field NotificationType? notification
+    field String event_id
+    field String id
+    field String? trigger_id
+    field String? webhook_endpoint_id
+    field WebhookDeliveryOutcome outcome
+    field WebhookDeliveryRecipient? recipient
+    field WebhookDeliveryTriggerKind trigger
+    field WebhookDestinationKind destination
+    field WebhookEventType event_type
+    field WebhookFailureClass? failure_class
+    field WebhookFailureKind? failure_kind
+    field int attempt_count
+    field int? response_status
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method WebhookDeliveryWithAttempts fromJson(Object? json)
+  extension type WebhookDestinationKind(String value) implements String
+    constructor WebhookDestinationKind(String value)
+    field String value
+    static field WebhookDestinationKind email
+    static field WebhookDestinationKind endpoint
+    static method WebhookDestinationKind fromJson(Object? json)
+  final class WebhookEndpoint
+    constructor WebhookEndpoint({required String id, required String organization_id, required Url url, required String? description, required List<String> enabled_events, required WebhookEndpointStatus status, required WebhookEndpointDisabledReason? disabled_reason, required DateTime? disabled_at, required DateTime? failing_since, required String etag, required RelationToUser? created_by, required DateTime created_at, required DateTime updated_at})
+    field DateTime created_at
+    field DateTime updated_at
+    field DateTime? disabled_at
+    field DateTime? failing_since
+    field List<String> enabled_events
+    field RelationToUser? created_by
+    field String etag
+    field String id
+    field String organization_id
+    field String? description
+    field Url url
+    field WebhookEndpointDisabledReason? disabled_reason
+    field WebhookEndpointStatus status
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method WebhookEndpoint fromJson(Object? json)
+  final class WebhookEndpointCreateParams
+    constructor WebhookEndpointCreateParams({required Url url, String? description, required List<String> enabled_events})
+    field List<String> enabled_events
+    field String? description
+    field Url url
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method WebhookEndpointCreateParams fromJson(Object? json)
+  extension type WebhookEndpointDisabledReason(String value) implements String
+    constructor WebhookEndpointDisabledReason(String value)
+    field String value
+    static field WebhookEndpointDisabledReason failing
+    static field WebhookEndpointDisabledReason requested
+    static method WebhookEndpointDisabledReason fromJson(Object? json)
+  final class WebhookEndpointEventObject implements WebhookEventObject
+    constructor WebhookEndpointEventObject({required String id, required String organization_id, required String host, required WebhookEndpointStatus status, WebhookEndpointDisabledReason? disabled_reason, required DateTime? failing_since, required int version, required DateTime created_at, required DateTime updated_at})
+    field DateTime created_at
+    field DateTime updated_at
+    field DateTime? failing_since
+    field String host
+    field String id
+    field String organization_id
+    field WebhookEndpointDisabledReason? disabled_reason
+    field WebhookEndpointStatus status
+    field int version
+    getter String get object
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method WebhookEndpointEventObject fromJson(Object? json)
+  extension type WebhookEndpointStatus(String value) implements String
+    constructor WebhookEndpointStatus(String value)
+    field String value
+    static field WebhookEndpointStatus disabled
+    static field WebhookEndpointStatus enabled
+    static method WebhookEndpointStatus fromJson(Object? json)
+  final class WebhookEndpointUpdateParams
+    constructor WebhookEndpointUpdateParams({Url? url, List<String>? enabled_events, WebhookEndpointStatus? status})
+    field List<String>? enabled_events
+    field Url? url
+    field WebhookEndpointStatus? status
+    getter String? get description
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    setter set description(String? value)
+    static method WebhookEndpointUpdateParams fromJson(Object? json)
+  final class WebhookEndpointWithSecret
+    constructor WebhookEndpointWithSecret({required String id, required String organization_id, required Url url, required String? description, required List<String> enabled_events, required WebhookEndpointStatus status, required WebhookEndpointDisabledReason? disabled_reason, required DateTime? disabled_at, required DateTime? failing_since, required String etag, required RelationToUser? created_by, required DateTime created_at, required DateTime updated_at, required String secret})
+    field DateTime created_at
+    field DateTime updated_at
+    field DateTime? disabled_at
+    field DateTime? failing_since
+    field List<String> enabled_events
+    field RelationToUser? created_by
+    field String etag
+    field String id
+    field String organization_id
+    field String secret
+    field String? description
+    field Url url
+    field WebhookEndpointDisabledReason? disabled_reason
+    field WebhookEndpointStatus status
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method WebhookEndpointWithSecret fromJson(Object? json)
+  final class WebhookEvent
+    constructor WebhookEvent({required String id, required WebhookEventType type, required String api_version, required DateTime created_at, required String organization_id, required String task, required WebhookEventRelatedObject related_object, required WebhookEventData data, required WebhookEventRequest? request, required WebhookEventActor actor})
+    field DateTime created_at
+    field String api_version
+    field String id
+    field String organization_id
+    field String task
+    field WebhookEventActor actor
+    field WebhookEventData data
+    field WebhookEventRelatedObject related_object
+    field WebhookEventRequest? request
+    field WebhookEventType type
+    getter String get object
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method WebhookEvent fromJson(Object? json)
+  final class WebhookEventActor
+    constructor WebhookEventActor({required WebhookEventActorType type, String? user_id, String? key_id})
+    field String? key_id
+    field String? user_id
+    field WebhookEventActorType type
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method WebhookEventActor fromJson(Object? json)
+  extension type WebhookEventActorType(String value) implements String
+    constructor WebhookEventActorType(String value)
+    field String value
+    static field WebhookEventActorType key
+    static field WebhookEventActorType mountaya
+    static field WebhookEventActorType user
+    static method WebhookEventActorType fromJson(Object? json)
+  final class WebhookEventCatalogEntry
+    constructor WebhookEventCatalogEntry({required WebhookEventType type, required String family, required String summary, required String description})
+    field String description
+    field String family
+    field String summary
+    field WebhookEventType type
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method WebhookEventCatalogEntry fromJson(Object? json)
+  final class WebhookEventData
+    constructor WebhookEventData({required WebhookEventObject object, Map<String, Object?>? previous_attributes})
+    field Map<String, Object?>? previous_attributes
+    field WebhookEventObject object
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method WebhookEventData fromJson(Object? json)
+  abstract class WebhookEventObject
+    constructor WebhookEventObject()
+    method Map<String, Object?> toJson()
+    static method WebhookEventObject fromJson(Object? json)
+  final class WebhookEventRelatedObject
+    constructor WebhookEventRelatedObject({required String type, required String id})
+    field String id
+    field String type
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method WebhookEventRelatedObject fromJson(Object? json)
+  final class WebhookEventRequest
+    constructor WebhookEventRequest({required String id})
+    field String id
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method WebhookEventRequest fromJson(Object? json)
+  extension type WebhookEventType(String value) implements String
+    constructor WebhookEventType(String value)
+    field String value
+    static field WebhookEventType collectionCreated
+    static field WebhookEventType collectionDeleted
+    static field WebhookEventType collectionItineraryAdded
+    static field WebhookEventType collectionItineraryMoved
+    static field WebhookEventType collectionItineraryRemoved
+    static field WebhookEventType collectionShareLinkCreated
+    static field WebhookEventType collectionShareLinkDeleted
+    static field WebhookEventType collectionShareLinkRotated
+    static field WebhookEventType collectionUpdated
+    static field WebhookEventType collectionZoneAdded
+    static field WebhookEventType collectionZoneRemoved
+    static field WebhookEventType itineraryCreated
+    static field WebhookEventType itineraryDeleted
+    static field WebhookEventType itineraryPublished
+    static field WebhookEventType itinerarySegmentConverted
+    static field WebhookEventType itinerarySegmentCreated
+    static field WebhookEventType itinerarySegmentDeleted
+    static field WebhookEventType itinerarySegmentGroupCreated
+    static field WebhookEventType itinerarySegmentGroupDeleted
+    static field WebhookEventType itinerarySegmentGroupUpdated
+    static field WebhookEventType itinerarySegmentMerged
+    static field WebhookEventType itinerarySegmentSplit
+    static field WebhookEventType itinerarySegmentUpdated
+    static field WebhookEventType itineraryShareLinkCreated
+    static field WebhookEventType itineraryShareLinkDeleted
+    static field WebhookEventType itineraryShareLinkRotated
+    static field WebhookEventType itineraryUnpublished
+    static field WebhookEventType itineraryUpdated
+    static field WebhookEventType itineraryWaypointCreated
+    static field WebhookEventType itineraryWaypointDeleted
+    static field WebhookEventType itineraryWaypointUpdated
+    static field WebhookEventType organizationAiProviderConfigCreated
+    static field WebhookEventType organizationAiProviderConfigDeleted
+    static field WebhookEventType organizationAiProviderConfigUpdated
+    static field WebhookEventType organizationBillingInfoUpdated
+    static field WebhookEventType organizationBillingInvoicePaid
+    static field WebhookEventType organizationBillingInvoicePaymentActionRequired
+    static field WebhookEventType organizationBillingInvoicePaymentFailed
+    static field WebhookEventType organizationBillingPaymentMethodAttached
+    static field WebhookEventType organizationBillingPaymentMethodDetached
+    static field WebhookEventType organizationBillingPaymentMethodUpdated
+    static field WebhookEventType organizationBillingSubscriptionCanceled
+    static field WebhookEventType organizationBillingSubscriptionCreated
+    static field WebhookEventType organizationBillingSubscriptionPaused
+    static field WebhookEventType organizationBillingSubscriptionResumed
+    static field WebhookEventType organizationBillingSubscriptionUpdated
+    static field WebhookEventType organizationCreated
+    static field WebhookEventType organizationEntitlementsUpdated
+    static field WebhookEventType organizationInvitationAccepted
+    static field WebhookEventType organizationInvitationCreated
+    static field WebhookEventType organizationInvitationDeclined
+    static field WebhookEventType organizationInvitationDeleted
+    static field WebhookEventType organizationInvitationExpired
+    static field WebhookEventType organizationInvitationRevoked
+    static field WebhookEventType organizationMemberCreated
+    static field WebhookEventType organizationMemberDeleted
+    static field WebhookEventType organizationMemberUpdated
+    static field WebhookEventType organizationPublishableKeyCreated
+    static field WebhookEventType organizationPublishableKeyRevoked
+    static field WebhookEventType organizationPublishableKeyUpdated
+    static field WebhookEventType organizationSecretKeyCreated
+    static field WebhookEventType organizationSecretKeyRevoked
+    static field WebhookEventType organizationSecretKeyUpdated
+    static field WebhookEventType organizationSettingsUpdated
+    static field WebhookEventType organizationUpdated
+    static field WebhookEventType organizationWebhookEndpointCreated
+    static field WebhookEventType organizationWebhookEndpointDeleted
+    static field WebhookEventType organizationWebhookEndpointDisabled
+    static field WebhookEventType organizationWebhookEndpointEnabled
+    static field WebhookEventType organizationWebhookEndpointFailing
+    static field WebhookEventType organizationWebhookEndpointRecovered
+    static field WebhookEventType organizationWebhookEndpointSecretRotated
+    static field WebhookEventType organizationWebhookEndpointUpdated
+    static field WebhookEventType zoneCreated
+    static field WebhookEventType zoneDeleted
+    static field WebhookEventType zonePublished
+    static field WebhookEventType zoneUnpublished
+    static field WebhookEventType zoneUpdated
+    static method WebhookEventType fromJson(Object? json)
+  final class WebhookEventWithDeliveries
+    constructor WebhookEventWithDeliveries({required String id, required WebhookEventType type, required String api_version, required DateTime created_at, required String organization_id, required String task, required WebhookEventRelatedObject related_object, required WebhookEventData data, required WebhookEventRequest? request, required WebhookEventActor actor, required int delivery_count, required List<WebhookDelivery> deliveries})
+    field DateTime created_at
+    field List<WebhookDelivery> deliveries
+    field String api_version
+    field String id
+    field String organization_id
+    field String task
+    field WebhookEventActor actor
+    field WebhookEventData data
+    field WebhookEventRelatedObject related_object
+    field WebhookEventRequest? request
+    field WebhookEventType type
+    field int delivery_count
+    getter String get object
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method WebhookEventWithDeliveries fromJson(Object? json)
+  extension type WebhookFailureClass(String value) implements String
+    constructor WebhookFailureClass(String value)
+    field String value
+    static field WebhookFailureClass mountaya
+    static field WebhookFailureClass receiver
+    static method WebhookFailureClass fromJson(Object? json)
+  extension type WebhookFailureKind(String value) implements String
+    constructor WebhookFailureKind(String value)
+    field String value
+    static field WebhookFailureKind blocklisted
+    static field WebhookFailureKind bounced
+    static field WebhookFailureKind connection
+    static field WebhookFailureKind httpStatus
+    static field WebhookFailureKind internal
+    static field WebhookFailureKind redirect
+    static field WebhookFailureKind refusedAddress
+    static field WebhookFailureKind spam
+    static field WebhookFailureKind timeout
+    static field WebhookFailureKind tls
+    static field WebhookFailureKind unknownMailbox
+    static method WebhookFailureKind fromJson(Object? json)
+  final class WebhookHealth
+    constructor WebhookHealth({String? webhook_endpoint_id, required DateTime start_at, required DateTime end_at, required WebhookHealthGranularity granularity, required WebhookHealthFigures totals, required List<WebhookHealthPoint> series, required List<WebhookHealthDestination> destinations})
+    field DateTime end_at
+    field DateTime start_at
+    field List<WebhookHealthDestination> destinations
+    field List<WebhookHealthPoint> series
+    field String? webhook_endpoint_id
+    field WebhookHealthFigures totals
+    field WebhookHealthGranularity granularity
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method WebhookHealth fromJson(Object? json)
+  final class WebhookHealthDestination
+    constructor WebhookHealthDestination({required WebhookDestinationKind destination, String? webhook_endpoint_id, WebhookEndpointStatus? status, DateTime? failing_since, required DateTime? last_success_at, required int attempts_made, required double? first_attempt_success_rate, required double? eventual_success_rate, required int deliveries_exhausted})
+    field DateTime? failing_since
+    field DateTime? last_success_at
+    field String? webhook_endpoint_id
+    field WebhookDestinationKind destination
+    field WebhookEndpointStatus? status
+    field double? eventual_success_rate
+    field double? first_attempt_success_rate
+    field int attempts_made
+    field int deliveries_exhausted
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method WebhookHealthDestination fromJson(Object? json)
+  final class WebhookHealthFailure
+    constructor WebhookHealthFailure({required WebhookFailureKind failure_kind, required WebhookFailureClass failure_class, required int count})
+    field WebhookFailureClass failure_class
+    field WebhookFailureKind failure_kind
+    field int count
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method WebhookHealthFailure fromJson(Object? json)
+  final class WebhookHealthFigures
+    constructor WebhookHealthFigures({required int events_recorded, required int attempts_due, required int attempts_made, required double? availability, required int? dispatch_delay_p50_ms, required int? dispatch_delay_p95_ms, required double? dispatched_within_60s, required double? first_attempt_success_rate, required double? eventual_success_rate, required int? response_time_p50_ms, required int? response_time_p95_ms, required int deliveries_succeeded, required int deliveries_pending, required int deliveries_exhausted, required int deliveries_canceled, required List<WebhookHealthFailure> failures})
+    field List<WebhookHealthFailure> failures
+    field double? availability
+    field double? dispatched_within_60s
+    field double? eventual_success_rate
+    field double? first_attempt_success_rate
+    field int attempts_due
+    field int attempts_made
+    field int deliveries_canceled
+    field int deliveries_exhausted
+    field int deliveries_pending
+    field int deliveries_succeeded
+    field int events_recorded
+    field int? dispatch_delay_p50_ms
+    field int? dispatch_delay_p95_ms
+    field int? response_time_p50_ms
+    field int? response_time_p95_ms
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method WebhookHealthFigures fromJson(Object? json)
+  extension type WebhookHealthGranularity(String value) implements String
+    constructor WebhookHealthGranularity(String value)
+    field String value
+    static field WebhookHealthGranularity day
+    static field WebhookHealthGranularity hour
+    static method WebhookHealthGranularity fromJson(Object? json)
+  final class WebhookHealthPoint
+    constructor WebhookHealthPoint({required int events_recorded, required int attempts_due, required int attempts_made, required double? availability, required int? dispatch_delay_p50_ms, required int? dispatch_delay_p95_ms, required double? dispatched_within_60s, required double? first_attempt_success_rate, required double? eventual_success_rate, required int? response_time_p50_ms, required int? response_time_p95_ms, required int deliveries_succeeded, required int deliveries_pending, required int deliveries_exhausted, required int deliveries_canceled, required List<WebhookHealthFailure> failures, required DateTime start_at})
+    field DateTime start_at
+    field List<WebhookHealthFailure> failures
+    field double? availability
+    field double? dispatched_within_60s
+    field double? eventual_success_rate
+    field double? first_attempt_success_rate
+    field int attempts_due
+    field int attempts_made
+    field int deliveries_canceled
+    field int deliveries_exhausted
+    field int deliveries_pending
+    field int deliveries_succeeded
+    field int events_recorded
+    field int? dispatch_delay_p50_ms
+    field int? dispatch_delay_p95_ms
+    field int? response_time_p50_ms
+    field int? response_time_p95_ms
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method WebhookHealthPoint fromJson(Object? json)
+  extension type WebhookHealthWindow(String value) implements String
+    constructor WebhookHealthWindow(String value)
+    field String value
+    static field WebhookHealthWindow window24h
+    static field WebhookHealthWindow window30d
+    static field WebhookHealthWindow window7d
+    static method WebhookHealthWindow fromJson(Object? json)
+  final class ZoneEventObject implements WebhookEventObject
+    constructor ZoneEventObject({required String id, required String organization_id, required String name, required String? description, required ZoneLevel level, required ZoneMode mode, required ZoneStatus status, required bool is_private, required DateTime? start_at, required DateTime? end_at, required int version, required RelationToUser created_by, required DateTime created_at, required DateTime updated_at})
+    field DateTime created_at
+    field DateTime updated_at
+    field DateTime? end_at
+    field DateTime? start_at
+    field RelationToUser created_by
+    field String id
+    field String name
+    field String organization_id
+    field String? description
+    field ZoneLevel level
+    field ZoneMode mode
+    field ZoneStatus status
+    field bool is_private
+    field int version
+    getter String get object
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method ZoneEventObject fromJson(Object? json)
+
+library package:mountaya_admin/mountaya_admin.dart
+  final class Admin
+    getter AdminBilling get billing
+    getter AdminInvitations get invitations
+    getter AdminKeys get keys
+    getter AdminMembers get members
+    getter AdminOrganizations get organizations
+    getter AdminSessions get sessions
+    getter AdminUsers get users
+    getter AdminWebhooks get webhooks
+  final class AdminBilling
+    method Future<Response<BillingInfo, Map<String, Object?>?>> patchOrganizationBillingInfo({required String organization_id, required BillingInfoUpdateParams body, String? idempotencyKey, RequestOptions? options})
+    method Future<Response<BillingInfo, Map<String, Object?>?>> postOrganizationBillingProvision({required String organization_id, required OrganizationBillingProvisionParams body, String? idempotencyKey, RequestOptions? options})
+    method Future<Response<BillingInfo?, Map<String, Object?>?>> getOrganizationBillingInfo({required String organization_id, RequestOptions? options})
+    method Future<Response<List<BillingProduct>, Map<String, Object?>?>> getBillingProducts({RequestOptions? options})
+    method Future<Response<List<Invoice>, ListMetadata>> getOrganizationBillingInvoices({required String organization_id, GetOrganizationBillingInvoicesQuery query = const admin_schema.GetOrganizationBillingInvoicesQuery(), RequestOptions? options})
+    method Future<Response<List<PaymentMethod>, ListMetadata>> getOrganizationBillingPaymentMethods({required String organization_id, GetOrganizationBillingPaymentMethodsQuery query = const admin_schema.GetOrganizationBillingPaymentMethodsQuery(), RequestOptions? options})
+    method Future<Response<Object?, Map<String, Object?>?>> deleteOrganizationBillingPaymentMethod({required String organization_id, required String payment_method_id, String? idempotencyKey, RequestOptions? options})
+    method Future<Response<OrganizationSubscriptionSummary, Map<String, Object?>?>> postOrganizationBillingSubscription({required String organization_id, String? idempotencyKey, RequestOptions? options})
+    method Future<Response<OrganizationSubscriptionSummary?, Map<String, Object?>?>> deleteOrganizationBillingSubscription({required String organization_id, String? idempotencyKey, RequestOptions? options})
+    method Future<Response<OrganizationSubscriptionSummary?, Map<String, Object?>?>> getOrganizationBillingSubscription({required String organization_id, RequestOptions? options})
+    method Future<Response<PaymentMethod, Map<String, Object?>?>> postOrganizationBillingPaymentMethod({required String organization_id, required OrganizationBillingPaymentMethodParams body, String? idempotencyKey, RequestOptions? options})
+    method Future<Response<PaymentMethod, Map<String, Object?>?>> postOrganizationBillingPaymentMethodSetDefault({required String organization_id, required String payment_method_id, String? idempotencyKey, RequestOptions? options})
+    method Future<Response<PromotionCodePreview, Map<String, Object?>?>> getOrganizationBillingPromotionCode({required String organization_id, required String code, RequestOptions? options})
+    method Future<Response<SetupIntentSession, Map<String, Object?>?>> postOrganizationBillingPaymentMethodSetup({required String organization_id, String? idempotencyKey, RequestOptions? options})
+    method Stream<Invoice> walkGetOrganizationBillingInvoices({required String organization_id, GetOrganizationBillingInvoicesQuery query = const admin_schema.GetOrganizationBillingInvoicesQuery(), int pageSize = PageWalk.defaultPageSize, int? maxPages, RequestOptions? options})
+    method Stream<PaymentMethod> walkGetOrganizationBillingPaymentMethods({required String organization_id, GetOrganizationBillingPaymentMethodsQuery query = const admin_schema.GetOrganizationBillingPaymentMethodsQuery(), int pageSize = PageWalk.defaultPageSize, int? maxPages, RequestOptions? options})
+  final class AdminInvitations
+    method Future<Response<List<OrganizationInvitation>, ListMetadata>> getOrganizationInvitations({required String organization_id, GetOrganizationInvitationsQuery query = const admin_schema.GetOrganizationInvitationsQuery(), RequestOptions? options})
+    method Future<Response<Object?, Map<String, Object?>?>> deleteOrganizationInvitation({required String organization_id, required String invitation_id, String? idempotencyKey, RequestOptions? options})
+    method Future<Response<OrganizationInvitation, Map<String, Object?>?>> getOrganizationInvitation({required String organization_id, required String invitation_id, RequestOptions? options})
+    method Future<Response<OrganizationInvitation, Map<String, Object?>?>> postOrganizationInvitation({required String organization_id, required OrganizationInvitationCreateParams body, String? idempotencyKey, RequestOptions? options})
+    method Stream<OrganizationInvitation> walkGetOrganizationInvitations({required String organization_id, GetOrganizationInvitationsQuery query = const admin_schema.GetOrganizationInvitationsQuery(), int pageSize = PageWalk.defaultPageSize, int? maxPages, RequestOptions? options})
+  final class AdminKeys
+    method Future<Response<List<PublishableKey>, ListMetadata>> getOrganizationPublishableKeys({required String organization_id, GetOrganizationPublishableKeysQuery query = const admin_schema.GetOrganizationPublishableKeysQuery(), RequestOptions? options})
+    method Future<Response<PublishableKey, Map<String, Object?>?>> deleteOrganizationPublishableKey({required String organization_id, required String key_id, String? idempotencyKey, String? ifMatch, RequestOptions? options})
+    method Future<Response<PublishableKey, Map<String, Object?>?>> getOrganizationPublishableKey({required String organization_id, required String key_id, RequestOptions? options})
+    method Future<Response<PublishableKey, Map<String, Object?>?>> patchOrganizationPublishableKey({required String organization_id, required String key_id, required PublishableKeyUpdateParams body, String? idempotencyKey, String? ifMatch, RequestOptions? options})
+    method Future<Response<PublishableKey, Map<String, Object?>?>> postOrganizationPublishableKey({required String organization_id, required PublishableKeyCreateParams body, String? idempotencyKey, RequestOptions? options})
+    method Stream<PublishableKey> walkGetOrganizationPublishableKeys({required String organization_id, GetOrganizationPublishableKeysQuery query = const admin_schema.GetOrganizationPublishableKeysQuery(), int pageSize = PageWalk.defaultPageSize, int? maxPages, RequestOptions? options})
+  final class AdminMembers
+    method Future<Response<List<OrganizationMember>, ListMetadata>> getOrganizationMembers({required String organization_id, GetOrganizationMembersQuery query = const admin_schema.GetOrganizationMembersQuery(), RequestOptions? options})
+    method Future<Response<Object?, Map<String, Object?>?>> deleteOrganizationMember({required String organization_id, required String user_id, String? idempotencyKey, RequestOptions? options})
+    method Future<Response<OrganizationMember, Map<String, Object?>?>> patchOrganizationMember({required String organization_id, required String user_id, required OrganizationMemberUpdateParams body, String? idempotencyKey, RequestOptions? options})
+    method Stream<OrganizationMember> walkGetOrganizationMembers({required String organization_id, GetOrganizationMembersQuery query = const admin_schema.GetOrganizationMembersQuery(), int pageSize = PageWalk.defaultPageSize, int? maxPages, RequestOptions? options})
+  final class AdminOrganizations
+    method Future<Response<AiProviderConfig, Map<String, Object?>?>> patchOrganizationAiProviderConfig({required String organization_id, required AiProviderConfigUpdateParams body, String? idempotencyKey, String? ifMatch, RequestOptions? options})
+    method Future<Response<AiProviderConfig, Map<String, Object?>?>> postOrganizationAiProviderConfig({required String organization_id, required AiProviderConfigCreateParams body, String? idempotencyKey, RequestOptions? options})
+    method Future<Response<AiProviderConfig?, Map<String, Object?>?>> getOrganizationAiProviderConfig({required String organization_id, RequestOptions? options})
+    method Future<Response<List<AiProviderCatalog>, Map<String, Object?>?>> getAiProviders({RequestOptions? options})
+    method Future<Response<List<UsageDataPoint>, Map<String, Object?>?>> getOrganizationUsageData({required String organization_id, GetOrganizationUsageDataQuery query = const admin_schema.GetOrganizationUsageDataQuery(), RequestOptions? options})
+    method Future<Response<List<UsageTilePoint>, Map<String, Object?>?>> getOrganizationUsageTiles({required String organization_id, GetOrganizationUsageTilesQuery query = const admin_schema.GetOrganizationUsageTilesQuery(), RequestOptions? options})
+    method Future<Response<Object?, Map<String, Object?>?>> deleteOrganizationAiProviderConfig({required String organization_id, String? idempotencyKey, String? ifMatch, RequestOptions? options})
+    method Future<Response<Organization, Map<String, Object?>?>> getOrganization({required String organization_id, RequestOptions? options})
+    method Future<Response<Organization, Map<String, Object?>?>> patchOrganization({required String organization_id, required OrganizationUpdateParams body, String? idempotencyKey, String? ifMatch, RequestOptions? options})
+    method Future<Response<Organization, Map<String, Object?>?>> postOrganization({required OrganizationCreateParams body, String? idempotencyKey, RequestOptions? options})
+    method Future<Response<OrganizationSettings, Map<String, Object?>?>> getOrganizationSettings({required String organization_id, RequestOptions? options})
+    method Future<Response<OrganizationSettings, Map<String, Object?>?>> patchOrganizationSettings({required String organization_id, required OrganizationSettingsPatchParams body, String? idempotencyKey, String? ifMatch, RequestOptions? options})
+  final class AdminSessions
+    method Future<Response<Session, Map<String, Object?>?>> postSession({required SessionCreateParams body, RequestOptions? options})
+  final class AdminUsers
+    method Future<Response<List<Membership>, ListMetadata>> getMyOrganizations({GetMyOrganizationsQuery query = const admin_schema.GetMyOrganizationsQuery(), RequestOptions? options})
+    method Future<Response<List<UserInvitation>, ListMetadata>> getMyInvitations({GetMyInvitationsQuery query = const admin_schema.GetMyInvitationsQuery(), RequestOptions? options})
+    method Future<Response<Membership, Map<String, Object?>?>> postMyInvitationAccept({required String invitation_id, String? idempotencyKey, RequestOptions? options})
+    method Future<Response<NotificationPreferences, Map<String, Object?>?>> getMyOrganizationNotificationPreferences({required String organization_id, RequestOptions? options})
+    method Future<Response<NotificationPreferences, Map<String, Object?>?>> patchMyOrganizationNotificationPreferences({required String organization_id, required NotificationPreferencesUpdateParams body, String? idempotencyKey, RequestOptions? options})
+    method Future<Response<Object?, Map<String, Object?>?>> deleteMyInvitation({required String invitation_id, String? idempotencyKey, RequestOptions? options})
+    method Future<Response<Preferences, Map<String, Object?>?>> getMyPreferences({RequestOptions? options})
+    method Future<Response<Preferences, Map<String, Object?>?>> patchMyPreferences({required PreferencesUpdateParams body, String? idempotencyKey, RequestOptions? options})
+    method Stream<Membership> walkGetMyOrganizations({GetMyOrganizationsQuery query = const admin_schema.GetMyOrganizationsQuery(), int pageSize = PageWalk.defaultPageSize, int? maxPages, RequestOptions? options})
+    method Stream<UserInvitation> walkGetMyInvitations({GetMyInvitationsQuery query = const admin_schema.GetMyInvitationsQuery(), int pageSize = PageWalk.defaultPageSize, int? maxPages, RequestOptions? options})
+  final class AdminWebhooks
+    method Future<Response<List<WebhookDelivery>, ListMetadata>> getOrganizationWebhookDeliveries({required String organization_id, GetOrganizationWebhookDeliveriesQuery query = const admin_schema.GetOrganizationWebhookDeliveriesQuery(), RequestOptions? options})
+    method Future<Response<List<WebhookEndpoint>, ListMetadata>> getOrganizationWebhookEndpoints({required String organization_id, GetOrganizationWebhookEndpointsQuery query = const admin_schema.GetOrganizationWebhookEndpointsQuery(), RequestOptions? options})
+    method Future<Response<List<WebhookEvent>, ListMetadata>> getOrganizationWebhookEvents({required String organization_id, GetOrganizationWebhookEventsQuery query = const admin_schema.GetOrganizationWebhookEventsQuery(), RequestOptions? options})
+    method Future<Response<List<WebhookEventCatalogEntry>, Map<String, Object?>?>> getWebhookEventTypes({RequestOptions? options})
+    method Future<Response<Object?, Map<String, Object?>?>> deleteOrganizationWebhookEndpoint({required String organization_id, required String webhook_endpoint_id, String? idempotencyKey, String? ifMatch, RequestOptions? options})
+    method Future<Response<WebhookDeliveryTrigger, Map<String, Object?>?>> postOrganizationWebhookDelivery({required String organization_id, required WebhookDeliveryCreateParams body, String? idempotencyKey, RequestOptions? options})
+    method Future<Response<WebhookDeliveryWithAttempts, Map<String, Object?>?>> getOrganizationWebhookDelivery({required String organization_id, required String delivery_id, RequestOptions? options})
+    method Future<Response<WebhookEndpoint, Map<String, Object?>?>> getOrganizationWebhookEndpoint({required String organization_id, required String webhook_endpoint_id, RequestOptions? options})
+    method Future<Response<WebhookEndpoint, Map<String, Object?>?>> patchOrganizationWebhookEndpoint({required String organization_id, required String webhook_endpoint_id, required WebhookEndpointUpdateParams body, String? idempotencyKey, String? ifMatch, RequestOptions? options})
+    method Future<Response<WebhookEndpointWithSecret, Map<String, Object?>?>> postOrganizationWebhookEndpoint({required String organization_id, required WebhookEndpointCreateParams body, String? idempotencyKey, RequestOptions? options})
+    method Future<Response<WebhookEventWithDeliveries, Map<String, Object?>?>> getOrganizationWebhookEvent({required String organization_id, required String event_id, RequestOptions? options})
+    method Future<Response<WebhookHealth, Map<String, Object?>?>> getOrganizationWebhookHealth({required String organization_id, GetOrganizationWebhookHealthQuery query = const admin_schema.GetOrganizationWebhookHealthQuery(), RequestOptions? options})
+    method Stream<WebhookDelivery> walkGetOrganizationWebhookDeliveries({required String organization_id, GetOrganizationWebhookDeliveriesQuery query = const admin_schema.GetOrganizationWebhookDeliveriesQuery(), int pageSize = PageWalk.defaultPageSize, int? maxPages, RequestOptions? options})
+    method Stream<WebhookEndpoint> walkGetOrganizationWebhookEndpoints({required String organization_id, GetOrganizationWebhookEndpointsQuery query = const admin_schema.GetOrganizationWebhookEndpointsQuery(), int pageSize = PageWalk.defaultPageSize, int? maxPages, RequestOptions? options})
+    method Stream<WebhookEvent> walkGetOrganizationWebhookEvents({required String organization_id, GetOrganizationWebhookEventsQuery query = const admin_schema.GetOrganizationWebhookEventsQuery(), int pageSize = PageWalk.defaultPageSize, int? maxPages, RequestOptions? options})
+  extension ClientAdmin on Mountaya
+    getter Admin get admin
+  final class CollectionCreatedEvent extends WebhookEvent
+    constructor CollectionCreatedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<CollectionEventObject, Never> data})
+    field WebhookEventPayloadData<CollectionEventObject, Never> data
+    static method CollectionCreatedEvent? fromEnvelope(WebhookEvent envelope)
+  final class CollectionDeletedEvent extends WebhookEvent
+    constructor CollectionDeletedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<CollectionEventObject, Never> data})
+    field WebhookEventPayloadData<CollectionEventObject, Never> data
+    static method CollectionDeletedEvent? fromEnvelope(WebhookEvent envelope)
+  final class CollectionItineraryAddedEvent extends WebhookEvent
+    constructor CollectionItineraryAddedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<CollectionItineraryEventObject, Never> data})
+    field WebhookEventPayloadData<CollectionItineraryEventObject, Never> data
+    static method CollectionItineraryAddedEvent? fromEnvelope(WebhookEvent envelope)
+  final class CollectionItineraryMovedEvent extends WebhookEvent
+    constructor CollectionItineraryMovedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<CollectionItineraryEventObject, CollectionItineraryMovedPreviousAttributes> data})
+    field WebhookEventPayloadData<CollectionItineraryEventObject, CollectionItineraryMovedPreviousAttributes> data
+    static method CollectionItineraryMovedEvent? fromEnvelope(WebhookEvent envelope)
+  final class CollectionItineraryMovedPreviousAttributes
+    constructor CollectionItineraryMovedPreviousAttributes({int? position, Set<String> moved = const {}})
+    field Set<String> moved
+    field int? position
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method CollectionItineraryMovedPreviousAttributes fromJson(Object? json)
+  final class CollectionItineraryRemovedEvent extends WebhookEvent
+    constructor CollectionItineraryRemovedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<CollectionItineraryEventObject, Never> data})
+    field WebhookEventPayloadData<CollectionItineraryEventObject, Never> data
+    static method CollectionItineraryRemovedEvent? fromEnvelope(WebhookEvent envelope)
+  final class CollectionShareLinkCreatedEvent extends WebhookEvent
+    constructor CollectionShareLinkCreatedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<CollectionShareLinkEventObject, Never> data})
+    field WebhookEventPayloadData<CollectionShareLinkEventObject, Never> data
+    static method CollectionShareLinkCreatedEvent? fromEnvelope(WebhookEvent envelope)
+  final class CollectionShareLinkDeletedEvent extends WebhookEvent
+    constructor CollectionShareLinkDeletedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<CollectionShareLinkEventObject, Never> data})
+    field WebhookEventPayloadData<CollectionShareLinkEventObject, Never> data
+    static method CollectionShareLinkDeletedEvent? fromEnvelope(WebhookEvent envelope)
+  final class CollectionShareLinkRotatedEvent extends WebhookEvent
+    constructor CollectionShareLinkRotatedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<CollectionShareLinkEventObject, Never> data})
+    field WebhookEventPayloadData<CollectionShareLinkEventObject, Never> data
+    static method CollectionShareLinkRotatedEvent? fromEnvelope(WebhookEvent envelope)
+  final class CollectionUpdatedEvent extends WebhookEvent
+    constructor CollectionUpdatedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<CollectionEventObject, CollectionUpdatedPreviousAttributes> data})
+    field WebhookEventPayloadData<CollectionEventObject, CollectionUpdatedPreviousAttributes> data
+    static method CollectionUpdatedEvent? fromEnvelope(WebhookEvent envelope)
+  final class CollectionUpdatedPreviousAttributes
+    constructor CollectionUpdatedPreviousAttributes({String? name, String? description, bool? is_private, Set<String> moved = const {}})
+    field Set<String> moved
+    field String? description
+    field String? name
+    field bool? is_private
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method CollectionUpdatedPreviousAttributes fromJson(Object? json)
+  final class CollectionZoneAddedEvent extends WebhookEvent
+    constructor CollectionZoneAddedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<CollectionZoneEventObject, Never> data})
+    field WebhookEventPayloadData<CollectionZoneEventObject, Never> data
+    static method CollectionZoneAddedEvent? fromEnvelope(WebhookEvent envelope)
+  final class CollectionZoneRemovedEvent extends WebhookEvent
+    constructor CollectionZoneRemovedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<CollectionZoneEventObject, Never> data})
+    field WebhookEventPayloadData<CollectionZoneEventObject, Never> data
+    static method CollectionZoneRemovedEvent? fromEnvelope(WebhookEvent envelope)
+  final class ItineraryCreatedEvent extends WebhookEvent
+    constructor ItineraryCreatedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<ItineraryEventObject, Never> data})
+    field WebhookEventPayloadData<ItineraryEventObject, Never> data
+    static method ItineraryCreatedEvent? fromEnvelope(WebhookEvent envelope)
+  final class ItineraryDeletedEvent extends WebhookEvent
+    constructor ItineraryDeletedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<ItineraryEventObject, Never> data})
+    field WebhookEventPayloadData<ItineraryEventObject, Never> data
+    static method ItineraryDeletedEvent? fromEnvelope(WebhookEvent envelope)
+  final class ItineraryPublishedEvent extends WebhookEvent
+    constructor ItineraryPublishedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<ItineraryEventObject, Never> data})
+    field WebhookEventPayloadData<ItineraryEventObject, Never> data
+    static method ItineraryPublishedEvent? fromEnvelope(WebhookEvent envelope)
+  final class ItinerarySegmentConvertedEvent extends WebhookEvent
+    constructor ItinerarySegmentConvertedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<ItinerarySegmentEventObject, ItinerarySegmentConvertedPreviousAttributes> data})
+    field WebhookEventPayloadData<ItinerarySegmentEventObject, ItinerarySegmentConvertedPreviousAttributes> data
+    static method ItinerarySegmentConvertedEvent? fromEnvelope(WebhookEvent envelope)
+  final class ItinerarySegmentConvertedPreviousAttributes
+    constructor ItinerarySegmentConvertedPreviousAttributes({SegmentMode? mode, Set<String> moved = const {}})
+    field SegmentMode? mode
+    field Set<String> moved
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method ItinerarySegmentConvertedPreviousAttributes fromJson(Object? json)
+  final class ItinerarySegmentCreatedEvent extends WebhookEvent
+    constructor ItinerarySegmentCreatedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<ItinerarySegmentEventObject, Never> data})
+    field WebhookEventPayloadData<ItinerarySegmentEventObject, Never> data
+    static method ItinerarySegmentCreatedEvent? fromEnvelope(WebhookEvent envelope)
+  final class ItinerarySegmentDeletedEvent extends WebhookEvent
+    constructor ItinerarySegmentDeletedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<ItinerarySegmentEventObject, Never> data})
+    field WebhookEventPayloadData<ItinerarySegmentEventObject, Never> data
+    static method ItinerarySegmentDeletedEvent? fromEnvelope(WebhookEvent envelope)
+  final class ItinerarySegmentGroupCreatedEvent extends WebhookEvent
+    constructor ItinerarySegmentGroupCreatedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<ItinerarySegmentGroupEventObject, Never> data})
+    field WebhookEventPayloadData<ItinerarySegmentGroupEventObject, Never> data
+    static method ItinerarySegmentGroupCreatedEvent? fromEnvelope(WebhookEvent envelope)
+  final class ItinerarySegmentGroupDeletedEvent extends WebhookEvent
+    constructor ItinerarySegmentGroupDeletedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<ItinerarySegmentGroupEventObject, Never> data})
+    field WebhookEventPayloadData<ItinerarySegmentGroupEventObject, Never> data
+    static method ItinerarySegmentGroupDeletedEvent? fromEnvelope(WebhookEvent envelope)
+  final class ItinerarySegmentGroupUpdatedEvent extends WebhookEvent
+    constructor ItinerarySegmentGroupUpdatedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<ItinerarySegmentGroupEventObject, ItinerarySegmentGroupUpdatedPreviousAttributes> data})
+    field WebhookEventPayloadData<ItinerarySegmentGroupEventObject, ItinerarySegmentGroupUpdatedPreviousAttributes> data
+    static method ItinerarySegmentGroupUpdatedEvent? fromEnvelope(WebhookEvent envelope)
+  final class ItinerarySegmentGroupUpdatedPreviousAttributes
+    constructor ItinerarySegmentGroupUpdatedPreviousAttributes({String? name, String? color, Set<String> moved = const {}})
+    field Set<String> moved
+    field String? color
+    field String? name
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method ItinerarySegmentGroupUpdatedPreviousAttributes fromJson(Object? json)
+  final class ItinerarySegmentMergedEvent extends WebhookEvent
+    constructor ItinerarySegmentMergedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<ItinerarySegmentEventObject, Never> data})
+    field WebhookEventPayloadData<ItinerarySegmentEventObject, Never> data
+    static method ItinerarySegmentMergedEvent? fromEnvelope(WebhookEvent envelope)
+  final class ItinerarySegmentSplitEvent extends WebhookEvent
+    constructor ItinerarySegmentSplitEvent({required WebhookEvent envelope, required WebhookEventPayloadData<ItinerarySegmentEventObject, Never> data})
+    field WebhookEventPayloadData<ItinerarySegmentEventObject, Never> data
+    static method ItinerarySegmentSplitEvent? fromEnvelope(WebhookEvent envelope)
+  final class ItinerarySegmentUpdatedEvent extends WebhookEvent
+    constructor ItinerarySegmentUpdatedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<ItinerarySegmentEventObject, ItinerarySegmentUpdatedPreviousAttributes> data})
+    field WebhookEventPayloadData<ItinerarySegmentEventObject, ItinerarySegmentUpdatedPreviousAttributes> data
+    static method ItinerarySegmentUpdatedEvent? fromEnvelope(WebhookEvent envelope)
+  final class ItinerarySegmentUpdatedPreviousAttributes
+    constructor ItinerarySegmentUpdatedPreviousAttributes({String? name, Set<String> moved = const {}})
+    field Set<String> moved
+    field String? name
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method ItinerarySegmentUpdatedPreviousAttributes fromJson(Object? json)
+  final class ItineraryShareLinkCreatedEvent extends WebhookEvent
+    constructor ItineraryShareLinkCreatedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<ItineraryShareLinkEventObject, Never> data})
+    field WebhookEventPayloadData<ItineraryShareLinkEventObject, Never> data
+    static method ItineraryShareLinkCreatedEvent? fromEnvelope(WebhookEvent envelope)
+  final class ItineraryShareLinkDeletedEvent extends WebhookEvent
+    constructor ItineraryShareLinkDeletedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<ItineraryShareLinkEventObject, Never> data})
+    field WebhookEventPayloadData<ItineraryShareLinkEventObject, Never> data
+    static method ItineraryShareLinkDeletedEvent? fromEnvelope(WebhookEvent envelope)
+  final class ItineraryShareLinkRotatedEvent extends WebhookEvent
+    constructor ItineraryShareLinkRotatedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<ItineraryShareLinkEventObject, Never> data})
+    field WebhookEventPayloadData<ItineraryShareLinkEventObject, Never> data
+    static method ItineraryShareLinkRotatedEvent? fromEnvelope(WebhookEvent envelope)
+  final class ItineraryUnpublishedEvent extends WebhookEvent
+    constructor ItineraryUnpublishedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<ItineraryEventObject, Never> data})
+    field WebhookEventPayloadData<ItineraryEventObject, Never> data
+    static method ItineraryUnpublishedEvent? fromEnvelope(WebhookEvent envelope)
+  final class ItineraryUpdatedEvent extends WebhookEvent
+    constructor ItineraryUpdatedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<ItineraryEventObject, ItineraryUpdatedPreviousAttributes> data})
+    field WebhookEventPayloadData<ItineraryEventObject, ItineraryUpdatedPreviousAttributes> data
+    static method ItineraryUpdatedEvent? fromEnvelope(WebhookEvent envelope)
+  final class ItineraryUpdatedPreviousAttributes
+    constructor ItineraryUpdatedPreviousAttributes({String? name, String? description, bool? is_private, Set<String> moved = const {}})
+    field Set<String> moved
+    field String? description
+    field String? name
+    field bool? is_private
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method ItineraryUpdatedPreviousAttributes fromJson(Object? json)
+  final class ItineraryWaypointCreatedEvent extends WebhookEvent
+    constructor ItineraryWaypointCreatedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<ItineraryWaypointEventObject, Never> data})
+    field WebhookEventPayloadData<ItineraryWaypointEventObject, Never> data
+    static method ItineraryWaypointCreatedEvent? fromEnvelope(WebhookEvent envelope)
+  final class ItineraryWaypointDeletedEvent extends WebhookEvent
+    constructor ItineraryWaypointDeletedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<ItineraryWaypointEventObject, Never> data})
+    field WebhookEventPayloadData<ItineraryWaypointEventObject, Never> data
+    static method ItineraryWaypointDeletedEvent? fromEnvelope(WebhookEvent envelope)
+  final class ItineraryWaypointUpdatedEvent extends WebhookEvent
+    constructor ItineraryWaypointUpdatedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<ItineraryWaypointEventObject, ItineraryWaypointUpdatedPreviousAttributes> data})
+    field WebhookEventPayloadData<ItineraryWaypointEventObject, ItineraryWaypointUpdatedPreviousAttributes> data
+    static method ItineraryWaypointUpdatedEvent? fromEnvelope(WebhookEvent envelope)
+  final class ItineraryWaypointUpdatedPreviousAttributes
+    constructor ItineraryWaypointUpdatedPreviousAttributes({String? name, WaypointMode? mode, Set<String> moved = const {}})
+    field Set<String> moved
+    field String? name
+    field WaypointMode? mode
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method ItineraryWaypointUpdatedPreviousAttributes fromJson(Object? json)
+  final class OrganizationAiProviderConfigCreatedEvent extends WebhookEvent
+    constructor OrganizationAiProviderConfigCreatedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<AiProviderConfigEventObject, Never> data})
+    field WebhookEventPayloadData<AiProviderConfigEventObject, Never> data
+    static method OrganizationAiProviderConfigCreatedEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationAiProviderConfigDeletedEvent extends WebhookEvent
+    constructor OrganizationAiProviderConfigDeletedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<AiProviderConfigEventObject, Never> data})
+    field WebhookEventPayloadData<AiProviderConfigEventObject, Never> data
+    static method OrganizationAiProviderConfigDeletedEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationAiProviderConfigUpdatedEvent extends WebhookEvent
+    constructor OrganizationAiProviderConfigUpdatedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<AiProviderConfigEventObject, OrganizationAiProviderConfigUpdatedPreviousAttributes> data})
+    field WebhookEventPayloadData<AiProviderConfigEventObject, OrganizationAiProviderConfigUpdatedPreviousAttributes> data
+    static method OrganizationAiProviderConfigUpdatedEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationAiProviderConfigUpdatedPreviousAttributes
+    constructor OrganizationAiProviderConfigUpdatedPreviousAttributes({String? model, String? credential_hint, Set<String> moved = const {}})
+    field Set<String> moved
+    field String? credential_hint
+    field String? model
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method OrganizationAiProviderConfigUpdatedPreviousAttributes fromJson(Object? json)
+  final class OrganizationBillingInfoUpdatedEvent extends WebhookEvent
+    constructor OrganizationBillingInfoUpdatedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<BillingInfoEventObject, Never> data})
+    field WebhookEventPayloadData<BillingInfoEventObject, Never> data
+    static method OrganizationBillingInfoUpdatedEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationBillingInvoicePaidEvent extends WebhookEvent
+    constructor OrganizationBillingInvoicePaidEvent({required WebhookEvent envelope, required WebhookEventPayloadData<InvoiceEventObject, Never> data})
+    field WebhookEventPayloadData<InvoiceEventObject, Never> data
+    static method OrganizationBillingInvoicePaidEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationBillingInvoicePaymentActionRequiredEvent extends WebhookEvent
+    constructor OrganizationBillingInvoicePaymentActionRequiredEvent({required WebhookEvent envelope, required WebhookEventPayloadData<InvoiceEventObject, Never> data})
+    field WebhookEventPayloadData<InvoiceEventObject, Never> data
+    static method OrganizationBillingInvoicePaymentActionRequiredEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationBillingInvoicePaymentFailedEvent extends WebhookEvent
+    constructor OrganizationBillingInvoicePaymentFailedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<InvoiceEventObject, Never> data})
+    field WebhookEventPayloadData<InvoiceEventObject, Never> data
+    static method OrganizationBillingInvoicePaymentFailedEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationBillingPaymentMethodAttachedEvent extends WebhookEvent
+    constructor OrganizationBillingPaymentMethodAttachedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<PaymentMethodEventObject, Never> data})
+    field WebhookEventPayloadData<PaymentMethodEventObject, Never> data
+    static method OrganizationBillingPaymentMethodAttachedEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationBillingPaymentMethodDetachedEvent extends WebhookEvent
+    constructor OrganizationBillingPaymentMethodDetachedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<PaymentMethodEventObject, Never> data})
+    field WebhookEventPayloadData<PaymentMethodEventObject, Never> data
+    static method OrganizationBillingPaymentMethodDetachedEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationBillingPaymentMethodUpdatedEvent extends WebhookEvent
+    constructor OrganizationBillingPaymentMethodUpdatedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<PaymentMethodEventObject, OrganizationBillingPaymentMethodUpdatedPreviousAttributes> data})
+    field WebhookEventPayloadData<PaymentMethodEventObject, OrganizationBillingPaymentMethodUpdatedPreviousAttributes> data
+    static method OrganizationBillingPaymentMethodUpdatedEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationBillingPaymentMethodUpdatedPreviousAttributes
+    constructor OrganizationBillingPaymentMethodUpdatedPreviousAttributes({bool? is_default, Set<String> moved = const {}})
+    field Set<String> moved
+    field bool? is_default
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method OrganizationBillingPaymentMethodUpdatedPreviousAttributes fromJson(Object? json)
+  final class OrganizationBillingSubscriptionCanceledEvent extends WebhookEvent
+    constructor OrganizationBillingSubscriptionCanceledEvent({required WebhookEvent envelope, required WebhookEventPayloadData<OrganizationSubscriptionEventObject, Never> data})
+    field WebhookEventPayloadData<OrganizationSubscriptionEventObject, Never> data
+    static method OrganizationBillingSubscriptionCanceledEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationBillingSubscriptionCreatedEvent extends WebhookEvent
+    constructor OrganizationBillingSubscriptionCreatedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<OrganizationSubscriptionEventObject, Never> data})
+    field WebhookEventPayloadData<OrganizationSubscriptionEventObject, Never> data
+    static method OrganizationBillingSubscriptionCreatedEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationBillingSubscriptionPausedEvent extends WebhookEvent
+    constructor OrganizationBillingSubscriptionPausedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<OrganizationSubscriptionEventObject, Never> data})
+    field WebhookEventPayloadData<OrganizationSubscriptionEventObject, Never> data
+    static method OrganizationBillingSubscriptionPausedEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationBillingSubscriptionResumedEvent extends WebhookEvent
+    constructor OrganizationBillingSubscriptionResumedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<OrganizationSubscriptionEventObject, Never> data})
+    field WebhookEventPayloadData<OrganizationSubscriptionEventObject, Never> data
+    static method OrganizationBillingSubscriptionResumedEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationBillingSubscriptionUpdatedEvent extends WebhookEvent
+    constructor OrganizationBillingSubscriptionUpdatedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<OrganizationSubscriptionEventObject, OrganizationBillingSubscriptionUpdatedPreviousAttributes> data})
+    field WebhookEventPayloadData<OrganizationSubscriptionEventObject, OrganizationBillingSubscriptionUpdatedPreviousAttributes> data
+    static method OrganizationBillingSubscriptionUpdatedEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationBillingSubscriptionUpdatedPreviousAttributes
+    constructor OrganizationBillingSubscriptionUpdatedPreviousAttributes({SubscriptionStatus? status, bool? cancel_at_period_end, DateTime? current_period_end_at, Set<String> moved = const {}})
+    field DateTime? current_period_end_at
+    field Set<String> moved
+    field SubscriptionStatus? status
+    field bool? cancel_at_period_end
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method OrganizationBillingSubscriptionUpdatedPreviousAttributes fromJson(Object? json)
+  final class OrganizationCreatedEvent extends WebhookEvent
+    constructor OrganizationCreatedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<OrganizationEventObject, Never> data})
+    field WebhookEventPayloadData<OrganizationEventObject, Never> data
+    static method OrganizationCreatedEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationEntitlementsUpdatedEvent extends WebhookEvent
+    constructor OrganizationEntitlementsUpdatedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<OrganizationEntitlementsEventObject, OrganizationEntitlementsUpdatedPreviousAttributes> data})
+    field WebhookEventPayloadData<OrganizationEntitlementsEventObject, OrganizationEntitlementsUpdatedPreviousAttributes> data
+    static method OrganizationEntitlementsUpdatedEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationEntitlementsUpdatedPreviousAttributes
+    constructor OrganizationEntitlementsUpdatedPreviousAttributes({List<Capability>? capabilities, List<StudioEntitlement>? studio_entitlements, Set<String> moved = const {}})
+    field List<Capability>? capabilities
+    field List<StudioEntitlement>? studio_entitlements
+    field Set<String> moved
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method OrganizationEntitlementsUpdatedPreviousAttributes fromJson(Object? json)
+  final class OrganizationInvitationAcceptedEvent extends WebhookEvent
+    constructor OrganizationInvitationAcceptedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<OrganizationInvitationEventObject, Never> data})
+    field WebhookEventPayloadData<OrganizationInvitationEventObject, Never> data
+    static method OrganizationInvitationAcceptedEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationInvitationCreatedEvent extends WebhookEvent
+    constructor OrganizationInvitationCreatedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<OrganizationInvitationEventObject, Never> data})
+    field WebhookEventPayloadData<OrganizationInvitationEventObject, Never> data
+    static method OrganizationInvitationCreatedEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationInvitationDeclinedEvent extends WebhookEvent
+    constructor OrganizationInvitationDeclinedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<OrganizationInvitationEventObject, Never> data})
+    field WebhookEventPayloadData<OrganizationInvitationEventObject, Never> data
+    static method OrganizationInvitationDeclinedEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationInvitationDeletedEvent extends WebhookEvent
+    constructor OrganizationInvitationDeletedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<OrganizationInvitationEventObject, Never> data})
+    field WebhookEventPayloadData<OrganizationInvitationEventObject, Never> data
+    static method OrganizationInvitationDeletedEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationInvitationExpiredEvent extends WebhookEvent
+    constructor OrganizationInvitationExpiredEvent({required WebhookEvent envelope, required WebhookEventPayloadData<OrganizationInvitationEventObject, Never> data})
+    field WebhookEventPayloadData<OrganizationInvitationEventObject, Never> data
+    static method OrganizationInvitationExpiredEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationInvitationRevokedEvent extends WebhookEvent
+    constructor OrganizationInvitationRevokedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<OrganizationInvitationEventObject, Never> data})
+    field WebhookEventPayloadData<OrganizationInvitationEventObject, Never> data
+    static method OrganizationInvitationRevokedEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationMemberCreatedEvent extends WebhookEvent
+    constructor OrganizationMemberCreatedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<OrganizationMemberEventObject, Never> data})
+    field WebhookEventPayloadData<OrganizationMemberEventObject, Never> data
+    static method OrganizationMemberCreatedEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationMemberDeletedEvent extends WebhookEvent
+    constructor OrganizationMemberDeletedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<OrganizationMemberEventObject, Never> data})
+    field WebhookEventPayloadData<OrganizationMemberEventObject, Never> data
+    static method OrganizationMemberDeletedEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationMemberUpdatedEvent extends WebhookEvent
+    constructor OrganizationMemberUpdatedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<OrganizationMemberEventObject, OrganizationMemberUpdatedPreviousAttributes> data})
+    field WebhookEventPayloadData<OrganizationMemberEventObject, OrganizationMemberUpdatedPreviousAttributes> data
+    static method OrganizationMemberUpdatedEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationMemberUpdatedPreviousAttributes
+    constructor OrganizationMemberUpdatedPreviousAttributes({OrganizationRole? role, Set<String> moved = const {}})
+    field OrganizationRole? role
+    field Set<String> moved
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method OrganizationMemberUpdatedPreviousAttributes fromJson(Object? json)
+  final class OrganizationPublishableKeyCreatedEvent extends WebhookEvent
+    constructor OrganizationPublishableKeyCreatedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<PublishableKeyEventObject, Never> data})
+    field WebhookEventPayloadData<PublishableKeyEventObject, Never> data
+    static method OrganizationPublishableKeyCreatedEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationPublishableKeyRevokedEvent extends WebhookEvent
+    constructor OrganizationPublishableKeyRevokedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<PublishableKeyEventObject, Never> data})
+    field WebhookEventPayloadData<PublishableKeyEventObject, Never> data
+    static method OrganizationPublishableKeyRevokedEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationPublishableKeyUpdatedEvent extends WebhookEvent
+    constructor OrganizationPublishableKeyUpdatedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<PublishableKeyEventObject, OrganizationPublishableKeyUpdatedPreviousAttributes> data})
+    field WebhookEventPayloadData<PublishableKeyEventObject, OrganizationPublishableKeyUpdatedPreviousAttributes> data
+    static method OrganizationPublishableKeyUpdatedEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationPublishableKeyUpdatedPreviousAttributes
+    constructor OrganizationPublishableKeyUpdatedPreviousAttributes({String? name, List<PublishableKeyScope>? scopes, Set<String> moved = const {}})
+    field List<PublishableKeyScope>? scopes
+    field Set<String> moved
+    field String? name
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method OrganizationPublishableKeyUpdatedPreviousAttributes fromJson(Object? json)
+  final class OrganizationSecretKeyCreatedEvent extends WebhookEvent
+    constructor OrganizationSecretKeyCreatedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<SecretKeyEventObject, Never> data})
+    field WebhookEventPayloadData<SecretKeyEventObject, Never> data
+    static method OrganizationSecretKeyCreatedEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationSecretKeyRevokedEvent extends WebhookEvent
+    constructor OrganizationSecretKeyRevokedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<SecretKeyEventObject, Never> data})
+    field WebhookEventPayloadData<SecretKeyEventObject, Never> data
+    static method OrganizationSecretKeyRevokedEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationSecretKeyUpdatedEvent extends WebhookEvent
+    constructor OrganizationSecretKeyUpdatedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<SecretKeyEventObject, OrganizationSecretKeyUpdatedPreviousAttributes> data})
+    field WebhookEventPayloadData<SecretKeyEventObject, OrganizationSecretKeyUpdatedPreviousAttributes> data
+    static method OrganizationSecretKeyUpdatedEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationSecretKeyUpdatedPreviousAttributes
+    constructor OrganizationSecretKeyUpdatedPreviousAttributes({String? name, Set<String> moved = const {}})
+    field Set<String> moved
+    field String? name
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method OrganizationSecretKeyUpdatedPreviousAttributes fromJson(Object? json)
+  final class OrganizationSettingsUpdatedEvent extends WebhookEvent
+    constructor OrganizationSettingsUpdatedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<OrganizationSettingsEventObject, Never> data})
+    field WebhookEventPayloadData<OrganizationSettingsEventObject, Never> data
+    static method OrganizationSettingsUpdatedEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationUpdatedEvent extends WebhookEvent
+    constructor OrganizationUpdatedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<OrganizationEventObject, OrganizationUpdatedPreviousAttributes> data})
+    field WebhookEventPayloadData<OrganizationEventObject, OrganizationUpdatedPreviousAttributes> data
+    static method OrganizationUpdatedEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationUpdatedPreviousAttributes
+    constructor OrganizationUpdatedPreviousAttributes({String? name, Set<String> moved = const {}})
+    field Set<String> moved
+    field String? name
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method OrganizationUpdatedPreviousAttributes fromJson(Object? json)
+  final class OrganizationWebhookEndpointCreatedEvent extends WebhookEvent
+    constructor OrganizationWebhookEndpointCreatedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<WebhookEndpointEventObject, Never> data})
+    field WebhookEventPayloadData<WebhookEndpointEventObject, Never> data
+    static method OrganizationWebhookEndpointCreatedEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationWebhookEndpointDeletedEvent extends WebhookEvent
+    constructor OrganizationWebhookEndpointDeletedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<WebhookEndpointEventObject, Never> data})
+    field WebhookEventPayloadData<WebhookEndpointEventObject, Never> data
+    static method OrganizationWebhookEndpointDeletedEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationWebhookEndpointDisabledEvent extends WebhookEvent
+    constructor OrganizationWebhookEndpointDisabledEvent({required WebhookEvent envelope, required WebhookEventPayloadData<WebhookEndpointEventObject, Never> data})
+    field WebhookEventPayloadData<WebhookEndpointEventObject, Never> data
+    static method OrganizationWebhookEndpointDisabledEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationWebhookEndpointEnabledEvent extends WebhookEvent
+    constructor OrganizationWebhookEndpointEnabledEvent({required WebhookEvent envelope, required WebhookEventPayloadData<WebhookEndpointEventObject, Never> data})
+    field WebhookEventPayloadData<WebhookEndpointEventObject, Never> data
+    static method OrganizationWebhookEndpointEnabledEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationWebhookEndpointFailingEvent extends WebhookEvent
+    constructor OrganizationWebhookEndpointFailingEvent({required WebhookEvent envelope, required WebhookEventPayloadData<WebhookEndpointEventObject, Never> data})
+    field WebhookEventPayloadData<WebhookEndpointEventObject, Never> data
+    static method OrganizationWebhookEndpointFailingEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationWebhookEndpointRecoveredEvent extends WebhookEvent
+    constructor OrganizationWebhookEndpointRecoveredEvent({required WebhookEvent envelope, required WebhookEventPayloadData<WebhookEndpointEventObject, Never> data})
+    field WebhookEventPayloadData<WebhookEndpointEventObject, Never> data
+    static method OrganizationWebhookEndpointRecoveredEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationWebhookEndpointSecretRotatedEvent extends WebhookEvent
+    constructor OrganizationWebhookEndpointSecretRotatedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<WebhookEndpointEventObject, Never> data})
+    field WebhookEventPayloadData<WebhookEndpointEventObject, Never> data
+    static method OrganizationWebhookEndpointSecretRotatedEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationWebhookEndpointUpdatedEvent extends WebhookEvent
+    constructor OrganizationWebhookEndpointUpdatedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<WebhookEndpointEventObject, OrganizationWebhookEndpointUpdatedPreviousAttributes> data})
+    field WebhookEventPayloadData<WebhookEndpointEventObject, OrganizationWebhookEndpointUpdatedPreviousAttributes> data
+    static method OrganizationWebhookEndpointUpdatedEvent? fromEnvelope(WebhookEvent envelope)
+  final class OrganizationWebhookEndpointUpdatedPreviousAttributes
+    constructor OrganizationWebhookEndpointUpdatedPreviousAttributes({String? host, Set<String> moved = const {}})
+    field Set<String> moved
+    field String? host
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method OrganizationWebhookEndpointUpdatedPreviousAttributes fromJson(Object? json)
+  final class UnknownWebhookEvent extends WebhookEvent
+    constructor UnknownWebhookEvent({required WebhookEvent envelope})
+  abstract class WebhookEvent
+    constructor WebhookEvent({required WebhookEvent envelope})
+    field WebhookEvent envelope
+    getter DateTime get created_at
+    getter String get api_version
+    getter String get id
+    getter String get object
+    getter String get organization_id
+    getter String get task
+    getter WebhookEventActor get actor
+    getter WebhookEventRelatedObject get related_object
+    getter WebhookEventRequest? get request
+    getter WebhookEventType get type
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method WebhookEvent fromJson(Object? json)
+  final class WebhookEventPayloadData<O, P>
+    constructor WebhookEventPayloadData<O, P>({required O object, P? previous_attributes})
+    field O object
+    field P? previous_attributes
+    getter int get hashCode
+    method bool ==(Object other)
+  final class WebhookSignatureException extends MountayaException
+    constructor WebhookSignatureException(WebhookSignatureReason reason, {required String message})
+    field WebhookSignatureReason reason
+    getter String get name
+  extension type WebhookSignatureReason(String value)
+    field String value
+    static field WebhookSignatureReason malformedHeader
+    static field WebhookSignatureReason missingHeader
+    static field WebhookSignatureReason signature
+    static field WebhookSignatureReason timestamp
+  final class ZoneCreatedEvent extends WebhookEvent
+    constructor ZoneCreatedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<ZoneEventObject, Never> data})
+    field WebhookEventPayloadData<ZoneEventObject, Never> data
+    static method ZoneCreatedEvent? fromEnvelope(WebhookEvent envelope)
+  final class ZoneDeletedEvent extends WebhookEvent
+    constructor ZoneDeletedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<ZoneEventObject, Never> data})
+    field WebhookEventPayloadData<ZoneEventObject, Never> data
+    static method ZoneDeletedEvent? fromEnvelope(WebhookEvent envelope)
+  final class ZonePublishedEvent extends WebhookEvent
+    constructor ZonePublishedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<ZoneEventObject, Never> data})
+    field WebhookEventPayloadData<ZoneEventObject, Never> data
+    static method ZonePublishedEvent? fromEnvelope(WebhookEvent envelope)
+  final class ZoneUnpublishedEvent extends WebhookEvent
+    constructor ZoneUnpublishedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<ZoneEventObject, Never> data})
+    field WebhookEventPayloadData<ZoneEventObject, Never> data
+    static method ZoneUnpublishedEvent? fromEnvelope(WebhookEvent envelope)
+  final class ZoneUpdatedEvent extends WebhookEvent
+    constructor ZoneUpdatedEvent({required WebhookEvent envelope, required WebhookEventPayloadData<ZoneEventObject, ZoneUpdatedPreviousAttributes> data})
+    field WebhookEventPayloadData<ZoneEventObject, ZoneUpdatedPreviousAttributes> data
+    static method ZoneUpdatedEvent? fromEnvelope(WebhookEvent envelope)
+  final class ZoneUpdatedPreviousAttributes
+    constructor ZoneUpdatedPreviousAttributes({String? name, String? description, ZoneLevel? level, ZoneMode? mode, bool? is_private, DateTime? start_at, DateTime? end_at, Set<String> moved = const {}})
+    field DateTime? end_at
+    field DateTime? start_at
+    field Set<String> moved
+    field String? description
+    field String? name
+    field ZoneLevel? level
+    field ZoneMode? mode
+    field bool? is_private
+    getter int get hashCode
+    method Map<String, Object?> toJson()
+    method bool ==(Object other)
+    static method ZoneUpdatedPreviousAttributes fromJson(Object? json)
+  function WebhookEvent constructWebhookEvent(Object rawBody, String? signatureHeader, String secret, {Duration tolerance = const Duration(seconds: 300), DateTime? now})

@@ -1,0 +1,24 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `mise run generate` from `sdk/elements/tokens.json` of
+// mountaya/schemas, model digest
+// 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.
+// A value that is wrong here is a defect in the contract's table, fixed
+// there and printed again, and the next print overwrites any edit
+// (SPEC.md section 3).
+
+/// The measures the elements are laid out by, as the `layout` of the contract's
+/// tokens table names them, each spelled in lower camel case: `panel-width` is
+/// `panelWidth`. A length is in logical pixels and a count of columns a whole
+/// number, and each reads alike in both schemes. Every other size, radius,
+/// font, padding and shadow offset is the platform's own.
+abstract final class ElementLayout {
+  /// The layout token `panel-layer-card-columns`: a count of columns.
+  static const int panelLayerCardColumns = 3;
+
+  /// The layout token `panel-width`, in logical pixels.
+  static const double panelWidth = 340;
+
+  /// The layout token `watermark-inset`, in logical pixels.
+  static const double watermarkInset = -4;
+}

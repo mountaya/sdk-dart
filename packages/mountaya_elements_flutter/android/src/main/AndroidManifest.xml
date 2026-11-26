@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The plugin declares no location permission: asking for location access is the host app's
+  decision, written in its own manifest, and the map's geolocation reads only what the app holds
+  (SPEC.md section 8).
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" />

@@ -1,0 +1,59 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `dart run tool/generate.dart` from `sdk/model.json` of
+// mountaya/schemas, contract v0.0.0-golden, model digest
+// 0000000000000000000000000000000000000000000000000000000000000000.
+// Every name is the contract's, verbatim, its casing included, but an
+// enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
+// a wrong shape is a defect in the contract's description, fixed there and
+// printed again.
+
+// ignore_for_file: non_constant_identifier_names, unintended_html_in_doc_comment
+
+/// Every type the Map Studio API sends or receives, named as the contract names
+/// it.
+///
+/// Import it under a prefix, `import 'package:mountaya_client/rest_schema.dart'
+/// as rest_schema;`, and name a type `rest_schema.<Type>`: many names exist on
+/// more than one surface, not always with one shape, and some would shadow a
+/// name `dart:core` publishes in every file that imported them bare.
+library;
+
+export 'src/generated/rest/get_widget_events_query.dart'
+    show GetWidgetEventsQuery;
+export 'src/generated/rest/get_widgets_query.dart' show GetWidgetsQuery;
+export 'src/generated/rest/get_widgets_sort.dart' show GetWidgetsSort;
+export 'src/generated/rest/list_metadata.dart' show ListMetadata;
+export 'src/generated/rest/locale_map.dart' show LocaleMap;
+export 'src/generated/rest/pagination.dart' show Pagination;
+export 'src/generated/rest/post_widget_import_multipart_body.dart'
+    show PostWidgetImportMultipartBody;
+export 'src/generated/rest/put_widget_picture_body.dart'
+    show PutWidgetPictureBody;
+export 'src/generated/rest/put_widget_picture_multipart_body.dart'
+    show PutWidgetPictureMultipartBody;
+export 'src/generated/rest/unknown_widget_event.dart' show UnknownWidgetEvent;
+export 'src/generated/rest/unknown_widget_value.dart' show UnknownWidgetValue;
+export 'src/generated/rest/widget.dart' show Widget;
+export 'src/generated/rest/widget_create_params.dart' show WidgetCreateParams;
+export 'src/generated/rest/widget_created_event.dart' show WidgetCreatedEvent;
+export 'src/generated/rest/widget_deleted_event.dart' show WidgetDeletedEvent;
+export 'src/generated/rest/widget_dimensions.dart' show WidgetDimensions;
+export 'src/generated/rest/widget_event.dart' show WidgetEvent;
+export 'src/generated/rest/widget_event_type.dart' show WidgetEventType;
+export 'src/generated/rest/widget_kind.dart' show WidgetKind;
+export 'src/generated/rest/widget_metadata.dart' show WidgetMetadata;
+export 'src/generated/rest/widget_metadata_created.dart'
+    show WidgetMetadataCreated;
+export 'src/generated/rest/widget_mode.dart' show WidgetMode;
+export 'src/generated/rest/widget_picture_params.dart' show WidgetPictureParams;
+export 'src/generated/rest/widget_position.dart' show WidgetPosition;
+export 'src/generated/rest/widget_size.dart' show WidgetSize;
+export 'src/generated/rest/widget_tile_json.dart' show WidgetTileJson;
+export 'src/generated/rest/widget_update_params.dart' show WidgetUpdateParams;
+export 'src/generated/rest/widget_value.dart' show WidgetValue;
+export 'src/generated/rest/widget_value_integer.dart' show WidgetValueInteger;
+export 'src/generated/rest/widget_value_list.dart' show WidgetValueList;
+export 'src/generated/rest/widget_value_string.dart' show WidgetValueString;
+export 'src/generated/rest/widget_value_widget_position.dart'
+    show WidgetValueWidgetPosition;

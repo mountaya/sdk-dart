@@ -1,0 +1,131 @@
+{
+  "n": "Root",
+  "value": 21934567,
+  "children": [
+    { "n": "AndroidManifest.xml", "value": 1502 },
+    { "n": "classes.dex", "value": 3204411 },
+    {
+      "n": "lib",
+      "value": 18728654,
+      "children": [
+        {
+          "n": "arm64-v8a",
+          "value": 18728654,
+          "children": [
+            {
+              "n": "libapp.so (Dart AOT)",
+              "value": 412233,
+              "children": [
+                {
+                  "k": "p",
+                  "n": "package:mountaya_geo/package:mountaya_geo/src",
+                  "children": [
+                    {
+                      "k": "p",
+                      "n": "format/rules/format_date.dart",
+                      "lastPathElement": true,
+                      "children": [
+                        { "k": "s", "n": "<(RO) Instructions>", "t": "T", "value": 3000 },
+                        { "k": "s", "n": "<OneByteString>", "t": "D", "value": 1000 }
+                      ]
+                    },
+                    {
+                      "k": "p",
+                      "n": "distance/rules/haversine_meters.dart/haversineMeters",
+                      "lastPathElement": true,
+                      "children": [
+                        { "k": "s", "n": "<(RO) Instructions>", "t": "T", "value": 2000 }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "k": "p",
+                  "n": "package:mountaya_client/package:mountaya_client/src/transport/engines/transport.dart",
+                  "lastPathElement": true,
+                  "children": [
+                    { "k": "s", "n": "<(RO) Instructions>", "t": "T", "value": 5000 }
+                  ]
+                },
+                {
+                  "k": "p",
+                  "n": "package:mountaya_elements_flutter/package:mountaya_elements_flutter/src/map/engines/map_engine.dart/MapEngine",
+                  "lastPathElement": true,
+                  "children": [
+                    { "k": "s", "n": "<(RO) Instructions>", "t": "T", "value": 40000 },
+                    { "k": "s", "n": "<Code>", "t": "D", "value": 4000 }
+                  ]
+                },
+                {
+                  "k": "p",
+                  "n": "package:mountaya_consumer_app/package:mountaya_consumer_app/main.dart",
+                  "lastPathElement": true,
+                  "children": [
+                    { "k": "s", "n": "<(RO) Instructions>", "t": "T", "value": 700 }
+                  ]
+                },
+                {
+                  "k": "p",
+                  "n": "package:maplibre_gl/package:maplibre_gl/src/controller.dart",
+                  "lastPathElement": true,
+                  "children": [
+                    { "k": "s", "n": "<(RO) Instructions>", "t": "T", "value": 20000 }
+                  ]
+                },
+                {
+                  "k": "p",
+                  "n": "package:intl/package:intl",
+                  "children": [
+                    {
+                      "k": "p",
+                      "n": "date_symbol_data_local.dart",
+                      "lastPathElement": true,
+                      "children": [
+                        { "k": "s", "n": "<OneByteString>", "t": "D", "value": 9000 }
+                      ]
+                    },
+                    {
+                      "k": "p",
+                      "n": "src/intl/date_format.dart",
+                      "lastPathElement": true,
+                      "children": [
+                        { "k": "s", "n": "<(RO) Instructions>", "t": "T", "value": 1000 }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "k": "p",
+                  "n": "package:flutter/package:flutter/src",
+                  "lastPathElement": true,
+                  "children": [
+                    { "k": "s", "n": "<(RO) Instructions>", "t": "T", "value": 500000 }
+                  ]
+                },
+                {
+                  "k": "p",
+                  "n": "dart:core",
+                  "lastPathElement": true,
+                  "children": [
+                    { "k": "s", "n": "<(RO) Instructions>", "t": "T", "value": 300000 }
+                  ]
+                },
+                {
+                  "k": "p",
+                  "n": "@stubs",
+                  "lastPathElement": true,
+                  "children": [
+                    { "k": "s", "n": "<(RO) Instructions>", "t": "T", "value": 50000 }
+                  ]
+                }
+              ]
+            },
+            { "n": "libflutter.so (Flutter Engine)", "value": 11000000 }
+          ]
+        }
+      ]
+    }
+  ],
+  "type": "apk",
+  "precompiler-trace": {}
+}

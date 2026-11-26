@@ -1,0 +1,123 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `dart run tool/generate.dart` from `sdk/model.json` of
+// mountaya/schemas, contract v0.0.0-golden, model digest
+// 0000000000000000000000000000000000000000000000000000000000000000.
+// Every name is the contract's, verbatim, its casing included, but an
+// enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
+// a wrong shape is a defect in the contract's description, fixed there and
+// printed again.
+
+// ignore_for_file: implementation_imports, non_constant_identifier_names, unintended_html_in_doc_comment
+
+import 'dart:core' as core;
+
+import 'package:mountaya_client/src/generated/wire.dart' as wire;
+
+import '../../../admin_schema.dart' as admin_schema;
+import 'gadget_deleted_event.dart';
+import 'unknown_webhook_event.dart';
+import 'widget_created_event.dart';
+import 'widget_updated_event.dart';
+
+/// A webhook event as Mountaya delivers it to an endpoint, typed by its `type`:
+/// one class extending it to each public type the contract's `webhooks` lists,
+/// carrying every member of the envelope, the object the type carries at
+/// `data.object` and, at `data.previous_attributes`, the former value of each
+/// field its change moved.
+///
+/// An event this build cannot type is an `UnknownWebhookEvent`, holding the
+/// contract's envelope: one of a type it does not know, which a later contract
+/// adds, or one whose payload its types do not read. It is delivered rather
+/// than refused, so a receiver still acknowledges it and deduplicates it by its
+/// `id`. The family is not `sealed`, so a type the contract adds breaks no
+/// receiver's `switch`.
+abstract class WebhookEvent {
+  /// An event of [envelope].
+  const WebhookEvent({required this.envelope});
+
+  /// The event as the contract's envelope reads it, every member of which the
+  /// getters read.
+  final admin_schema.WebhookEvent envelope;
+
+  /// The event's identifier.
+  core.String get id => envelope.id;
+
+  /// Always `webhook_event`.
+  ///
+  /// It is always `webhook_event`, which the type writes itself.
+  core.String get object => envelope.object;
+
+  /// What happened.
+  admin_schema.WebhookEventType get type => envelope.type;
+
+  /// When it happened.
+  core.DateTime get created_at => envelope.created_at;
+
+  /// The request that made the change.
+  admin_schema.WebhookEventRequest? get request => envelope.request;
+
+  /// Reads the event a delivery's body holds, typed by its `type`, or an
+  /// `UnknownWebhookEvent` where this build cannot type it.
+  ///
+  /// It throws a `FormatException` where the body holds no envelope at all.
+  static WebhookEvent fromJson(core.Object? json) {
+    final envelope = _envelope(json);
+    final core.String type = envelope.type;
+    try {
+      final typed = switch (type) {
+        'gadget.deleted' => GadgetDeletedEvent.fromEnvelope(envelope),
+        'widget.created' => WidgetCreatedEvent.fromEnvelope(envelope),
+        'widget.updated' => WidgetUpdatedEvent.fromEnvelope(envelope),
+        _ => null,
+      };
+      if (typed != null) return typed;
+    } on core.FormatException {
+      // A payload this build's types do not read is delivered as unknown.
+    }
+    return UnknownWebhookEvent(envelope: envelope);
+  }
+
+  static admin_schema.WebhookEvent _envelope(core.Object? json) {
+    final map = wire.object(json);
+    try {
+      return admin_schema.WebhookEvent.fromJson(map);
+    } on core.FormatException {
+      // The object this build's types do not read is held as it arrived.
+      final data = wire.field(map, 'data', wire.object);
+      return admin_schema.WebhookEvent(
+        id: wire.field(map, 'id', wire.string),
+        type: wire.field(map, 'type', admin_schema.WebhookEventType.fromJson),
+        created_at: wire.field(map, 'created_at', wire.dateTime),
+        data: admin_schema.WebhookEventData(
+          object: admin_schema.UnknownWebhookEventObject(
+            wire.field(data, 'object', wire.object),
+          ),
+          previous_attributes: wire.fieldOrNull(
+            data,
+            'previous_attributes',
+            wire.openMap,
+          ),
+        ),
+        request: wire.fieldOrNull(
+          map,
+          'request',
+          admin_schema.WebhookEventRequest.fromJson,
+        ),
+      );
+    }
+  }
+
+  /// The event as it was delivered, the envelope's JSON object.
+  core.Map<core.String, core.Object?> toJson() => envelope.toJson();
+
+  @core.override
+  core.bool operator ==(core.Object other) =>
+      core.identical(this, other) ||
+      (other is WebhookEvent &&
+          other.runtimeType == runtimeType &&
+          other.envelope == envelope);
+
+  @core.override
+  core.int get hashCode => core.Object.hash(runtimeType, envelope);
+}

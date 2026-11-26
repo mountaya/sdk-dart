@@ -1,0 +1,330 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `dart run tool/generate.dart` from `sdk/model.json` of
+// mountaya/schemas, contract v0.0.0-golden, model digest
+// 0000000000000000000000000000000000000000000000000000000000000000.
+// Every name is the contract's, verbatim, its casing included, but an
+// enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
+// a wrong shape is a defect in the contract's description, fixed there and
+// printed again.
+
+// ignore_for_file: non_constant_identifier_names, unintended_html_in_doc_comment
+
+import 'dart:core' as core;
+
+import '../../../rest_schema.dart' as rest_schema;
+import '../../pagination/pagination.dart';
+import '../../transport/contracts/operation_caller.dart';
+import '../../transport/contracts/operation_declaration.dart';
+import '../../transport/contracts/request_options.dart';
+import '../../transport/contracts/response.dart';
+import '../wire.dart' as wire;
+
+/// The facts of `getWidgets` the transport reads at request time, as
+/// `sdk/model.json` states them.
+const OperationDeclaration getWidgetsDeclaration = OperationDeclaration(
+  surface: Surface.rest,
+  operationId: 'getWidgets',
+  method: 'GET',
+  path: '/v1/organizations/{organization_id}/widgets',
+  idempotent: true,
+  timeout: core.Duration(milliseconds: 30000),
+  credentials: CredentialDeclaration(
+    actingUser: ActingUser.optional,
+    acceptsShareToken: true,
+    requiresSession: false,
+    requiresSecretKey: false,
+    takesNoCredential: false,
+    pendingInvitee: false,
+  ),
+  declaresIdempotencyKey: false,
+  isConditional: false,
+  pagination: PaginationDeclaration(
+    sort: ['-created_at', 'name'],
+    defaultSort: '-created_at',
+  ),
+  success: SuccessKind.envelope,
+  successStatuses: [200],
+  errorStatuses: [400, 401],
+  tasks: [],
+  successHeaders: {
+    200: ['X-Request-Id'],
+  },
+);
+
+/// The facts of `postWidget` the transport reads at request time, as
+/// `sdk/model.json` states them.
+const OperationDeclaration postWidgetDeclaration = OperationDeclaration(
+  surface: Surface.rest,
+  operationId: 'postWidget',
+  method: 'POST',
+  path: '/v1/organizations/{organization_id}/widgets',
+  idempotent: false,
+  timeout: core.Duration(milliseconds: 60000),
+  credentials: CredentialDeclaration(
+    actingUser: ActingUser.required,
+    acceptsShareToken: false,
+    requiresSession: true,
+    requiresSecretKey: false,
+    takesNoCredential: false,
+    pendingInvitee: true,
+  ),
+  declaresIdempotencyKey: true,
+  isConditional: false,
+  success: SuccessKind.envelope,
+  successStatuses: [201, 200],
+  errorStatuses: [400, 409],
+  tasks: ['widget.create'],
+  successHeaders: {
+    201: ['Location', 'X-Request-Id'],
+    200: ['X-Request-Id'],
+  },
+);
+
+/// The facts of `patchWidget` the transport reads at request time, as
+/// `sdk/model.json` states them.
+const OperationDeclaration patchWidgetDeclaration = OperationDeclaration(
+  surface: Surface.rest,
+  operationId: 'patchWidget',
+  method: 'PATCH',
+  path: '/v1/widgets/{widget_id}',
+  idempotent: true,
+  timeout: core.Duration(milliseconds: 30000),
+  credentials: CredentialDeclaration(
+    actingUser: ActingUser.required,
+    acceptsShareToken: false,
+    requiresSession: true,
+    requiresSecretKey: false,
+    takesNoCredential: false,
+    pendingInvitee: false,
+  ),
+  declaresIdempotencyKey: true,
+  isConditional: true,
+  success: SuccessKind.envelope,
+  successStatuses: [200],
+  errorStatuses: [404, 412],
+  tasks: ['widget.update', 'widget.rename'],
+  successHeaders: {
+    200: ['ETag', 'X-Request-Id'],
+  },
+);
+
+/// The facts of `postWidgetImport` the transport reads at request time, as
+/// `sdk/model.json` states them.
+const OperationDeclaration postWidgetImportDeclaration = OperationDeclaration(
+  surface: Surface.rest,
+  operationId: 'postWidgetImport',
+  method: 'POST',
+  path: '/v1/widgets/import',
+  idempotent: false,
+  timeout: core.Duration(milliseconds: 120000),
+  credentials: CredentialDeclaration(
+    actingUser: ActingUser.required,
+    acceptsShareToken: false,
+    requiresSession: true,
+    requiresSecretKey: false,
+    takesNoCredential: false,
+    pendingInvitee: false,
+  ),
+  declaresIdempotencyKey: true,
+  isConditional: false,
+  success: SuccessKind.envelope,
+  successStatuses: [201],
+  errorStatuses: [413],
+  tasks: ['widget.import'],
+  successHeaders: {201: []},
+);
+
+/// The facts of `putWidgetPicture` the transport reads at request time, as
+/// `sdk/model.json` states them.
+const OperationDeclaration putWidgetPictureDeclaration = OperationDeclaration(
+  surface: Surface.rest,
+  operationId: 'putWidgetPicture',
+  method: 'PUT',
+  path: '/v1/widgets/{widget_id}/picture',
+  idempotent: true,
+  timeout: core.Duration(milliseconds: 30000),
+  credentials: CredentialDeclaration(
+    actingUser: ActingUser.required,
+    acceptsShareToken: false,
+    requiresSession: true,
+    requiresSecretKey: false,
+    takesNoCredential: false,
+    pendingInvitee: false,
+  ),
+  declaresIdempotencyKey: false,
+  isConditional: false,
+  success: SuccessKind.envelope,
+  successStatuses: [200],
+  errorStatuses: [],
+  tasks: [],
+  successHeaders: {200: []},
+);
+
+/// The `studio.widgets` operations of the Map Studio API, one method to an
+/// operation.
+final class StudioWidgets {
+  /// The operations, each called through the transport handed in.
+  const StudioWidgets._(this._caller);
+
+  final OperationCaller _caller;
+
+  /// List widgets.
+  ///
+  /// Lists the widgets of an organization, a page at a time.
+  ///
+  /// `options` overrides what one call may of the client's configuration.
+  core.Future<Response<core.List<rest_schema.Widget>, rest_schema.ListMetadata>>
+  getWidgets({
+    required core.String organization_id,
+    rest_schema.GetWidgetsQuery query = const rest_schema.GetWidgetsQuery(),
+    RequestOptions? options,
+  }) async => _caller.call(
+    getWidgetsDeclaration,
+    decodeData: wire.listOf(rest_schema.Widget.fromJson),
+    decodeMetadata: rest_schema.ListMetadata.fromJson,
+    pathParameters: {'organization_id': organization_id},
+    query: query.toJson(),
+    options: options,
+  );
+
+  /// Walks the listing `getWidgets` answers, one row at a time, requesting a
+  /// page only once the rows before it were handed on
+  /// (`transport.pagination.walk`).
+  ///
+  /// Every request sends `query`, its filters and `sort` included, with its
+  /// `limit` replaced by `pageSize`, from 1 to 100, and its `cursor` by the one
+  /// the walk has reached, starting from `query`'s own, so a walk resumes where
+  /// an earlier one stopped. It follows every page for as long as a
+  /// `next_cursor` names one, an empty page included, and stops at a null
+  /// `next_cursor`, at `maxPages` requests, which raises nothing, or at a
+  /// cursor it has already sent, which raises the base `ApiException`. A
+  /// `pageSize` or a `maxPages` out of its range is a `ConfigurationException`
+  /// before any request, and a cancelled subscription requests no further page.
+  ///
+  /// `options` overrides what every request of the walk may of the client's
+  /// configuration, and its signal, once aborted, ends the walk with its
+  /// reason.
+  core.Stream<rest_schema.Widget> walkGetWidgets({
+    required core.String organization_id,
+    rest_schema.GetWidgetsQuery query = const rest_schema.GetWidgetsQuery(),
+    core.int pageSize = PageWalk.defaultPageSize,
+    core.int? maxPages,
+    RequestOptions? options,
+  }) => _caller.walk(
+    getWidgetsDeclaration,
+    decodeRow: rest_schema.Widget.fromJson,
+    pathParameters: {'organization_id': organization_id},
+    query: query.toJson(),
+    pageSize: pageSize,
+    maxPages: maxPages,
+    options: options,
+  );
+
+  /// Create a widget.
+  ///
+  /// Creates a widget. A write repeated with the same `Idempotency-Key` is one
+  /// write.
+  ///
+  /// `idempotencyKey` is the `Idempotency-Key` every attempt of the call sends:
+  /// the caller's own, which makes two of its calls one write, or one the
+  /// client draws once.
+  ///
+  /// `options` overrides what one call may of the client's configuration.
+  core.Future<Response<rest_schema.Widget, rest_schema.WidgetMetadata?>>
+  postWidget({
+    required core.String organization_id,
+    required rest_schema.WidgetCreateParams body,
+    core.String? idempotencyKey,
+    RequestOptions? options,
+  }) async => _caller.call(
+    postWidgetDeclaration,
+    decodeData: rest_schema.Widget.fromJson,
+    decodeMetadata: wire.nullableOf(rest_schema.WidgetMetadata.fromJson),
+    pathParameters: {'organization_id': organization_id},
+    body: JsonBody(body.toJson()),
+    idempotencyKey: idempotencyKey,
+    options: options,
+  );
+
+  /// Update a widget.
+  ///
+  /// Changes the fields a request names, and no other.
+  ///
+  /// `idempotencyKey` is the `Idempotency-Key` every attempt of the call sends:
+  /// the caller's own, which makes two of its calls one write, or one the
+  /// client draws once.
+  ///
+  /// `ifMatch` is the `etag` the caller read the resource under, or `'*'`, sent
+  /// as `If-Match` exactly as given on every attempt, and nothing is sent where
+  /// it is `null`.
+  ///
+  /// `options` overrides what one call may of the client's configuration.
+  @core.Deprecated('Update a widget.')
+  core.Future<
+    Response<rest_schema.Widget, core.Map<core.String, core.Object?>?>
+  >
+  patchWidget({
+    required core.String widget_id,
+    required rest_schema.WidgetUpdateParams body,
+    core.String? idempotencyKey,
+    core.String? ifMatch,
+    RequestOptions? options,
+  }) async => _caller.call(
+    patchWidgetDeclaration,
+    decodeData: rest_schema.Widget.fromJson,
+    decodeMetadata: wire.openMapOrNull,
+    pathParameters: {'widget_id': widget_id},
+    body: JsonBody(body.toJson()),
+    idempotencyKey: idempotencyKey,
+    ifMatch: ifMatch,
+    options: options,
+  );
+
+  /// Import a widget.
+  ///
+  /// Reads a widget from a file.
+  ///
+  /// `idempotencyKey` is the `Idempotency-Key` every attempt of the call sends:
+  /// the caller's own, which makes two of its calls one write, or one the
+  /// client draws once.
+  ///
+  /// `options` overrides what one call may of the client's configuration.
+  core.Future<
+    Response<rest_schema.Widget, core.Map<core.String, core.Object?>?>
+  >
+  postWidgetImport({
+    required rest_schema.PostWidgetImportMultipartBody body,
+    core.String? idempotencyKey,
+    RequestOptions? options,
+  }) async => _caller.call(
+    postWidgetImportDeclaration,
+    decodeData: rest_schema.Widget.fromJson,
+    decodeMetadata: wire.openMapOrNull,
+    body: body.toMultipart(),
+    idempotencyKey: idempotencyKey,
+    options: options,
+  );
+
+  /// Set a widget's picture.
+  ///
+  /// `options` overrides what one call may of the client's configuration.
+  core.Future<Response<core.Object?, core.Map<core.String, core.Object?>?>>
+  putWidgetPicture({
+    required core.String widget_id,
+    rest_schema.PutWidgetPictureBody? body,
+    RequestOptions? options,
+  }) async => _caller.call(
+    putWidgetPictureDeclaration,
+    decodeData: wire.any,
+    decodeMetadata: wire.openMapOrNull,
+    pathParameters: {'widget_id': widget_id},
+    body: body?.toRequestBody(),
+    options: options,
+  );
+}
+
+/// Returns the accessor `StudioWidgets` over [caller], the transport every one
+/// of its operations is called through.
+StudioWidgets studioWidgetsOf(OperationCaller caller) =>
+    StudioWidgets._(caller);

@@ -1,0 +1,53 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `dart run tool/generate.dart` from `sdk/model.json` of
+// mountaya/schemas, contract v0.9.0, model digest
+// f9ded6dd4ca71cb8f89c6974c42adec77509ee9a19e5afd01c31b6ea9dcc33ea.
+// Every name is the contract's, verbatim, its casing included, but an
+// enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
+// a wrong shape is a defect in the contract's description, fixed there and
+// printed again.
+
+// ignore_for_file: non_constant_identifier_names, unintended_html_in_doc_comment
+
+import 'dart:core' as core;
+
+import '../../../admin_schema.dart' as admin_schema;
+import 'webhook_event.dart';
+import 'webhook_event_payload_data.dart';
+
+/// `organization.billing.invoice.paid`: An invoice was paid.
+///
+/// An invoice addressed to the organization was paid.
+///
+/// `data.object` is an `InvoiceEventObject`.
+///
+/// Recorded by:
+/// - `organization.billing.invoice.record`, triggered by the payment provider's
+///   report. When the invoice is paid.
+final class OrganizationBillingInvoicePaidEvent extends WebhookEvent {
+  /// An event of [envelope], carrying [data].
+  const OrganizationBillingInvoicePaidEvent({
+    required super.envelope,
+    required this.data,
+  });
+
+  /// What the event says about its object: the object, an `InvoiceEventObject`.
+  final WebhookEventPayloadData<admin_schema.InvoiceEventObject, core.Never>
+  data;
+
+  /// Reads the event from [envelope], or answers `null` where its `data.object`
+  /// is no `InvoiceEventObject`.
+  static OrganizationBillingInvoicePaidEvent? fromEnvelope(
+    admin_schema.WebhookEvent envelope,
+  ) {
+    final object = envelope.data.object;
+    if (object is! admin_schema.InvoiceEventObject) {
+      return null;
+    }
+    return OrganizationBillingInvoicePaidEvent(
+      envelope: envelope,
+      data: WebhookEventPayloadData(object: object),
+    );
+  }
+}

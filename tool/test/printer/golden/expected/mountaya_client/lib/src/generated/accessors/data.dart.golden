@@ -1,0 +1,102 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `dart run tool/generate.dart` from `sdk/model.json` of
+// mountaya/schemas, contract v0.0.0-golden, model digest
+// 0000000000000000000000000000000000000000000000000000000000000000.
+// Every name is the contract's, verbatim, its casing included, but an
+// enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
+// a wrong shape is a defect in the contract's description, fixed there and
+// printed again.
+
+// ignore_for_file: non_constant_identifier_names, unintended_html_in_doc_comment
+
+import 'dart:core' as core;
+
+import '../../../data_schema.dart' as data_schema;
+import '../../transport/contracts/operation_caller.dart';
+import '../../transport/contracts/operation_declaration.dart';
+import '../../transport/contracts/request_options.dart';
+
+/// The facts of `widgets` the transport reads, as `sdk/model.json` states them,
+/// its document the one sent where the caller selects nothing.
+const DataOperation widgetsDeclaration = DataOperation(
+  name: 'widgets',
+  inputType: 'WidgetsInput!',
+  resultType: 'WidgetsResult',
+  timeout: core.Duration(milliseconds: 30000),
+  credentials: CredentialDeclaration(
+    actingUser: ActingUser.none,
+    acceptsShareToken: false,
+    requiresSession: true,
+    requiresSecretKey: false,
+    takesNoCredential: false,
+    pendingInvitee: false,
+  ),
+  successStatuses: [200],
+  successHeaders: {200: []},
+  document: r'''query Widgets($input: WidgetsInput!) {
+  widgets(input: $input) {
+    widgets {
+      id
+      kind
+      shape
+      seenAt
+      page
+      tags
+      parts {
+        name
+        weight
+      }
+    }
+    total
+  }
+}
+''',
+  selection: widgetsFieldTree,
+);
+
+/// Every field of `WidgetsResult`, the result of `widgets`, in the schema's
+/// order: its full selection, in the form a `select` is written in.
+const core.Map<core.String, core.Object?> widgetsFieldTree = {
+  'widgets': {
+    'id': true,
+    'kind': true,
+    'shape': true,
+    'seenAt': true,
+    'page': true,
+    'tags': true,
+    'parts': {'name': true, 'weight': true},
+  },
+  'total': true,
+};
+
+/// The operations of the Data API, one method to an operation. A `select`
+/// narrows the document sent and never the type returned: a field the selection
+/// leaves out is `null` in the result.
+final class Data {
+  /// The operations, each called through the transport handed in.
+  const Data._(this._caller);
+
+  final OperationCaller _caller;
+
+  /// Finds the widgets near a place.
+  ///
+  /// `select` narrows the document to the fields it names, written as
+  /// `widgetsFieldTree` is; left `null`, every field is selected. `options`
+  /// overrides what one call may of the client's configuration.
+  core.Future<data_schema.WidgetsResult> widgets({
+    required data_schema.WidgetsInput input,
+    core.Map<core.String, core.Object?>? select,
+    RequestOptions? options,
+  }) async => _caller.data(
+    widgetsDeclaration,
+    input: input.toJson(),
+    decodeResult: data_schema.WidgetsResult.fromJson,
+    select: select,
+    options: options,
+  );
+}
+
+/// Returns the accessor `Data` over [caller], the transport every one of its
+/// operations is called through.
+Data dataOf(OperationCaller caller) => Data._(caller);

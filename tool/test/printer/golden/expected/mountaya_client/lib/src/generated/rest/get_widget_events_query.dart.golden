@@ -1,0 +1,34 @@
+// GENERATED FILE. DO NOT EDIT.
+//
+// Printed by `dart run tool/generate.dart` from `sdk/model.json` of
+// mountaya/schemas, contract v0.0.0-golden, model digest
+// 0000000000000000000000000000000000000000000000000000000000000000.
+// Every name is the contract's, verbatim, its casing included, but an
+// enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
+// a wrong shape is a defect in the contract's description, fixed there and
+// printed again.
+
+// ignore_for_file: non_constant_identifier_names, unintended_html_in_doc_comment
+
+import 'dart:core' as core;
+
+/// The query of `getWidgetEvents`, one property to a parameter.
+final class GetWidgetEventsQuery {
+  /// Creates the query from the parameters it is given.
+  const GetWidgetEventsQuery({required this.since});
+
+  /// The record the stream resumes after.
+  final core.String since;
+
+  /// The query as the request carries it: one entry to a parameter, and none
+  /// for a parameter left `null`.
+  core.Map<core.String, core.Object?> toJson() => {'since': since};
+
+  @core.override
+  core.bool operator ==(core.Object other) =>
+      core.identical(this, other) ||
+      (other is GetWidgetEventsQuery && other.since == since);
+
+  @core.override
+  core.int get hashCode => core.Object.hashAll([since]);
+}
