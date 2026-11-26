@@ -22,6 +22,9 @@
 .pub/
 build/
 coverage/
+# The coverage gate's own sources and tests, which the line above would leave out of every clone.
+!tool/lib/src/coverage/
+!tool/test/coverage/
 .flutter-plugins
 .flutter-plugins-dependencies
 consumer/**/pubspec.lock
