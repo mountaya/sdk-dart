@@ -89,7 +89,7 @@ requires neither, and the rendered CI job fetches both at the commits the lock p
 `mise.toml` holds them all; `mise tasks` lists them with their descriptions.
 
 ```bash
-mise run ci                   # the gate: clean, disk:check, toolchain:check, test:pure, test:workspace, test:plugins:android, lint, gates, ci:coverage, generate:check, publish:check, build, size:check
+mise run ci                   # the gate: clean, disk:check, toolchain:check, test:release, test:pure, test:workspace, test:plugins:android, lint, gates, ci:coverage, generate:check, publish:check, build, size:check
 mise run ci:quick             # what pre-commit runs: the format check and the lints
 mise run ci:coverage          # every capability with no runner and no scope sentence, and every name of the registry's `dart` column the API baselines do not declare exactly
 mise run gates                # lint:suppressions, lint:boundaries, lint:hot-paths, lint:trail, lint:resolution, api:check, lint:changelog, lint:licence, lint:readme, lint:skills
@@ -123,9 +123,19 @@ mise run generate:check       # fail where a printed file differs from what its 
 mise run api:update           # rewrite tool/api/<package>.txt after a deliberate API change
 mise run conformance          # only the contract's fixtures
 mise run conformance:report   # writes sdk/reports/dart.json in the contract checkout
-mise run release <version>    # the person's: preflight, gate, device tests, publish dry runs, changelog, tag, publish, the push of main and then the tag, the wait for the mirror
-mise run release <version> --dry-run  # the person's: every check but git's, the gate and the publish dry runs; nothing committed, tagged or published
+mise run test:release         # version.sh and release.sh against a scratch clone, bare remotes and fakes of depot, mise, pub and pub.dev; no network
+mise run version <X.Y.Z>      # writes the release into the files: the pubspecs and their pins, the podspecs, the Android builds, packageVersion, the changelog; an agent may run it
+mise run ci:local             # the part of the gate CI never runs, on macOS: the Xcode check, the iOS build, the iOS size check, the device tests
+mise run release <X.Y.Z>      # the person's, once CI passed on the pushed version commit: the checks, ci:local, the publish dry runs, the tag and its push, pub.dev in order, the mirror; resumes when run again
+mise run release <X.Y.Z> --check  # the person's: every check, and what a release would do; nothing run, tagged, pushed or published
+mise run release <X.Y.Z> --credentials  # the person's: the pub.dev login alone, offering mise exec -- dart pub login where a terminal is attached
 ```
+
+A release is `mise run version <X.Y.Z>`, then the person's commit "version: Release v<X.Y.Z>" and
+push of `main`, then CI, then `mise run release <X.Y.Z>` once CI finished green on that commit. The
+release makes no commit and pushes no `main`: it tags the commit CI passed, pushes the tag, then
+publishes what pub.dev lacks, and run again after a stop it resumes from what Entire, the mirror
+and pub.dev hold (`SPEC.md` §10).
 
 The switches a run reads:
 
@@ -224,7 +234,7 @@ The switches a run reads:
 | `tool/` | the printer (`lib/src/printer/`, run by `generate.dart`), the conformance harness (`lib/conformance.dart`) and what the two transport units' tests share (`lib/transport_testing.dart`), `workspace.dart`, every gate, Trail's scenario gate among them (`lint_trail.dart`), `pigeon.dart`, `unicode_tables.dart`, `benchmark.dart`, the hot paths' timings run by hand, the API baselines under `tool/api/`, and the size gate's (`size_gate.dart`) under `tool/size/` |
 | `consumer/` | the outside-in consumers, `pure/` and `flutter_app/` (`SPEC.md` §7), which compile the READMEs' snippets and run the plugins' device suites under `flutter_app/integration_test/` |
 | `examples/` | Trail (`SPEC.md` §7), MIT-licensed (`LICENSE`): `trail/`, the Flutter app the size gate builds, its demo itinerary a copy of the contract's (`assets/itinerary.json`), its `trail` method channel's native halves in `ios/Runner/AppDelegate.swift` and `android/.../MainActivity.kt`, its settings in a gitignored `.env` beside `.env.example`, and its journey under `integration_test/`; `trail_session/`, the session server `mise run trail:session` runs |
-| `scripts/` | `clean.sh`, `clean-toolchains.sh`, `check-disk.sh`, `check-toolchain.sh`, `test-pure.sh`, `test-floor.sh`, `test-device.sh`, `release.sh` |
+| `scripts/` | `clean.sh`, `clean-toolchains.sh`, `check-disk.sh`, `check-toolchain.sh`, `test-pure.sh`, `test-floor.sh`, `test-device.sh`, `version.sh`, `release.sh`, `test-release.sh`; `lib/`, rendered by `ai` |
 
 ## Key rules
 
@@ -276,18 +286,23 @@ The switches a run reads:
 
 Ask Entire Graph before searching by hand: `entire graph query --profile full "<the task in one sentence>"` finds the code for a task, and `entire graph impact --symbol <name>` shows what a change to a symbol reaches. `entire graph agent-guide` is the reference for the installed version; the `graph-first` skill says when to use which.
 
+<!-- entire-agent:begin -->
 ### Memory of past work
 
 - Start a substantial task with `entire brain brief "<task>" --json`. Look for earlier work with `entire search "<topic>" --compact`, and across every Mountaya repository with `entire brain workspace query mountaya "<query>"`.
-- Record a decision, gotcha or invariant the code cannot show with `entire brain remember "<fact>" --kind decision|gotcha|invariant --path <path>`, and read them back with `entire brain recall "<query>"`. A fact about the repository goes to Brain, which every agent shares; an agent's own memory is for the person's preferences.
+- Record a decision, gotcha or invariant the code cannot show with `entire brain remember "<fact>" --kind decision|gotcha|invariant`, and read them back with `entire brain recall "<query>"`. `--path` takes a taxonomy path (`architecture.billing.decision`), never a file; `recall --locus <file or symbol>` narrows to code. A fact about the repository goes to Brain, which every agent shares; an agent's own memory is for the person's preferences.
+- Brain records into the repository the command runs in, and Entire records a session in the repository its working directory is in. So a session that changes a sibling works inside it: `cd ../<repo>` stays there for a session that lists it among its working directories, as platform's lists every sibling, Entire then records the session there too, and the commit the person makes there links its checkpoint. Read the sibling's AGENTS.md before changing it, since its rules do not load from here. A fact about a sibling is recorded from inside it (`cd ../<repo> && entire brain remember ...`), and one that holds in every repository with `--global`.
 - Before changing a line you do not understand, ask `entire why <file>:<line>`: it names the commit, the checkpoint and the prompt behind it.
 - Brain and checkpoints say what was decided and what went wrong before. Current source and a passing test outrank both.
-- `entire brain setup` without `--no-backfill --no-daemon` installs a background service and spends model tokens distilling past sessions. Choose that deliberately.
+- `entire brain setup` without `--no-backfill --no-daemon` installs a background service and spends model tokens distilling past sessions. Choose that deliberately: `entire brain workspace watch mountaya` keeps every brain of the workspace fresh and spends none.
+<!-- entire-agent:end -->
 
 ### Review and CI
 
+- Before you report a change done, run `sh .agents/siblings gate`. It runs the quick gate (`mise run ci:quick`) of every repository checked out beside this one that the change reaches, one at a time, with the render check of each one ai renders where ai changed and `mise run generate:check` where a sibling it reads changed; `sh .agents/siblings impact` lists them first, and why. A change to ai or schemas is done once every repository it reaches passes.
 - CI runs on Depot for every push to Entire (`.depot/workflows/ci.yml`): the gate, `mise run ci` (tests and the build), each job a check on the commit. Pre-commit runs formatting and linting (`mise run ci:quick`). Run the gate yourself before you report a change done. `depot ci run list` and `depot ci logs <run>` read CI's runs, and `depot ci run --workflow .depot/workflows/ci.yml` runs CI's own gate on your uncommitted changes.
-- CI builds against the sibling commits `siblings.lock` pins, fetched as the bundles each sibling's own CI publishes on every push. Pre-commit stops while any sibling checked out beside this one has uncommitted or untracked files or a HEAD no remote branch holds, naming each one and what to do. It then pins each sibling whose HEAD moved forward and stages the lock, so a commit pins the sibling commits it was tested against: it stops on a HEAD behind or diverged from its pin, it keeps the pins of a commit that changes the lock itself or concludes a merge, and `SIBLINGS_ALLOW_DRIFT=<name>` leaves a pin where it is, never past uncommitted or unpushed work. Pre-push stops a push whose commit carries no lock, which CI's checkout stops on, or whose pin no remote branch holds or its sibling's CI never ran on, so no bundle of it exists. `sh .agents/siblings status` shows each pin beside its sibling's HEAD and CI run, `sh .agents/siblings pin` moves pins by hand, and `sh .agents/siblings at-pins`, which a release runs before it commits and tags, stops unless every sibling is checked out, clean and at its pin.
+- CI builds against the sibling commits `siblings.lock` pins, fetched as the bundles each sibling's own CI publishes on every push. Pre-commit stops while any sibling checked out beside this one has uncommitted or untracked files or a HEAD no remote branch holds, naming each one and what to do. It then pins each sibling whose HEAD moved forward and stages the lock, so a commit pins the sibling commits it was tested against: it stops on a HEAD behind or diverged from its pin, it keeps the pins of a commit that changes the lock itself or concludes a merge, and `SIBLINGS_ALLOW_DRIFT=<name>` leaves a pin where it is, never past uncommitted or unpushed work. Pre-push stops a push whose commit carries no lock, which CI's checkout stops on, or whose pin no remote branch holds or its sibling's CI never ran on, so no bundle of it exists. `sh .agents/siblings status` shows each pin beside its sibling's HEAD and CI run, `sh .agents/siblings pin` moves pins by hand, and `sh .agents/siblings at-pins`, which a release runs before it tags, stops unless every sibling is checked out, clean and at its pin.
+- A release of this repository runs with the rest of the workspace's, from ../platform (`mise run release`), and is a person's. `mise run version <X.Y.Z>` writes it into the files, and an agent may run it; `mise run ci:local` is the part of the gate CI cannot run, which the release runs on the commit it tags; `mise run release <X.Y.Z>` tags the pushed commit CI passed, publishes what a registry lacks and waits for the mirror, and run again it resumes where it stopped.
 - Every push of `main` and of a release tag (`v*`) also reaches the read-only public mirror, https://github.com/mountaya/sdk-dart, which Depot CI pushes (`.depot/workflows/mirror.yml`) and nothing else does. Published metadata and links for readers name the mirror; contributors clone, push and review here.
 - Review happens on Entire trails. Read one with `entire trail show <number>` and answer its findings with `entire trail finding` (the `address-findings` skill). Creating, approving and merging a trail is the person's.
 - Entire's repository, trail, login and setup commands are the person's too: suggest them, never run them.
@@ -296,7 +311,7 @@ Ask Entire Graph before searching by hand: `entire graph query --profile full "<
 
 Claude Code: model `claude-opus-5-5`, effort `xhigh`, plugins `mountaya-core@mountaya`, `entire@entire-skills`, `mountaya-dart@mountaya`, `mountaya-flutter@mountaya`, all set in `.claude/settings.json`.
 
-Any other agent: the same conventions are plain skills in the `mountaya/ai` repository (https://entire.com/et/mountaya/ai), installed for your user (`-g`) rather than into this repository. `sh .agents/setup` does it for Codex and Cursor; by hand, from a checkout beside this one:
+Any other agent: the same conventions are plain skills in the `mountaya/ai` repository (https://github.com/mountaya/ai), installed for your user (`-g`) rather than into this repository. `sh .agents/setup` does it for Codex and Cursor; by hand, from a checkout beside this one:
 
 ```bash
 npx skills add ../ai -g --skill dart-conventions --skill flutter-conventions --skill graph-first --skill retrieve-via-ctx

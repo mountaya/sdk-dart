@@ -11,8 +11,9 @@ The five packages are one release: `mountaya_client`, `mountaya_geo`, `mountaya_
 `mountaya_navigation_flutter` and `mountaya_elements_flutter` are published to pub.dev together, at
 one version, and each names its siblings at exactly that version. pub.dev shows each package's own
 `CHANGELOG.md`, so the release writes this file into each package before it publishes, and no
-package keeps one of its own between releases. `mise run release <version>` moves the notes under
-`[Unreleased]` to the version and its date, tags it, and publishes the five in that order.
+package keeps one of its own between releases. `mise run version <version>` moves the notes under
+`[Unreleased]` to the version and its date, and `mise run release <version>` tags the commit that
+holds them and publishes the five in that order.
 
 ## [Unreleased]
 

@@ -5,7 +5,7 @@ the guides, the quickstarts and [the API by capability](https://docs.mountaya.co
 each name beside its TypeScript twin.
 
 Mountaya's Dart SDK, for Flutter on Android and iOS, written against contract v0.9.0 of
-[`mountaya/schemas`](https://entire.com/et/mountaya/schemas). It is
+[`mountaya/schemas`](https://github.com/mountaya/schemas). It is
 five packages in one repository, published together at one version. Three are pure Dart, for
 Flutter on Android and iOS and for the Dart VM, where a server or a command-line tool takes them:
 
@@ -2247,9 +2247,10 @@ before they start:
 | `mise` | `sh .agents/setup`, or `brew install mise` | Everything: every command runs through it |
 | `flutter`, `dart`, `java` | `mise install`, at the versions `mise.toml` pins | Every task; `dart` is the one the Flutter SDK carries |
 | `adb` | `mise run android:packages`, with the Android SDK's platform, build tools and NDK | The Android builds, the plugins' JVM tests and `mise run test:device` |
-| Xcode, with its `xcodebuild` and `xcrun` | by hand, on macOS, at the version `mise run toolchain:check` asserts | The iOS builds, the device tests on a simulator, and a release |
-| `git`, `curl` | with the operating system | `mise run release`: the tag, its push, and the questions it asks pub.dev, Entire and the GitHub mirror |
-| pub.dev login | `dart pub login`, once, by the person who publishes; it writes `pub-credentials.json` under `~/Library/Application Support/dart/` on macOS, `${XDG_CONFIG_HOME:-~/.config}/dart/` elsewhere | `mise run release`, which refuses where that file or its refresh token is missing, and never prints it |
+| Xcode, with its `xcodebuild` and `xcrun` | by hand, on macOS, at the version `mise run toolchain:check` asserts | The iOS builds, the device tests on a simulator, and `mise run ci:local`, which a release runs |
+| `git`, `curl` | with the operating system | `mise run release`: the tag, its push, and the questions it asks pub.dev, Entire and the GitHub mirror; `mise run test:release`, which fakes every one of them |
+| `depot` | `mise install`, at the version `mise.toml` pins, then `depot login` once | `mise run release`, which asks Depot whether CI finished green on the commit it tags |
+| pub.dev login | `mise exec -- dart pub login`, once, by the person who publishes; it writes `pub-credentials.json` under `~/Library/Application Support/dart/` on macOS, `${XDG_CONFIG_HOME:-~/.config}/dart/` elsewhere | `mise run release`, which refuses where that file or its refresh token is missing, offers to log in where a terminal is attached, and never prints it |
 | `lsof` | with the operating system | `mise run clean:toolchains`, which keeps what a running process holds open |
 
 The gate reads the contract from the `../schemas` checkout beside this one, or from wherever
@@ -2278,7 +2279,7 @@ flutter pub get            # the workspace's one resolution
 ## Commands
 
 ```sh
-mise run ci                   # the gate: clean, the disk check, the toolchain check, the pure task, the workspace task, the plugins' JVM tests, every gate, the coverage, the publish dry runs, the builds and the size check
+mise run ci                   # the gate: clean, the disk check, the toolchain check, the release scripts' test, the pure task, the workspace task, the plugins' JVM tests, every gate, the coverage, the publish dry runs, the builds and the size check
 mise run ci:quick             # what pre-commit runs: the format check and the lints
 mise run ci:coverage          # every capability with no runner and no scope sentence, and every name of the registry's `dart` column the API baselines do not declare exactly
 mise run lint                 # lint:format, lint:analyze, lint:structure, lint:naming and lint:language, public_member_api_docs in every package among it
@@ -2308,15 +2309,29 @@ mise run toolchain:check      # refuse a Flutter, a JDK or an Xcode other than t
 mise run disk:check           # refuse to start the gate where the disk lacks room for it
 mise run clean                # delete what this repository's builds left behind, here and nowhere else; `-- --all` every build directory, `-- --dry-run` only lists
 mise run clean:toolchains     # yours to run: list the toolchains no Mountaya checkout pins, mise's installs, the Android SDK's packages and emulators; `-- --yes` deletes them
-mise run release <version>    # the person's: preflight, gate, device tests, publish dry runs, changelog, tag, publish, the push of main and then the tag, the wait for the mirror
-mise run release <version> --dry-run  # every check but git's, the gate (--skip-gate leaves it out) and the publish dry runs; no git, no upload
+mise run test:release         # the version and release scripts against a scratch clone, bare remotes and fakes of depot, mise, pub and pub.dev
+mise run version <X.Y.Z>      # write a release into the files: the pubspecs and their pins, the podspecs, the Android builds, packageVersion and the changelog
+mise run ci:local             # the part of the gate CI never runs, on macOS: the Xcode check, the iOS build, the iOS size check and the device tests
+mise run release <X.Y.Z>      # yours, once CI passed on the pushed version commit: the checks, ci:local, the publish dry runs, the tag and its push, pub.dev in order, the mirror
+mise run release <X.Y.Z> --check  # every check, and what a release would do; nothing run, tagged, pushed or published
+mise run release <X.Y.Z> --credentials  # the pub.dev login alone, offering mise exec -- dart pub login where a terminal is attached
 ```
+
+A release is three steps: `mise run version <X.Y.Z>` writes the version into the files; you commit
+them as "version: Release v<X.Y.Z>" and push `main`, which runs CI; then, once CI finished green on
+that commit, `mise run release <X.Y.Z>` runs `mise run ci:local` on it, the part of the gate CI
+never runs, proves each package with `pub publish --dry-run`, tags the commit and pushes the tag
+alone, publishes the five packages to pub.dev in the order their exact pins need, and waits for the
+mirror. It makes no commit and pushes no `main`, and run again after a stop it resumes from what
+Entire, the mirror and pub.dev hold. The workspace's release, `mise run release` in `../platform`,
+runs these steps for each SDK, one at a time.
 
 `dart run tool/workspace.dart --only <step>` runs `analyze`, `test`, `conformance` or `publish` in
 each member of the workspace with the runner it needs, `dart` or `flutter`. Pre-commit runs
 `mise run ci:quick`, and `.depot/workflows/ci.yml` runs `mise run ci` on Depot CI for every push,
 against the `../schemas` and `../ai` commits `siblings.lock` pins; CI's runner is Linux, so it
-holds the Android half and a release on macOS holds the whole.
+holds the Android half, and `mise run ci:local`, which a release runs on macOS, holds the iOS half
+and the device tests.
 
 Every Dart snippet in this file and in each package's `README.md` is compiled against the real
 packages by the outside-in consumers: `tool/readme_snippets.dart` prints each, a function of its

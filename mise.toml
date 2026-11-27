@@ -314,12 +314,43 @@ run = "dart run tool/conformance_report.dart --write"
 description = "Every capability with no runner and no scope sentence, and every name of the registry's dart column the API baselines do not declare exactly"
 run = "dart run tool/coverage.dart"
 
-# A release is made where the whole gate runs: macOS for the iOS build, with a simulator and an
-# emulator booted for the device tests. `bash scripts/release.sh --help` says what it refuses and
-# what it does, and `--dry-run` proves all of it but git and the upload.
+# The first step of a release, which edits files alone, so an agent may run it, and run again
+# changes nothing: the version the five pubspecs name and pin one another at, the plugins' podspecs
+# and Android builds, packageVersion printed again from mountaya_client's pubspec, and the
+# changelog's [Unreleased] notes dated. The person commits it as "version: Release v<X.Y.Z>" and
+# pushes main, which runs CI.
+[tasks.version]
+description = "Write a release into the files: the pubspecs and their pins, the plugins' podspecs and Android builds, packageVersion and the changelog"
+run = "bash scripts/version.sh"
+
+# The part of the gate CI never runs, since Depot's runner is Linux and boots no device: the
+# Xcode the iOS side builds with, the outside-in app built for iOS, Trail's iOS release held to
+# its size baseline, and the device tests on a booted simulator and emulator. macOS alone runs it,
+# and the release runs it on the commit it tags, once per commit.
+[tasks."ci:local"]
+description = "The part of the gate CI never runs: the Xcode check, the iOS build, the iOS size check and the device tests; macOS alone"
+env = { MOUNTAYA_REQUIRE_SCHEMAS = "1" }
+run = [
+  { task = "toolchain:check" },
+  { task = "build:ios" },
+  "dart run tool/size_gate.dart --platform ios",
+  { task = "test:device" },
+]
+
+# The person's, once CI finished green on the pushed version commit: macOS, with a simulator and an
+# emulator booted for ci:local. `bash scripts/release.sh --help` says what it refuses and what it
+# does, `--check` runs every check and changes nothing, `--credentials` checks the pub.dev login
+# alone, and run again after a stop it resumes from what Entire, the mirror and pub.dev hold.
 [tasks.release]
-description = "Release a version: the preflight and the gate, the changelog, the pins, the tag, pub.dev in order, and the push"
+description = "Release a version: the checks, ci:local, the publish dry runs, the tag and its push, pub.dev in order, and the wait for the mirror"
 run = "bash scripts/release.sh"
+
+# version.sh and release.sh against stand-ins alone: a scratch clone with bare repositories as
+# Entire and the mirror, and fakes of depot, mise, pub and pub.dev's API. It reaches no network,
+# and runs on Linux as on macOS, so CI runs it.
+[tasks."test:release"]
+description = "The version and release scripts against a scratch clone, bare remotes and fakes of depot, mise, pub and pub.dev"
+run = "bash scripts/test-release.sh"
 
 # What pre-commit runs: the format check and the lints.
 [tasks."ci:quick"]
@@ -327,17 +358,19 @@ description = "What pre-commit runs: the format check and the lints"
 run = [{ task = "lint" }]
 
 # The gate, which CI runs on every push. It deletes what the builds left behind and checks the disk
-# has room, then the pure packages on the Dart SDK alone, the workspace on the Flutter SDK, the
-# plugins' Android sides on the JVM, the lints and the gates, the printed files, pub's own checks of
-# each package, the builds, the Android side everywhere and the iOS side on macOS, and the size the
-# SDK adds to the app's release build. The contract checkout is required.
+# has room, then the release scripts against their fakes, the pure packages on the Dart SDK alone,
+# the workspace on the Flutter SDK, the plugins' Android sides on the JVM, the lints and the gates,
+# the printed files, pub's own checks of each package, the builds, the Android side everywhere and
+# the iOS side on macOS, and the size the SDK adds to the app's release build. The contract
+# checkout is required. The device tests are ci:local's, which no CI runs.
 [tasks.ci]
-description = "The gate: clean, the disk check, the pure task, the workspace task, the plugins' JVM tests, every gate, the coverage, the publish dry runs, the builds and the size check"
+description = "The gate: clean, the disk check, the release scripts' test, the pure task, the workspace task, the plugins' JVM tests, every gate, the coverage, the publish dry runs, the builds and the size check"
 env = { MOUNTAYA_REQUIRE_SCHEMAS = "1" }
 run = [
   { task = "clean" },
   { task = "disk:check" },
   { task = "toolchain:check" },
+  { task = "test:release" },
   { task = "test:pure" },
   { task = "test:workspace" },
   { task = "test:plugins:android" },

@@ -821,10 +821,10 @@ API request MapLibre makes, the headers it falls back to while what the client r
 included (§8). The header's name and value, `clientIdentityHeader` and `clientIdentity`, are
 package-scoped like the map's reads above, and `<version>` is `packageVersion`, the packages' own
 version, never `schemaVersion`. The printer prints `packageVersion` from `mountaya_client`'s pubspec
-(§3), so `generate:check` holds the two to one another, and the release writes the version into the
-pubspecs and prints it again in the commit it tags (§10). The header is the client's, as
-`Accept-Language` is: no method takes it, `send` refuses a caller's header of its name, in any case,
-with `ConfigurationException`, and `events` takes no header of the caller's.
+(§3), so `generate:check` holds the two to one another, and `mise run version` writes the version
+into the pubspecs and prints it again in the commit the release tags (§10). The header is the
+client's, as `Accept-Language` is: no method takes it, `send` refuses a caller's header of its name,
+in any case, with `ConfigurationException`, and `events` takes no header of the caller's.
 
 **Language.** A client is configured with its language once, and no method takes one: it rides
 every request as `Accept-Language`, an operation that takes no credential included, and every event
@@ -3654,10 +3654,14 @@ the commit `siblings.lock` pins.
   moves independently of the packages' own version, which moves for reasons of its own.
 - **`packageVersion` is printed from `mountaya_client`'s pubspec**, the version every request names
   the SDK by in `X-Mountaya-Client` (§4), so `generate:check` fails where it differs from the
-  pubspec. The version moves in a commit of its own before the release: the five pubspecs and
-  every exact pin between them, and `packageVersion` printed again from them by `mise run
-  generate`. The release refuses a pubspec or a `packageVersion` that names another, and rewrites
-  neither, so the tag it makes names the version it publishes.
+  pubspec. The version moves in a commit of its own before the release, which `mise run version
+  <X.Y.Z>` (`scripts/version.sh`) writes and the person commits as "version: Release v<X.Y.Z>":
+  the five pubspecs and every exact pin between them, the version the plugins' podspecs and
+  Android builds state, `packageVersion` printed again from them by `tool/generate.dart`, and
+  `CHANGELOG.md`'s `[Unreleased]` notes under the version and its date. It edits files alone, and
+  run again it changes nothing. The release refuses a file that states another version, as
+  `scripts/version.sh --check` lists them, and rewrites none, so the tag it makes names the version
+  it publishes.
 - **A break in the API baseline needs a major.** Below 1.0 the contract's own rule applies: a minor
   carries what a major carries later, a contract minor may rename an operation, and nothing is
   deprecated before it is removed. From 1.0 a contract operation is retired through a deprecation
@@ -3731,30 +3735,42 @@ the commit `siblings.lock` pins.
   The example is a hand-written file like any other: `mise run lint:analyze` resolves it against the
   package's public libraries, and the format check and the language gate read it, so it writes to
   `stdout` where the README prints.
-- **The release is one command.** `mise run release <version>` runs `scripts/release.sh`, which
-  `--help` describes and `--dry-run` proves short of git and the upload. It refuses, before anything
-  is committed, every refusal told together with what to do: on a version that is already tagged
-  on Entire, or not newer than every tag and than what pub.dev holds for each package; on a
-  pubspec or a `packageVersion` that names another version; on a `main` that is dirty or differs
-  from Entire's; on an empty `[Unreleased]` with no section of the version's; on a sibling that is
-  not clean at the commit `siblings.lock` pins, which `sh .agents/siblings at-pins` names; on a
-  licence that differs from `sdk-typescript`'s; on a host that is not macOS, or no simulator and
-  no emulator booted; and on no pub.dev login, read offline from the credentials file `dart pub
-  login` writes, which the release never prints. It then runs the gate, `mise run disk:check` on
-  its own, since it passes under CI without looking, then `mise run ci` and `mise run test:device`
-  under `CI=true`, and `dart pub publish --dry-run` in each package with the root's changelog lent
-  to it, before anything is committed. Then comes the one confirmation, after which it moves
-  `[Unreleased]` to the version and its date in a commit holding that alone, unless the section is
-  there already, tags `v<version>`, lends the changelog to each package again, and publishes
-  `mountaya_client`, `mountaya_geo`, `mountaya_admin`, `mountaya_navigation_flutter` and
-  `mountaya_elements_flutter` in that order, the pure packages before the Flutter ones and each
-  after every package it pins, waiting until each version is listed before the next, since an exact
-  pin is installable only then. Every changelog copy is removed on any exit, a failure's included.
-  It pushes `main` to Entire last, then the tag, since Entire takes no atomic push, then waits, ten
-  minutes at most, until the mirror lists the tag; where it never does, it says the release is
-  done and names `mirror.yml`'s runs to read. A release that stopped part-way, its tag made here
-  at HEAD and on Entire not yet, is run again as it stands: it skips the packages pub.dev already
-  lists at the version, publishes the rest in order, and pushes.
+- **The release tags the commit CI passed, then publishes from the tag.** A release is three steps:
+  `mise run version <X.Y.Z>` writes the version into the files; the person commits them as
+  "version: Release v<X.Y.Z>" and pushes `main`, which runs CI; and, once CI finished green on that
+  commit, `mise run release <X.Y.Z>` runs `scripts/release.sh`, which `--help` describes and
+  `--check` proves without running, tagging, pushing or publishing anything; `--credentials` checks
+  the pub.dev login alone, which the workspace's release asks before it waits on CI. It makes no
+  commit and pushes no `main`, and it does not run the gate again: CI finished green on the exact
+  commit stands for it, and `mise run ci:local` runs what CI never does. It refuses, before
+  anything happens, every refusal told together with what to do: on a tree that is dirty, off
+  `main` or at another commit than Entire's `main`; on a commit CI did not finish green on, which
+  Depot is asked; on a version not past every `v*` tag here, on Entire and on the mirror, or
+  already tagged elsewhere; on a file that states another version or a `CHANGELOG.md` with no dated section of it; on a
+  sibling that is not clean at the commit `siblings.lock` pins, which `sh .agents/siblings
+  at-pins` names; on a licence that differs from `sdk-typescript`'s; on pub.dev holding a package
+  at a newer version, or at this one where no tag here names this commit; on no pub.dev login,
+  read offline from the credentials file `dart pub login` writes, which the release never prints
+  and offers to make where a terminal is attached; and, while `ci:local` has not passed on the
+  commit, on a host that is not macOS, or no simulator or no emulator booted. Then comes the one
+  confirmation, after which it runs `mise run disk:check` on its own, since it passes under CI
+  without looking, then `mise run ci:local` under `CI=true` (Xcode's version, the iOS build,
+  Trail's iOS size and the device tests), recorded under `.git/mountaya/release/` so a release run
+  again does not run it twice on one commit; then `dart pub publish --dry-run` in each package
+  with the root's changelog lent to it, so a package pub refuses stops the release before the tag;
+  then the annotated tag `v<version>`, its message the version's `CHANGELOG.md` section kept
+  verbatim, pushed alone to Entire; then `mountaya_client`, `mountaya_geo`, `mountaya_admin`,
+  `mountaya_navigation_flutter` and `mountaya_elements_flutter` published in that order, the pure
+  packages before the Flutter ones and each after every package it pins, waiting until each
+  version is listed before the next, since an exact pin is installable only then; then the wait,
+  ten minutes at most, until the mirror lists the tag and `mirror.yml` makes its GitHub Release.
+  pub.dev creates no more than four new packages for one account in a few minutes, so the release
+  pauses after every fourth package new to it, and a refusal for that reason stops it with the
+  word to run it again a few minutes later. Every changelog copy is removed on any exit, a
+  failure's included. Every step reads where it stands from Entire, the mirror and pub.dev, the
+  last asked at the one address it never caches, so a release that stopped anywhere is run again
+  as it stands: it keeps the tag made here or on Entire, skips the packages pub.dev lists at the
+  version, publishes the rest in order, and waits for the mirror.
 - **The gate is `mise run ci`**, which one rendered Depot job runs on every push, and
   `mise run ci:quick` is what pre-commit runs: the format check and the lints. `mise run ci` holds
   two tasks among its others. One resolves, analyses and runs the pure consumer, `consumer/pure`,
@@ -3773,8 +3789,12 @@ the commit `siblings.lock` pins.
   release and holds what the SDK adds to it to its baselines (§7). On macOS the gate also
   builds the plugins' iOS sides, through Swift Package Manager and through CocoaPods, since an app
   may have turned either off, and Trail's iOS release for the size gate; Depot's runner is Linux,
-  so CI holds the Android half and the release holds the whole. The device tests (§9) are a task of
-  their own outside `ci`, run where a contributor has a simulator or an emulator.
+  so CI holds the Android half. The device tests (§9) are a task of their own outside `ci`, run
+  where a contributor has a simulator or an emulator. What CI never runs is `mise run ci:local`:
+  the Xcode check, the iOS build, Trail's iOS size and the device tests, which the release runs on
+  macOS on the commit it tags, so CI and `ci:local` together hold the whole. `ci` also runs `mise
+  run test:release`, which holds `scripts/version.sh` and `scripts/release.sh` to their cases in a
+  scratch clone, with stand-ins for Entire, the mirror, Depot, mise, pub and pub.dev.
 - **One toolchain, pinned once.** `mise.toml` is the one place a tool's version is written. It pins
   the Flutter SDK and not a separate Dart SDK: the pure resolution runs the `dart` that Flutter
   carries, so both tasks compile the pure packages with one compiler by construction, where a second
