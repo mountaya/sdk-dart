@@ -1,8 +1,8 @@
 // GENERATED FILE. DO NOT EDIT.
 //
 // Printed by `dart run tool/generate.dart` from `sdk/model.json` of
-// mountaya/schemas, contract v0.9.0, model digest
-// f9ded6dd4ca71cb8f89c6974c42adec77509ee9a19e5afd01c31b6ea9dcc33ea.
+// mountaya/schemas, contract v0.10.0, model digest
+// d6360371707850f03fb8482e01b3f361117a4e4785406d48a35a5c39cc6ce1eb.
 // Every name is the contract's, verbatim, its casing included, but an
 // enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
 // a wrong shape is a defect in the contract's description, fixed there and
@@ -35,12 +35,12 @@ final class OrganizationSubscriptionSummary {
 
   /// The metered Data API subscription. It carries the Data API line, which
   /// bills the requests the organization makes, the MCP server's included, at
-  /// the end of each billing period, a month counted from the day the
-  /// subscription opened. A line's price says nothing a client should read a
-  /// product from: `organization_capabilities` on `getMyOrganizations` says
-  /// which products the organization holds. An organization that has never held
-  /// one, as before its first card opens it, gets no summary at all rather than
-  /// a summary without it. It is also where a Data API subscription Mountaya
+  /// the end of each billing period, the calendar month in UTC, from the 1st to
+  /// its last day. A line's price says nothing a client should read a product
+  /// from: `organization_capabilities` on `getMyOrganizations` says which
+  /// products the organization holds. An organization that has never held one,
+  /// as before its first card opens it, gets no summary at all rather than a
+  /// summary without it. It is also where a Data API subscription Mountaya
   /// arranged separately for the organization is reported, which no operation
   /// in this contract opens: only such a one is read on a trial, billed by
   /// invoice, or with a line on the `tiles` dimension.

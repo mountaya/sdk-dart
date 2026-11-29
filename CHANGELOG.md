@@ -17,6 +17,40 @@ holds them and publishes the five in that order.
 
 ## [Unreleased]
 
+Written against contract v0.10.0 of `mountaya/schemas` (registry version 21).
+
+- `mountaya_admin`: the usage report names the SDK behind each figure. `UsageDataPoint` and
+  `UsageTilePoint` carry `client_name`, a `UsageClientName` (`sdkTypescript`, `sdkSwift`,
+  `sdkKotlin`, `sdkDart` or `unknown`), and `client_version`, the version of that SDK its requests
+  named in `X-Mountaya-Client`, `"older"` for every version below the ten highest its series
+  recorded in the window, or no value when the requests named no version. Both are required
+  constructor parameters, so code that builds these points itself names them. They are reported as
+  the requests sent them and never change what counts, and a report carries a figure only on the
+  days a combination recorded usage.
+- `mountaya_admin`: the billing docs describe the calendar-month billing period. Every organization's
+  billing period is the calendar month in UTC, from the 1st to its last day, so a spent monthly
+  allowance renews on the 1st. The docs of `OrganizationSubscriptionSummary`,
+  `OrganizationBillingProvisionParams`, `BillingUnitKind`, `SubscriptionStatus` and the billing
+  invoices and payment-method calls now say so; no type, call or behaviour changes.
+- `mountaya_geo`: a date in French is set in French typography, as every Mountaya SDK writes it.
+  `formatDateTime` writes the first of a month beside a month written as a word as `1er` (`1er janv.
+  2027`, `vendredi 1er janvier 2027`), the zone's first, in every French region. A date in digits
+  keeps its number (`01/01/2027`, Belgian French's `1/01/27`). Every space inside a French date is a
+  no-break space, the join of a date and a time included, so it never breaks across two lines, and
+  the elements' readout card and time slider write their dates the same way. Every other language
+  reads as before.
+- `mountaya_admin`: `SubscriptionDiscount` carries `covers_through`, the last day of usage, in UTC,
+  a repeating discount covers, and `PromotionCodePreview` carries `duration_in_months` and
+  `covers_through`, what a code would cover were the subscription opened now. `covers_through` is a
+  required constructor parameter of `SubscriptionDiscount`, so code that builds one itself names it.
+  A repeating discount's `ends_at` is now the start of the day after `covers_through`.
+- `mountaya_admin`: `OrganizationSubscription` carries `ended_at` and `end_reason`, a
+  `SubscriptionEndReason` (`requested`, `payment-failed` or `payment-disputed`): when and why the
+  subscription ended, both null while it has not. A subscription whose payments still fail after
+  every retry now ends `payment-failed`, with a final invoice for the requests made since the last
+  one, and ends before its `current_period_end_at`. Both are required, so code that builds an
+  `OrganizationSubscription` itself names them.
+
 ## [0.1.0] - 2026-11-26
 
 The first release, written against contract v0.9.0 of `mountaya/schemas` (registry version 20).

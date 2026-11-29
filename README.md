@@ -4,7 +4,7 @@
 the guides, the quickstarts and [the API by capability](https://docs.mountaya.com/en/sdks/dart/reference/api/),
 each name beside its TypeScript twin.
 
-Mountaya's Dart SDK, for Flutter on Android and iOS, written against contract v0.9.0 of
+Mountaya's Dart SDK, for Flutter on Android and iOS, written against contract v0.10.0 of
 [`mountaya/schemas`](https://github.com/mountaya/schemas). It is
 five packages in one repository, published together at one version. Three are pure Dart, for
 Flutter on Android and iOS and for the Dart VM, where a server or a command-line tool takes them:
@@ -158,7 +158,7 @@ print(staging.baseUrls);
 await staging.close();
 ```
 
-`schemaVersion` is the contract tag a build speaks, `v0.9.0` for this one: every type and method was
+`schemaVersion` is the contract tag a build speaks, `v0.10.0` for this one: every type and method was
 printed from it, and it moves only when the packages are printed again from a later tag, apart from
 the packages' own version, which `X-Mountaya-Client` names. `modelDigest` names the exact files it
 was printed from, the contract's model and the elements' tables, as the contract's `modelDigest`,

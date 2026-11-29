@@ -1,8 +1,8 @@
 // GENERATED FILE. DO NOT EDIT.
 //
 // Printed by `dart run tool/generate.dart` from `sdk/model.json` of
-// mountaya/schemas, contract v0.9.0, model digest
-// f9ded6dd4ca71cb8f89c6974c42adec77509ee9a19e5afd01c31b6ea9dcc33ea.
+// mountaya/schemas, contract v0.10.0, model digest
+// d6360371707850f03fb8482e01b3f361117a4e4785406d48a35a5c39cc6ce1eb.
 // Every name is the contract's, verbatim, its casing included, but an
 // enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
 // a wrong shape is a defect in the contract's description, fixed there and
@@ -17,6 +17,7 @@ import 'package:mountaya_client/src/generated/wire.dart' as wire;
 import 'organization_subscription_item.dart';
 import 'subscription_collection_method.dart';
 import 'subscription_discount.dart';
+import 'subscription_end_reason.dart';
 import 'subscription_status.dart';
 
 /// One of an organization's subscriptions, as a client reads it: where it
@@ -33,6 +34,8 @@ final class OrganizationSubscription {
     required this.current_period_end_at,
     required this.cancel_at_period_end,
     required this.paused,
+    required this.ended_at,
+    required this.end_reason,
     this.discount,
   });
 
@@ -71,6 +74,20 @@ final class OrganizationSubscription {
   /// which is a different thing to ask the payer to fix.
   final core.bool paused;
 
+  /// When the subscription ended, null while it has not. One that ran to the
+  /// end of its period ended at `current_period_end_at`; one ended inside it,
+  /// as at the end of dunning, ended earlier, while `current_period_end_at`
+  /// keeps the end of the month its period would have run to. The last day it
+  /// bills is the UTC day of the instant before it.
+  final core.DateTime? ended_at;
+
+  /// Why the subscription ended, null while it has not, or when the payment
+  /// provider recorded no reason. An organization whose subscription ended
+  /// `payment-failed` still owes its unpaid invoices, the final one included,
+  /// and its first card or a reopen pays them before the Data API opens again:
+  /// `getOrganizationBillingInvoices` lists them.
+  final SubscriptionEndReason? end_reason;
+
   /// The discount on this subscription: on the Data API subscription, the one
   /// the promotion code given to `postOrganizationBillingProvision` put on it
   /// when the organization's first card opened it. Absent when it carries none.
@@ -104,6 +121,12 @@ final class OrganizationSubscription {
         wire.boolean,
       ),
       paused: wire.field(map, 'paused', wire.boolean),
+      ended_at: wire.fieldOrNull(map, 'ended_at', wire.dateTime),
+      end_reason: wire.fieldOrNull(
+        map,
+        'end_reason',
+        SubscriptionEndReason.fromJson,
+      ),
       discount: wire.fieldOrNull(
         map,
         'discount',
@@ -121,6 +144,8 @@ final class OrganizationSubscription {
     'current_period_end_at': wire.writeDateTime(current_period_end_at),
     'cancel_at_period_end': cancel_at_period_end,
     'paused': paused,
+    'ended_at': wire.orNull(ended_at, wire.writeDateTime),
+    'end_reason': end_reason,
     'discount': ?discount?.toJson(),
   };
 
@@ -135,6 +160,8 @@ final class OrganizationSubscription {
           other.current_period_end_at == current_period_end_at &&
           other.cancel_at_period_end == cancel_at_period_end &&
           other.paused == paused &&
+          other.ended_at == ended_at &&
+          other.end_reason == end_reason &&
           other.discount == discount);
 
   @core.override
@@ -146,6 +173,8 @@ final class OrganizationSubscription {
     current_period_end_at,
     cancel_at_period_end,
     paused,
+    ended_at,
+    end_reason,
     discount,
   ]);
 }

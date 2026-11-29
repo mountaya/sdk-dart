@@ -65,9 +65,9 @@ void main() {
         };
       case 'dateTime':
         // A case states the length of its date, of its time of day or of
-        // both by name, each one of the locale's own styles, and its zone
-        // where it names one; the fixture's constants give the instant and
-        // the zone every other case writes it in.
+        // both by name, each one of the locale's own styles, and its instant
+        // and its zone where it names them; the fixture's constants give the
+        // instant and the zone every other case writes.
         if (options.isNotEmpty) {
           fail(
             'a date and a time state their lengths as `dateLength` and '
@@ -103,7 +103,7 @@ void main() {
           'timeZone',
         );
         final instant = DateTime.parse(
-          _text(constants['referenceDate'], 'referenceDate'),
+          _text(input['instant'] ?? constants['referenceDate'], 'instant'),
         );
         text = formatDateTime(
           instant,

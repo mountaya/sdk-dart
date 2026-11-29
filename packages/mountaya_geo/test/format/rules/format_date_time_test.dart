@@ -148,7 +148,7 @@ void main() {
         'Europe/Paris',
         dateLength: DateLength.full,
       ),
-      'dimanche 15 mars 2026',
+      'dimanche 15 mars 2026',
     );
     expect(
       formatDateTime(
@@ -209,7 +209,8 @@ void main() {
       '13.03.2026, 20:00',
     );
     // French joins a short date with a space, and a medium one with a comma,
-    // whatever the time's length.
+    // whatever the time's length, each space a no-break one, as every space
+    // inside a French date is.
     expect(
       formatDateTime(
         evening,
@@ -218,7 +219,7 @@ void main() {
         dateLength: DateLength.short,
         timeLength: TimeLength.medium,
       ),
-      '14/03/2026 05:45:00',
+      '14/03/2026 05:45:00',
     );
     expect(
       formatDateTime(
@@ -228,7 +229,7 @@ void main() {
         dateLength: DateLength.medium,
         timeLength: TimeLength.medium,
       ),
-      '14 mars 2026, 05:45:00',
+      '14 mars 2026, 05:45:00',
     );
   });
 
@@ -242,7 +243,7 @@ void main() {
         dateLength: DateLength.long,
       ),
     );
-    expect(formatDateTime(instant, 'fr-FR', 'Europe/Paris'), '15 mars 2026');
+    expect(formatDateTime(instant, 'fr-FR', 'Europe/Paris'), '15 mars 2026');
   });
 
   test('a link the tz database keeps for an older name answers what its '
@@ -325,7 +326,7 @@ void main() {
   });
 
   test('an underscore parts subtags as a hyphen does', () {
-    expect(formatDateTime(instant, 'fr_FR', 'UTC'), '14 mars 2026');
+    expect(formatDateTime(instant, 'fr_FR', 'UTC'), '14 mars 2026');
   });
 
   // `sdk/SPEC.md` §7 puts a tag's own hour cycle outside the contract, and

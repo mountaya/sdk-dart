@@ -39,9 +39,9 @@ void main() {
   test('each length is French\'s own date style', () {
     expect(lengths('fr'), {
       DateLength.short: '14/03/2026',
-      DateLength.medium: '14 mars 2026',
-      DateLength.long: '14 mars 2026',
-      DateLength.full: 'samedi 14 mars 2026',
+      DateLength.medium: '14 mars 2026',
+      DateLength.long: '14 mars 2026',
+      DateLength.full: 'samedi 14 mars 2026',
     });
   });
 
@@ -85,19 +85,20 @@ void main() {
       'length, whatever the time\'s', () {
     String both(String tag, DateLength date, TimeLength time) =>
         localeDateText(instant, tag, dateLength: date, timeLength: time);
-    // French joins a short date with a space and every other with a comma.
+    // French joins a short date with a space and every other with a comma,
+    // each space a no-break one, as every space inside a French date is.
     expect(
       both('fr', DateLength.short, TimeLength.medium),
-      '14/03/2026 12:00:00',
+      '14/03/2026 12:00:00',
     );
-    expect(both('fr', DateLength.short, TimeLength.short), '14/03/2026 12:00');
+    expect(both('fr', DateLength.short, TimeLength.short), '14/03/2026 12:00');
     expect(
       both('fr', DateLength.medium, TimeLength.medium),
-      '14 mars 2026, 12:00:00',
+      '14 mars 2026, 12:00:00',
     );
     expect(
       both('fr', DateLength.medium, TimeLength.short),
-      '14 mars 2026, 12:00',
+      '14 mars 2026, 12:00',
     );
     expect(
       both('en-US', DateLength.medium, TimeLength.short),
@@ -109,9 +110,67 @@ void main() {
     );
   });
 
+  group('French typography', () {
+    // 09:26 on Friday 1 January 2027.
+    final first = DateTime.utc(2027, 1, 1, 9, 26);
+
+    test('writes the first of a month beside its month as `1er`, and every '
+        'space as a no-break one', () {
+      expect(
+        {
+          for (final length in DateLength.values)
+            length: localeDateText(first, 'fr', dateLength: length),
+        },
+        {
+          DateLength.short: '01/01/2027',
+          DateLength.medium: '1er janv. 2027',
+          DateLength.long: '1er janvier 2027',
+          DateLength.full: 'vendredi 1er janvier 2027',
+        },
+      );
+    });
+
+    test('writes the first and every other day through formatters of their '
+        'own', () {
+      final second = DateTime.utc(2027, 1, 2);
+      String long(DateTime at) =>
+          localeDateText(at, 'fr', dateLength: DateLength.long);
+      expect(long(first), '1er janvier 2027');
+      expect(long(second), '2 janvier 2027');
+      expect(long(first), '1er janvier 2027');
+    });
+
+    test('holds in every region French is written in', () {
+      expect(
+        localeDateText(first, 'fr-CA', dateLength: DateLength.medium),
+        '1er janv. 2027',
+      );
+      expect(
+        localeDateText(first, 'fr_CH', dateLength: DateLength.long),
+        '1er janvier 2027',
+      );
+      // A time of day alone takes no ordinal, and its spaces are no-break.
+      expect(
+        localeDateText(first, 'fr-CA', timeLength: TimeLength.short),
+        '09 h 26',
+      );
+    });
+
+    test('leaves every other language as its locale data writes it', () {
+      expect(
+        localeDateText(first, 'en-US', dateLength: DateLength.medium),
+        'Jan 1, 2027',
+      );
+      expect(
+        localeDateText(first, 'en-GB', dateLength: DateLength.long),
+        '1 January 2027',
+      );
+    });
+  });
+
   test('neither length named is the long date', () {
     expect(localeDateText(instant, 'en-US'), 'March 14, 2026');
-    expect(localeDateText(instant, 'fr'), '14 mars 2026');
+    expect(localeDateText(instant, 'fr'), '14 mars 2026');
   });
 
   // `geo.format.locale-services` writes every date in the Gregorian calendar,
@@ -277,21 +336,28 @@ void main() {
     test('writes the weekday, the day, the month, the hour and the minute in '
         'the locale\'s own order, words and hour cycle', () {
       expect(localeMomentText(moment, 'en-US'), 'Sat, Mar 14 9:26 AM');
-      expect(localeMomentText(moment, 'fr'), 'sam. 14 mars 09:26');
+      expect(localeMomentText(moment, 'fr'), 'sam. 14 mars 09:26');
       expect(localeMomentText(moment, 'de'), 'Sa., 14. März 09:26');
     });
 
     test('reads a locale spelt with an underscore as its tag, one with no '
         'data as its language, and one that is no tag as English', () {
-      expect(localeMomentText(moment, 'fr_CH'), 'sam. 14 mars 09:26');
+      expect(localeMomentText(moment, 'fr_CH'), 'sam. 14 mars 09:26');
       expect(localeMomentText(moment, 'de-LU'), 'Sa., 14. März 09:26');
       expect(localeMomentText(moment, ''), 'Sat, Mar 14 9:26 AM');
       expect(localeMomentText(moment, 'tlh'), 'Sat, Mar 14 9:26 AM');
     });
 
+    test('sets a French moment in French typography, the first of a month '
+        'as `1er`', () {
+      final first = DateTime.utc(2027, 1, 1, 9, 26);
+      expect(localeMomentText(first, 'fr'), 'ven. 1er janv. 09:26');
+      expect(localeMomentText(first, 'en-US'), 'Fri, Jan 1 9:26\u202fAM');
+    });
+
     test('writes the fields the time states, in no zone of its own', () {
       final local = DateTime(2026, 3, 14, 9, 26);
-      expect(localeMomentText(local, 'fr'), 'sam. 14 mars 09:26');
+      expect(localeMomentText(local, 'fr'), 'sam. 14 mars 09:26');
     });
   });
 }

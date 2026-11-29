@@ -1,8 +1,8 @@
 // GENERATED FILE. DO NOT EDIT.
 //
 // Printed by `dart run tool/generate.dart` from `sdk/model.json` of
-// mountaya/schemas, contract v0.9.0, model digest
-// f9ded6dd4ca71cb8f89c6974c42adec77509ee9a19e5afd01c31b6ea9dcc33ea.
+// mountaya/schemas, contract v0.10.0, model digest
+// d6360371707850f03fb8482e01b3f361117a4e4785406d48a35a5c39cc6ce1eb.
 // Every name is the contract's, verbatim, its casing included, but an
 // enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
 // a wrong shape is a defect in the contract's description, fixed there and
@@ -183,10 +183,13 @@ export 'src/generated/rest/subscription_collection_method.dart'
     show SubscriptionCollectionMethod;
 export 'src/generated/rest/subscription_discount.dart'
     show SubscriptionDiscount;
+export 'src/generated/rest/subscription_end_reason.dart'
+    show SubscriptionEndReason;
 export 'src/generated/rest/subscription_status.dart' show SubscriptionStatus;
 export 'src/generated/rest/tax_id.dart' show TaxId;
 export 'src/generated/rest/unknown_webhook_event_object.dart'
     show UnknownWebhookEventObject;
+export 'src/generated/rest/usage_client_name.dart' show UsageClientName;
 export 'src/generated/rest/usage_data_point.dart' show UsageDataPoint;
 export 'src/generated/rest/usage_data_resource_type.dart'
     show UsageDataResourceType;

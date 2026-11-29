@@ -1,8 +1,8 @@
 // GENERATED FILE. DO NOT EDIT.
 //
 // Printed by `dart run tool/generate.dart` from `sdk/model.json` of
-// mountaya/schemas, contract v0.9.0, model digest
-// f9ded6dd4ca71cb8f89c6974c42adec77509ee9a19e5afd01c31b6ea9dcc33ea.
+// mountaya/schemas, contract v0.10.0, model digest
+// d6360371707850f03fb8482e01b3f361117a4e4785406d48a35a5c39cc6ce1eb.
 // Every name is the contract's, verbatim, its casing included, but an
 // enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
 // a wrong shape is a defect in the contract's description, fixed there and
@@ -31,6 +31,8 @@ final class PromotionCodePreview {
     this.amount_off,
     this.currency,
     this.duration,
+    this.duration_in_months,
+    this.covers_through,
   });
 
   /// Whether the code can be applied by this organization. False for a code
@@ -68,6 +70,20 @@ final class PromotionCodePreview {
   /// rather than as an enum this contract would have to bump a tag to widen.
   final core.String? duration;
 
+  /// How many months a `repeating` code repeats for, as the payment provider
+  /// counts them from the moment the subscription opens. Present only when
+  /// `valid` is true and `duration` is `repeating`. `covers_through` says which
+  /// calendar months that covers.
+  final core.int? duration_in_months;
+
+  /// For a `repeating` code, the last day of usage, in UTC, it would cover if
+  /// the subscription it discounts opened now, as
+  /// `SubscriptionDiscount.covers_through` counts it: the part of the month the
+  /// subscription opens in and the full calendar months after it, so a client
+  /// can say what the code covers before the card is added. Present only when
+  /// `valid` is true and `duration` is `repeating`.
+  final core.String? covers_through;
+
   /// Reads a `PromotionCodePreview` from the JSON object the contract
   /// describes, ignoring every key it does not declare.
   static PromotionCodePreview fromJson(core.Object? json) {
@@ -79,6 +95,12 @@ final class PromotionCodePreview {
       amount_off: wire.fieldOrNull(map, 'amount_off', wire.integer),
       currency: wire.fieldOrNull(map, 'currency', wire.string),
       duration: wire.fieldOrNull(map, 'duration', wire.string),
+      duration_in_months: wire.fieldOrNull(
+        map,
+        'duration_in_months',
+        wire.integer,
+      ),
+      covers_through: wire.fieldOrNull(map, 'covers_through', wire.string),
     );
   }
 
@@ -90,6 +112,8 @@ final class PromotionCodePreview {
     'amount_off': ?amount_off,
     'currency': ?currency,
     'duration': ?duration,
+    'duration_in_months': ?duration_in_months,
+    'covers_through': ?covers_through,
   };
 
   @core.override
@@ -101,7 +125,9 @@ final class PromotionCodePreview {
           other.percent_off == percent_off &&
           other.amount_off == amount_off &&
           other.currency == currency &&
-          other.duration == duration);
+          other.duration == duration &&
+          other.duration_in_months == duration_in_months &&
+          other.covers_through == covers_through);
 
   @core.override
   core.int get hashCode => core.Object.hashAll([
@@ -111,5 +137,7 @@ final class PromotionCodePreview {
     amount_off,
     currency,
     duration,
+    duration_in_months,
+    covers_through,
   ]);
 }

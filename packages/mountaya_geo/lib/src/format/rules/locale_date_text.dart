@@ -7,7 +7,9 @@ import 'package:intl/intl.dart';
 import '../contracts/date_length.dart';
 import '../contracts/time_length.dart';
 import '../engines/formatter_cache.dart';
+import 'french_date_pattern.dart';
 import 'language_tag.dart';
+import 'primary_language.dart';
 
 /// Whether the date symbols `package:intl` carries have been installed.
 bool _dateSymbolsInstalled = false;
@@ -41,6 +43,13 @@ void _installDateSymbols() {
 /// a space, and a medium one with a comma. The locale is always the one named,
 /// never `Intl.defaultLocale`; a tag `package:intl` holds no data for reads as
 /// its language, then as English.
+///
+/// A date in French, whatever the tag's region, is set in French typography
+/// (`frenchDatePattern`): the first of a month beside its month is `1er` and
+/// every space a no-break one, `1er janv. 2027` at `DateLength.medium`.
+/// This is the one home of every date Geo writes for a reader, and a French
+/// pattern is cached once for the first of a month and once for every other
+/// day, so a write builds nothing.
 String localeDateText(
   DateTime instant,
   String languageTag, {
@@ -49,22 +58,48 @@ String localeDateText(
 }) {
   _installDateSymbols();
   final date = timeLength == null ? dateLength ?? DateLength.long : dateLength;
+  final wallTime = instant.toUtc();
+  final french = _writesFrench(languageTag);
+  final first = french && wallTime.day == 1;
   final format = FormatterCache.shared.read<DateFormat>(
-    'dateTime|$languageTag|${date?.name}|${timeLength?.name}',
+    'dateTime|$languageTag|${date?.name}|${timeLength?.name}|${_variant(french, first)}',
     () {
-      final locale =
-          Intl.verifiedLocale(
-            languageTag,
-            DateFormat.localeExists,
-            onFailure: (_) => fallbackLanguage,
-          ) ??
-          fallbackLanguage;
-      final symbols = DateFormat(null, locale).dateSymbols;
-      return DateFormat(localePattern(symbols, date, timeLength), locale);
+      final locale = _verified(languageTag);
+      final pattern = localePattern(
+        DateFormat(null, locale).dateSymbols,
+        date,
+        timeLength,
+      );
+      return DateFormat(
+        french ? frenchDatePattern(pattern, firstOfMonth: first) : pattern,
+        locale,
+      );
     },
   );
-  return format.format(instant.toUtc());
+  return format.format(wallTime);
 }
+
+/// Whether [languageTag] writes French, whatever its region.
+bool _writesFrench(String languageTag) => primaryLanguage(languageTag) == 'fr';
+
+/// The part of a cached formatter's key that tells a French pattern for the
+/// first of a month from the one for every other day, and both from a pattern
+/// in any other language.
+String _variant(bool french, bool first) => switch ((french, first)) {
+  (false, _) => 'plain',
+  (true, false) => 'french',
+  (true, true) => 'french-first',
+};
+
+/// The locale `package:intl` holds data for that [languageTag] reads as: the
+/// tag, then its language, then English.
+String _verified(String languageTag) =>
+    Intl.verifiedLocale(
+      languageTag,
+      DateFormat.localeExists,
+      onFailure: (_) => fallbackLanguage,
+    ) ??
+    fallbackLanguage;
 
 /// The pattern [symbols] state for a date at [date], a time of day at [time],
 /// or both: the date's style, the time's, or the locale's join for a date of
@@ -94,7 +129,9 @@ final RegExp _placeholder = RegExp(r'\{([01])\}');
 /// `package:intl` for a reader of [locale]: the weekday, the day and the month
 /// abbreviated where the language abbreviates them, then the hour and the
 /// minute in the hour cycle the locale keeps, `Sat, Mar 14 9:26 AM` in
-/// American English and `sam. 14 mars 09:26` in French.
+/// American English and `sam. 14 mars 09:26` in French, set in French
+/// typography as [localeDateText] sets a French date, so the first of a month
+/// is `sam. 1er mars 09:26` with every space a no-break one.
 ///
 /// It is what a time slider's thumb reads its instant as, in the device's
 /// time zone, which the caller places the instant in first, since a rule of
@@ -106,16 +143,22 @@ final RegExp _placeholder = RegExp(r'\{([01])\}');
 String localeMomentText(DateTime wallTime, String locale) {
   _installDateSymbols();
   final tag = languageTag(locale);
-  final format = FormatterCache.shared.read<DateFormat>('moment|$tag', () {
-    final verified =
-        Intl.verifiedLocale(
-          tag,
-          DateFormat.localeExists,
-          onFailure: (_) => fallbackLanguage,
-        ) ??
-        fallbackLanguage;
-    return DateFormat.MMMEd(verified).add_jm();
-  });
+  final french = _writesFrench(tag);
+  final first = french && wallTime.day == 1;
+  final format = FormatterCache.shared.read<DateFormat>(
+    'moment|$tag|${_variant(french, first)}',
+    () {
+      final verified = _verified(tag);
+      final moment = DateFormat.MMMEd(verified).add_jm();
+      return switch (moment.pattern) {
+        final String pattern when french => DateFormat(
+          frenchDatePattern(pattern, firstOfMonth: first),
+          verified,
+        ),
+        _ => moment,
+      };
+    },
+  );
   return format.format(wallTime);
 }
 

@@ -687,12 +687,14 @@ library package:mountaya_admin/admin_schema.dart
     method bool ==(Object other)
     static method OrganizationSettingsPatchParams fromJson(Object? json)
   final class OrganizationSubscription
-    constructor OrganizationSubscription({required SubscriptionStatus status, required SubscriptionCollectionMethod collection_method, required String currency, required List<OrganizationSubscriptionItem> items, required DateTime current_period_end_at, required bool cancel_at_period_end, required bool paused, SubscriptionDiscount? discount})
+    constructor OrganizationSubscription({required SubscriptionStatus status, required SubscriptionCollectionMethod collection_method, required String currency, required List<OrganizationSubscriptionItem> items, required DateTime current_period_end_at, required bool cancel_at_period_end, required bool paused, required DateTime? ended_at, required SubscriptionEndReason? end_reason, SubscriptionDiscount? discount})
     field DateTime current_period_end_at
+    field DateTime? ended_at
     field List<OrganizationSubscriptionItem> items
     field String currency
     field SubscriptionCollectionMethod collection_method
     field SubscriptionDiscount? discount
+    field SubscriptionEndReason? end_reason
     field SubscriptionStatus status
     field bool cancel_at_period_end
     field bool paused
@@ -803,13 +805,15 @@ library package:mountaya_admin/admin_schema.dart
     method bool ==(Object other)
     static method PreferencesUpdateParams fromJson(Object? json)
   final class PromotionCodePreview
-    constructor PromotionCodePreview({required bool valid, String? label, double? percent_off, int? amount_off, String? currency, String? duration})
+    constructor PromotionCodePreview({required bool valid, String? label, double? percent_off, int? amount_off, String? currency, String? duration, int? duration_in_months, String? covers_through})
+    field String? covers_through
     field String? currency
     field String? duration
     field String? label
     field bool valid
     field double? percent_off
     field int? amount_off
+    field int? duration_in_months
     getter int get hashCode
     method Map<String, Object?> toJson()
     method bool ==(Object other)
@@ -928,10 +932,11 @@ library package:mountaya_admin/admin_schema.dart
     static field SubscriptionCollectionMethod sendInvoice
     static method SubscriptionCollectionMethod fromJson(Object? json)
   final class SubscriptionDiscount
-    constructor SubscriptionDiscount({required String duration, required DateTime? ends_at, required String label, double? percent_off, int? amount_off, String? currency})
+    constructor SubscriptionDiscount({required String duration, required DateTime? ends_at, required String? covers_through, required String label, double? percent_off, int? amount_off, String? currency})
     field DateTime? ends_at
     field String duration
     field String label
+    field String? covers_through
     field String? currency
     field double? percent_off
     field int? amount_off
@@ -939,6 +944,13 @@ library package:mountaya_admin/admin_schema.dart
     method Map<String, Object?> toJson()
     method bool ==(Object other)
     static method SubscriptionDiscount fromJson(Object? json)
+  extension type SubscriptionEndReason(String value) implements String
+    constructor SubscriptionEndReason(String value)
+    field String value
+    static field SubscriptionEndReason paymentDisputed
+    static field SubscriptionEndReason paymentFailed
+    static field SubscriptionEndReason requested
+    static method SubscriptionEndReason fromJson(Object? json)
   extension type SubscriptionStatus(String value) implements String
     constructor SubscriptionStatus(String value)
     field String value
@@ -965,9 +977,20 @@ library package:mountaya_admin/admin_schema.dart
     getter int get hashCode
     method Map<String, Object?> toJson()
     method bool ==(Object other)
+  extension type UsageClientName(String value) implements String
+    constructor UsageClientName(String value)
+    field String value
+    static field UsageClientName sdkDart
+    static field UsageClientName sdkKotlin
+    static field UsageClientName sdkSwift
+    static field UsageClientName sdkTypescript
+    static field UsageClientName unknown
+    static method UsageClientName fromJson(Object? json)
   final class UsageDataPoint
-    constructor UsageDataPoint({required String date, required UsageDataResourceType resource_type, required UsageDataSurface surface, required UsageMetric metric, required UsageStatusClass status_class, required int value})
+    constructor UsageDataPoint({required String date, required UsageDataResourceType resource_type, required UsageDataSurface surface, required UsageClientName client_name, required String? client_version, required UsageMetric metric, required UsageStatusClass status_class, required int value})
     field String date
+    field String? client_version
+    field UsageClientName client_name
     field UsageDataResourceType resource_type
     field UsageDataSurface surface
     field UsageMetric metric
@@ -1024,8 +1047,10 @@ library package:mountaya_admin/admin_schema.dart
     static field UsageStatusClass class5xx
     static method UsageStatusClass fromJson(Object? json)
   final class UsageTilePoint
-    constructor UsageTilePoint({required String date, required UsageTileResourceType resource_type, required UsageTileSurface surface, required UsageStatusClass status_class, required int requests})
+    constructor UsageTilePoint({required String date, required UsageTileResourceType resource_type, required UsageTileSurface surface, required UsageClientName client_name, required String? client_version, required UsageStatusClass status_class, required int requests})
     field String date
+    field String? client_version
+    field UsageClientName client_name
     field UsageStatusClass status_class
     field UsageTileResourceType resource_type
     field UsageTileSurface surface

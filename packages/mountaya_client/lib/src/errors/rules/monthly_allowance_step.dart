@@ -40,7 +40,7 @@ String monthlyAllowanceStep(Duration? retryAfter, DateTime? answeredAt) {
       "is set in the organization's agreement with Mountaya (https://mountaya.com/en/contact/).";
 }
 
-/// [instant] in UTC to the second, `2026-11-26T00:00:00Z`, its fraction dropped.
+/// [instant] in UTC to the second, `2026-12-01T00:00:00Z`, its fraction dropped.
 String _toTheSecond(DateTime instant) {
   final utc = instant.toUtc();
   String two(int value) => value.toString().padLeft(2, '0');

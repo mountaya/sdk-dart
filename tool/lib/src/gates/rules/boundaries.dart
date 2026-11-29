@@ -10,6 +10,7 @@ import '../../workspace/rules/source_files.dart';
 import '../../coverage/rules/coverage.dart';
 import '../contracts/gate_report.dart';
 import 'dart_source.dart';
+import 'dates.dart';
 import 'published_names.dart';
 import 'runner_exemptions.dart';
 
@@ -344,7 +345,8 @@ bool _inSeams(String file) => p.split(file).contains('seams');
 /// Applies the boundary table of SPEC.md section 7 to every published package of [workspace]:
 /// the imports and names each package's libraries refuse, the dependencies its pubspec refuses,
 /// the environment read outside `seams/`, `dart:ffi` anywhere, the negative gate, the native
-/// sides, and a Flutter package's rule that names no Flutter or `maplibre_gl` type.
+/// sides, a Flutter package's rule that names no Flutter or `maplibre_gl` type, and a date
+/// written for a reader outside its one home, in a package, an example or a consumer.
 GateReport checkBoundaries(Workspace workspace, BoundaryContext context) {
   final findings = <Finding>[];
   final notes = <String>[];
@@ -416,6 +418,10 @@ GateReport checkBoundaries(Workspace workspace, BoundaryContext context) {
   }
 
   findings.addAll(_ffiFindings(workspace));
+  findings.addAll(dateFindings(workspace));
+  for (final MapEntry(key: path, value: sentence) in dateHomes.entries) {
+    notes.add('the home of every date, $path: $sentence');
+  }
   findings.addAll(_runnerImports(workspace, context, notes));
   findings.addAll(_rulesWithoutRendererTypes(workspace, context, notes));
 
@@ -434,8 +440,8 @@ GateReport checkBoundaries(Workspace workspace, BoundaryContext context) {
   return GateReport(
     gate: 'lint:boundaries',
     checked:
-        '$files library files of ${workspace.packages.length} packages, their pubspecs, and the '
-        'plugins\' native sides',
+        '$files library files of ${workspace.packages.length} packages, their pubspecs, the '
+        'plugins\' native sides, and the dates the examples and the consumers write',
     findings: findings,
     notes: notes,
   );

@@ -2,7 +2,7 @@
 //
 // Printed by `mise run generate` from `sdk/elements/tokens.json` of
 // mountaya/schemas, model digest
-// f9ded6dd4ca71cb8f89c6974c42adec77509ee9a19e5afd01c31b6ea9dcc33ea.
+// d6360371707850f03fb8482e01b3f361117a4e4785406d48a35a5c39cc6ce1eb.
 // A value that is wrong here is a defect in the contract's table, fixed
 // there and printed again, and the next print overwrites any edit
 // (SPEC.md section 3).

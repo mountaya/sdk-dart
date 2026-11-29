@@ -199,15 +199,56 @@ void main() {
     });
 
     test('a package version that is no MAJOR.MINOR.PATCH', () {
-      expect(
-        () => printClient(
-          Model.read(miniature()),
-          packageVersion: 'latest',
-          modelDigest: goldenDigest,
-        ),
-        refusal('no package version'),
-      );
+      for (final version in const [
+        '0.2.0-SNAPSHOT',
+        '1.2.0-rc.1',
+        '1.2.0+build.7',
+        'v0.2.0',
+        '01.2.0',
+        '1.02.0',
+        '1.2',
+        '1.2.0.0',
+        '1000000000.0.0',
+        '1.2.0\n',
+        '',
+        'latest',
+      ]) {
+        expect(
+          () => printClient(
+            Model.read(miniature()),
+            packageVersion: version,
+            modelDigest: goldenDigest,
+          ),
+          refusal('no package version'),
+          reason: version,
+        );
+      }
     });
+
+    test(
+      'a package version in the form the API reads is printed as written',
+      () {
+        for (final version in const [
+          '0.0.0',
+          '0.2.0',
+          '1.10.0',
+          '999999999.999999999.999999999',
+        ]) {
+          final printed = printClient(
+            Model.read(miniature()),
+            packageVersion: version,
+            modelDigest: goldenDigest,
+          );
+          expect(
+            printed.values.any(
+              (text) => text.contains("packageVersion = '$version';"),
+            ),
+            isTrue,
+            reason: version,
+          );
+        }
+      },
+    );
 
     test('a component name Dart cannot spell', () {
       final model = miniature();

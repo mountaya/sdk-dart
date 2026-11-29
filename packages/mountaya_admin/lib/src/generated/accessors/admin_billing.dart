@@ -1,8 +1,8 @@
 // GENERATED FILE. DO NOT EDIT.
 //
 // Printed by `dart run tool/generate.dart` from `sdk/model.json` of
-// mountaya/schemas, contract v0.9.0, model digest
-// f9ded6dd4ca71cb8f89c6974c42adec77509ee9a19e5afd01c31b6ea9dcc33ea.
+// mountaya/schemas, contract v0.10.0, model digest
+// d6360371707850f03fb8482e01b3f361117a4e4785406d48a35a5c39cc6ce1eb.
 // Every name is the contract's, verbatim, its casing included, but an
 // enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
 // a wrong shape is a defect in the contract's description, fixed there and
@@ -674,10 +674,10 @@ final class AdminBilling {
   ///   first. One that does not answers 404.
   /// - For a self-serve organization, the history is empty until its first card
   ///   opens its Data API subscription. From then it grows by one invoice for
-  ///   each billing period the subscription is in force, a period running from
-  ///   the day of the month it opened to the same day of the next, each billing
-  ///   the Data API requests of the period that has just closed, and by the
-  ///   closing invoice of a subscription that ends. It never shrinks.
+  ///   each billing period the subscription is in force, the calendar month in
+  ///   UTC, each dated the 1st and billing the Data API requests of the month
+  ///   that has just closed, and by the closing invoice of a subscription that
+  ///   ends. It never shrinks.
   /// - For an organization billed by its agreement with Mountaya, or awaiting
   ///   one, the history holds the invoices issued to it and never a draft, so
   ///   `status=draft` lists none for it. Its invoices carry no
@@ -1070,11 +1070,11 @@ final class AdminBilling {
   ///   then the organization holds `data`, which a key carrying `data` or `mcp`
   ///   needs. It is metered: nothing is charged as it opens, and the requests
   ///   the organization made are invoiced with tax at the end of each billing
-  ///   period, a month counted from the day it opened. The promotion code
-  ///   recorded by `postOrganizationBillingProvision` is applied to the
-  ///   organization's first subscription and to no later one. Where a
-  ///   subscription has not ended, none is opened, and its outstanding invoices
-  ///   are what the card is charged.
+  ///   period, the calendar month in UTC. The promotion code recorded by
+  ///   `postOrganizationBillingProvision` is applied to the organization's
+  ///   first subscription and to no later one. Where a subscription has not
+  ///   ended, none is opened, and its outstanding invoices are what the card is
+  ///   charged.
   /// - Map Studio, Map Publishing, the Tile API, Embedded Studio and White
   ///   label are granted by the organization's agreement with Mountaya. No card
   ///   opens any of them, and saving one changes none of them.
@@ -1118,11 +1118,12 @@ final class AdminBilling {
   ///   invoice whose payment is still processing. What that organization owes
   ///   is settled on it, and this is called again once it is.
   /// - The subscription is opened on the card being saved. Nothing is charged
-  ///   as it opens, unless the organization already owes an amount outside any
-  ///   subscription, which its first invoice collects on that card at once.
-  ///   When the card is refused as the subscription opens, the answer is a 400
-  ///   naming `setup_intent_id`: nothing is opened, and the card is saved but
-  ///   is not made the default. Another card opens the subscription.
+  ///   as it opens: an amount the organization already owes outside any
+  ///   subscription waits for the subscription's first monthly invoice, which
+  ///   that card pays. When the card is refused as the subscription opens, the
+  ///   answer is a 400 naming `setup_intent_id`: nothing is opened, and the
+  ///   card is saved but is not made the default. Another card opens the
+  ///   subscription.
   /// - Confirming the setup intent in the browser is enough on its own: once
   ///   the payment provider reports it succeeded, the same steps run shortly
   ///   after, whether or not this operation is called, the Data API

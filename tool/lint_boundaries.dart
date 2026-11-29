@@ -14,8 +14,9 @@ Scans every published package against the boundary table of SPEC.md section 7: w
 package's libraries import and name, the dependencies its pubspec declares, the environment
 read outside seams/, dart:ffi anywhere, the negative gate (no capability id outside the map
 layer in a Flutter package), the plugins' native sides, and a Flutter package's rule that
-names no Flutter or maplibre_gl type. The capability ids and the fixtures' constants are
-read from the schemas checkout; MOUNTAYA_REQUIRE_SCHEMAS refuses its absence.
+names no Flutter or maplibre_gl type, and a date written for a reader anywhere but its one
+home, in a package, an example or a consumer. The capability ids and the fixtures'
+constants are read from the schemas checkout; MOUNTAYA_REQUIRE_SCHEMAS refuses its absence.
 
   dart run tool/lint_boundaries.dart''';
 

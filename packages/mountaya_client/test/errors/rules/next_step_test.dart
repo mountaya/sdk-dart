@@ -62,9 +62,9 @@ void main() {
         rateLimit: const RateLimitState([
           RateLimitPolicy(name: 'month', quota: 100, remaining: 0),
         ]),
-        answeredAt: DateTime.utc(2026, 11, 25, 23, 0, 0, 400),
+        answeredAt: DateTime.utc(2026, 11, 30, 23, 0, 0, 400),
       ),
-      contains('begins in 3600 seconds (at 2026-11-26T00:00:00Z), so'),
+      contains('begins in 3600 seconds (at 2026-12-01T00:00:00Z), so'),
     );
   });
 }

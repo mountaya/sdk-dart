@@ -130,7 +130,7 @@ description = "Every ignore comment outside the printed files, each with its sen
 run = "dart run tool/lint_suppressions.dart"
 
 [tasks."lint:boundaries"]
-description = "The boundary table of SPEC.md section 7: imports, names, dependencies, the environment, dart:ffi, the negative gate and the native sides"
+description = "The boundary table of SPEC.md section 7: imports, names, dependencies, the environment, dart:ffi, the negative gate, the native sides and the one home of every date"
 run = "dart run tool/lint_boundaries.dart"
 
 # Reads the hot paths the contract's sdk/hot-paths.yaml lists for dart, from the schemas checkout.

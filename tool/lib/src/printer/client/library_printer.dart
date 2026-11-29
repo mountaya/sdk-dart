@@ -53,12 +53,21 @@ String _inLib(Unit unit, String path) {
   return path.substring(prefix.length);
 }
 
+/// The form the API reads a version in (`transport.client-header`): `MAJOR.MINOR.PATCH`, each
+/// part one to nine ASCII digits with no leading zero but a lone `0`. A version in any other
+/// form, a prerelease's or a build's suffix among them, would read as this SDK with no version.
+final RegExp _releaseVersion = RegExp(
+  r'^(0|[1-9][0-9]{0,8})\.(0|[1-9][0-9]{0,8})\.(0|[1-9][0-9]{0,8})$',
+);
+
 /// Prints `packageVersion`, the packages' own version, read from `mountaya_client`'s pubspec:
 /// the version every request names the SDK by in `X-Mountaya-Client`, never the contract's tag.
+/// A version the API does not read is refused, so the printer never prints one.
 void printPackageVersion(PrintedFiles files, String version) {
-  if (!RegExp(r'^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.+-]+)?$').hasMatch(version)) {
+  if (!_releaseVersion.hasMatch(version)) {
     throw PrinterError(
-      '`$version` is no package version: one is MAJOR.MINOR.PATCH',
+      '`$version` is no package version: one is MAJOR.MINOR.PATCH, each part one to nine '
+      'digits with no leading zero, the only form the API reads',
     );
   }
   final file = files.open(

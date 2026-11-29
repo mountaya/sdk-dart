@@ -44,6 +44,15 @@ const Set<String> _universalZones = {
 /// writes the long date. A time of day names no zone, and has no long or full
 /// length, since those styles name the zone.
 ///
+/// A date in French, whatever the tag's region, is set in French typography,
+/// which `package:intl` leaves undone: the first of a month beside its month
+/// is `1er`, `1er janvier 2027` at `DateLength.long` and `vendredi 1er janvier
+/// 2027` at `DateLength.full`, never in a date that writes its day in two
+/// digits, `01/01/2027`, and every space is a no-break one, so a date never
+/// breaks across two lines. The first is the first of [timeZone]. Every other
+/// language reads as `package:intl` writes it, `Jan 1, 2027` in American
+/// English.
+///
 /// The zone and the locale are arguments, never ambient defaults. The instant
 /// is placed in the zone at the offset the zone keeps at that instant, a change
 /// of offset included, and the zone places the date and the time alike: 22:30

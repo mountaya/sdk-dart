@@ -12,8 +12,8 @@ deliberately. Read it before anything else here, and change it before the code w
 disagree.
 
 **The bar is the native SDKs' first release, and it is met.** The contract is the `schemas` checkout:
-v0.9.0, `sdk/registry.yaml` at version 20 with 262 capabilities. Like
-`sdk-swift` and `sdk-kotlin`, this SDK passes 226 of them and scopes 36, the 35 `studio.*` entries and
+v0.10.0, `sdk/registry.yaml` at version 21 with 263 capabilities. Like
+`sdk-swift` and `sdk-kotlin`, this SDK passes 227 of them and scopes 36, the 35 `studio.*` entries and
 `transport.browser.secret-key`, with none failing. No failure is expected: a runner that fails is a
 defect here or in the contract, and is never left failing.
 

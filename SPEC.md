@@ -17,11 +17,11 @@ ships the five together at 0.1.0 (§10).
 ## 1. Scope
 
 **Contract.** This document is written against the contract as the `schemas` checkout holds it:
-`VERSION` v0.9.0, `sdk/registry.yaml` at
-version 20 with 262 capabilities, and `sdk/model.json` at `modelVersion` 2, which states the unit of
+`VERSION` v0.10.0, `sdk/registry.yaml` at
+version 21 with 263 capabilities, and `sdk/model.json` at `modelVersion` 2, which states the unit of
 every operation, component and webhook event of the two OpenAPI surfaces. That is the state
 `sdk-swift` and `sdk-kotlin` report against, and `siblings.lock` pins its commit once it is
-pushed. The parity this SDK owes is theirs: 226 capabilities `pass` and 36 `scoped`, the 35
+pushed. The parity this SDK owes is theirs: 227 capabilities `pass` and 36 `scoped`, the 35
 `studio.*` entries and `transport.browser.secret-key`, with none failing.
 
 **Contract tag.** One tag of `mountaya/schemas`, carried by the generated `schemaVersion`
@@ -224,7 +224,7 @@ enough on its own:
 
 ### What waits on the contract
 
-Nothing a consumer observes waits on `mountaya/schemas` at registry 20: what the contract leaves
+Nothing a consumer observes waits on `mountaya/schemas` at registry 21: what the contract leaves
 open, the fixture and runner hygiene that changes no answer, is listed for every SDK in
 [`CONTRACT-GAPS.md` in `sdk-swift`](../sdk-swift/CONTRACT-GAPS.md), with this SDK's answer in each
 row, and this SDK keeps no copy of it, since two copies would disagree.
@@ -2155,6 +2155,21 @@ names.
   wrote and both native SDKs write. An hour cycle a tag names of its own, `-u-hc-`, is outside the
   contract, and `package:intl` does not read it: `en-US-u-hc-h23` writes English's 12-hour clock,
   as `java.text` does, where Foundation writes a 24-hour one.
+- **A date in French is set in French typography, in one home.** `package:intl` writes `1 janv.
+  2027`, and French writes `1er janv. 2027`, its spaces no-break ones so the date never breaks
+  across two lines (`geo.format.locale-services`). Geo applies the rule to the pattern it formats
+  with, never to the text it writes, for every tag whose language is `fr`: every space of the
+  pattern's literal text, a thin and a narrow no-break space among them, is a no-break space, the
+  join of a date and a time included, and where the instant falls on the first of its month in its
+  zone, a day written as the one field `d` beside a month is the quoted `'1er'`, so a day in two
+  digits, `01/01/2027`, holds no ordinal (`frenchDatePattern`). Every field is still the locale's
+  own. `localeDateText` is the one home of every date Geo writes for a reader, `formatDateTime`,
+  the readout card's window and the time slider's moment among them, and it caches a French
+  pattern once for the first of a month and once for every other day, so a write builds nothing.
+  `lint:boundaries` holds it the only one: a package's library, and an example's or a consumer's
+  library or executable, that names `DateFormat` or calls one of Flutter's localizations' date
+  writers is refused, the home alone excused with its sentence, and a test builds the date it
+  expects as it likes. Every other language reads as `package:intl` writes it.
 - **A unit is written from one table.** `package:intl` has no unit formatter, so Geo holds the
   contract's table value for value, `geo.profile.unit-formatting`'s `unitPatterns` and
   `minimumGroupingDigits`: CLDR 48's patterns for the seven languages Geo's locales are keyed by,

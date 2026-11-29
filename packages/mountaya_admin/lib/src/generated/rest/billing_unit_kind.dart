@@ -1,8 +1,8 @@
 // GENERATED FILE. DO NOT EDIT.
 //
 // Printed by `dart run tool/generate.dart` from `sdk/model.json` of
-// mountaya/schemas, contract v0.9.0, model digest
-// f9ded6dd4ca71cb8f89c6974c42adec77509ee9a19e5afd01c31b6ea9dcc33ea.
+// mountaya/schemas, contract v0.10.0, model digest
+// d6360371707850f03fb8482e01b3f361117a4e4785406d48a35a5c39cc6ce1eb.
 // Every name is the contract's, verbatim, its casing included, but an
 // enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
 // a wrong shape is a defect in the contract's description, fixed there and
@@ -23,9 +23,8 @@ import 'package:mountaya_client/src/generated/wire.dart' as wire;
 /// values.
 extension type const BillingUnitKind(core.String value) implements core.String {
   /// Billed per request, metered and invoiced in arrears at the end of each
-  /// billing period, which runs from the day of the month the subscription
-  /// opened to the same day of the next month rather than over a calendar
-  /// month. The Data API is counted this way.
+  /// billing period, the calendar month in UTC from the 1st to its last day.
+  /// The Data API is counted this way.
   static const BillingUnitKind perRequest = BillingUnitKind('per-request');
 
   /// Reads a `BillingUnitKind` from its wire value, which may be one this build
