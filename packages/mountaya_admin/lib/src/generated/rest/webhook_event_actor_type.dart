@@ -2,7 +2,7 @@
 //
 // Printed by `dart run tool/generate.dart` from `sdk/model.json` of
 // mountaya/schemas, contract v0.10.0, model digest
-// d6360371707850f03fb8482e01b3f361117a4e4785406d48a35a5c39cc6ce1eb.
+// 744f3d240ba3e214356b9940d4f1f2adb529efc333273dbdb36819f1f469eb40.
 // Every name is the contract's, verbatim, its casing included, but an
 // enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
 // a wrong shape is a defect in the contract's description, fixed there and
@@ -23,8 +23,9 @@ import 'package:mountaya_client/src/generated/wire.dart' as wire;
 extension type const WebhookEventActorType(core.String value)
     implements core.String {
   /// A person, named by `actor.user_id`: the user a session token names, or a
-  /// person signed in to Mountaya's web application. The person declining an
-  /// invitation is named by no `actor.user_id`.
+  /// person signed in to Mountaya's web application, Mountaya's support
+  /// included when it acts as that person, at their request. The person
+  /// declining an invitation is named by no `actor.user_id`.
   static const WebhookEventActorType user = WebhookEventActorType('user');
 
   /// A request made under a publishable key with no user behind it, named by

@@ -2,7 +2,7 @@
 //
 // Printed by `dart run tool/generate.dart` from `sdk/model.json` of
 // mountaya/schemas, contract v0.10.0, model digest
-// d6360371707850f03fb8482e01b3f361117a4e4785406d48a35a5c39cc6ce1eb.
+// 744f3d240ba3e214356b9940d4f1f2adb529efc333273dbdb36819f1f469eb40.
 // Every name is the contract's, verbatim, its casing included, but an
 // enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
 // a wrong shape is a defect in the contract's description, fixed there and
@@ -22,4 +22,4 @@ const core.String schemaVersion = 'v0.10.0';
 /// names the exact model a surface printed between two tags was printed from,
 /// which `schemaVersion` cannot, and the conformance report carries it.
 const core.String modelDigest =
-    'd6360371707850f03fb8482e01b3f361117a4e4785406d48a35a5c39cc6ce1eb';
+    '744f3d240ba3e214356b9940d4f1f2adb529efc333273dbdb36819f1f469eb40';

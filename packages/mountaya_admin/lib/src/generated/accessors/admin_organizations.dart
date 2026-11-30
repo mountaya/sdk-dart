@@ -2,7 +2,7 @@
 //
 // Printed by `dart run tool/generate.dart` from `sdk/model.json` of
 // mountaya/schemas, contract v0.10.0, model digest
-// d6360371707850f03fb8482e01b3f361117a4e4785406d48a35a5c39cc6ce1eb.
+// 744f3d240ba3e214356b9940d4f1f2adb529efc333273dbdb36819f1f469eb40.
 // Every name is the contract's, verbatim, its casing included, but an
 // enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
 // a wrong shape is a defect in the contract's description, fixed there and
@@ -1055,6 +1055,10 @@ final class AdminOrganizations {
   ///   Mountaya, as the agreement states, once an agreement covers it. Calls
   ///   from the organization's own servers, which name no page, work either
   ///   way.
+  /// - `terms_accepted` is required and must be `true`: the user the session
+  ///   token names accepts the Terms of Service on the organization's behalf,
+  ///   and Mountaya keeps a dated record of it. Left out, or `false`, the
+  ///   request is a 400 and nothing is created.
   /// - A name of more than 30 characters as sent, or of fewer than 2 once
   ///   leading and trailing whitespace is trimmed, is a 400.
   /// - Send an `Idempotency-Key`: a create sent again without one makes a

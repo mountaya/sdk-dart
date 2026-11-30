@@ -2,7 +2,7 @@
 //
 // Printed by `dart run tool/generate.dart` from `sdk/model.json` of
 // mountaya/schemas, contract v0.10.0, model digest
-// d6360371707850f03fb8482e01b3f361117a4e4785406d48a35a5c39cc6ce1eb.
+// 744f3d240ba3e214356b9940d4f1f2adb529efc333273dbdb36819f1f469eb40.
 // Every name is the contract's, verbatim, its casing included, but an
 // enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
 // a wrong shape is a defect in the contract's description, fixed there and
@@ -15,22 +15,24 @@ import 'dart:core' as core;
 import 'package:mountaya_client/src/generated/wire.dart' as wire;
 import 'package:mountaya_client/src/transport/contracts/url.dart' as rfc3986;
 
-/// A new organization. The name is required. The website is optional and does
-/// one thing: its host seeds the embed domain allowlist, so a new
-/// organization's keys work from its own site from the start. Omit it and the
-/// allowlist starts empty: no page but Mountaya's own can call the API with the
-/// organization's keys from a browser, and no site but Mountaya's own can frame
-/// its hosted embed, until it is set: by `patchOrganizationSettings` on a
-/// self-serve organization, and by Mountaya, as the agreement states, once an
-/// agreement covers it. `agreement_requested` says which way the organization
-/// is meant to be covered, by an agreement with Mountaya or by the card it
-/// saves for the Data API.
+/// A new organization. The name and the acceptance of the Terms of Service are
+/// required. The website is optional and does one thing: its host seeds the
+/// embed domain allowlist, so a new organization's keys work from its own site
+/// from the start. Omit it and the allowlist starts empty: no page but
+/// Mountaya's own can call the API with the organization's keys from a browser,
+/// and no site but Mountaya's own can frame its hosted embed, until it is set:
+/// by `patchOrganizationSettings` on a self-serve organization, and by
+/// Mountaya, as the agreement states, once an agreement covers it.
+/// `agreement_requested` says which way the organization is meant to be
+/// covered, by an agreement with Mountaya or by the card it saves for the Data
+/// API.
 final class OrganizationCreateParams {
   /// Creates an `OrganizationCreateParams` from the properties it is given.
   const OrganizationCreateParams({
     required this.name,
     this.website,
     this.agreement_requested,
+    required this.terms_accepted,
   });
 
   /// Display name of the organization: 2 to 30 characters as sent, and still at
@@ -67,6 +69,15 @@ final class OrganizationCreateParams {
   /// Left out, the server applies the default the contract states.
   final core.bool? agreement_requested;
 
+  /// Whether the user the session token names accepts Mountaya's [Terms of
+  /// Service](https://mountaya.com/terms) on behalf of the new organization,
+  /// and confirms that it acts for business purposes. It must be `true`:
+  /// `false` is a `400` at `terms_accepted`, and nothing is created. Mountaya
+  /// keeps a dated record of the acceptance, with the version of the terms and
+  /// the user who accepted them, so send `true` only once that user has
+  /// accepted.
+  final core.bool terms_accepted;
+
   /// Reads an `OrganizationCreateParams` from the JSON object the contract
   /// describes, ignoring every key it does not declare.
   static OrganizationCreateParams fromJson(core.Object? json) {
@@ -79,6 +90,7 @@ final class OrganizationCreateParams {
         'agreement_requested',
         wire.boolean,
       ),
+      terms_accepted: wire.field(map, 'terms_accepted', wire.boolean),
     );
   }
 
@@ -87,6 +99,7 @@ final class OrganizationCreateParams {
     'name': name,
     'website': ?wire.orNull(website, wire.writeUrl),
     'agreement_requested': ?agreement_requested,
+    'terms_accepted': terms_accepted,
   };
 
   @core.override
@@ -95,9 +108,10 @@ final class OrganizationCreateParams {
       (other is OrganizationCreateParams &&
           other.name == name &&
           other.website == website &&
-          other.agreement_requested == agreement_requested);
+          other.agreement_requested == agreement_requested &&
+          other.terms_accepted == terms_accepted);
 
   @core.override
   core.int get hashCode =>
-      core.Object.hashAll([name, website, agreement_requested]);
+      core.Object.hashAll([name, website, agreement_requested, terms_accepted]);
 }

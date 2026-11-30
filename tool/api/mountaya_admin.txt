@@ -570,9 +570,10 @@ library package:mountaya_admin/admin_schema.dart
     method bool ==(Object other)
     static method OrganizationBillingProvisionParams fromJson(Object? json)
   final class OrganizationCreateParams
-    constructor OrganizationCreateParams({required String name, Url? website, bool? agreement_requested})
+    constructor OrganizationCreateParams({required String name, Url? website, bool? agreement_requested, required bool terms_accepted})
     field String name
     field Url? website
+    field bool terms_accepted
     field bool? agreement_requested
     getter int get hashCode
     method Map<String, Object?> toJson()
