@@ -57,6 +57,10 @@ void main() {
       expectAgrees({'drawn': false, 'fit': null, 'refused': kind}, c.expect);
       return;
     }
+    if (input.containsKey('bounds')) {
+      expectAgrees(_framedBox(input, read.fit), c.expect);
+      return;
+    }
     final exchange = Serving(
       (request) => (
         200,
@@ -276,6 +280,33 @@ void main() {
       tolerance: c.fixture.tolerance,
     );
   });
+}
+
+/// What a map answers asked to frame the box [input] states itself, through
+/// `fitBounds` on the scripted surface, with [fit] or with no option stated. A
+/// refused box frames nothing.
+Map<String, Object?> _framedBox(Map<String, Object?> input, CameraFit? fit) {
+  final map = MapEngine(mapClient(), geolocation: const InertGeolocation());
+  final surface = ScriptedMapSurface(map);
+  try {
+    map.fitBounds(numbersOf(input['bounds']), fit ?? const CameraFit());
+  } on MapException catch (refused) {
+    if (surface.frames.isNotEmpty) fail('a refused box was framed');
+    return {'drawn': false, 'fit': null, 'refused': refused.kind.id};
+  } finally {
+    map.close();
+  }
+  if (surface.frames.length != 1) fail('the box was not framed once');
+  final written = input['fit'];
+  return {
+    'drawn': false,
+    'fit': fitOptionsJson(
+      surface.frames.single.fit,
+      paddingAsOne:
+          written is Map<String, Object?> && written['padding'] is num,
+    ),
+    'refused': null,
+  };
 }
 
 /// The camera move [pose] states, each of [unstated] left out, or the
