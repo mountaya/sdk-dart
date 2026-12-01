@@ -2,7 +2,7 @@ name: mountaya_admin
 description: >-
   Mountaya's admin unit for Dart servers: the Map Studio API's admin operations on your client,
   minting session tokens, and verifying the webhook deliveries Mountaya sends.
-version: 0.1.0
+version: 0.2.0
 repository: https://github.com/mountaya/sdk-dart
 issue_tracker: https://www.mountaya.com/en/contact/
 documentation: https://docs.mountaya.com/en/sdks/dart/
@@ -20,7 +20,7 @@ dependencies:
   clock: ^1.1.2
   crypto: ^3.0.8
   meta: ^1.17.0
-  mountaya_client: 0.1.0
+  mountaya_client: 0.2.0
 
 dev_dependencies:
   fake_async: ^1.3.3

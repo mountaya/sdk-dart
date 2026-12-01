@@ -2,7 +2,7 @@
 // Kotlin is AGP's built-in support, so no Kotlin Gradle plugin is applied here; the classpath entry
 // below names the Kotlin compiler AGP runs.
 group = "com.mountaya.flutter.elements"
-version = "0.1.0"
+version = "0.2.0"
 
 buildscript {
     val kotlinVersion = "2.4.20"

@@ -2,7 +2,7 @@ name: mountaya_navigation_flutter
 description: >-
   Follow a Mountaya route on Android and iOS: DeviceNavigationEngine, written in Dart over
   mountaya_geo's navigation machine, with the device's location and speech behind seams.
-version: 0.1.0
+version: 0.2.0
 repository: https://github.com/mountaya/sdk-dart
 issue_tracker: https://www.mountaya.com/en/contact/
 documentation: https://docs.mountaya.com/en/sdks/dart/
@@ -22,8 +22,8 @@ dependencies:
   flutter:
     sdk: flutter
   meta: ^1.17.0
-  mountaya_client: 0.1.0
-  mountaya_geo: 0.1.0
+  mountaya_client: 0.2.0
+  mountaya_geo: 0.2.0
 
 dev_dependencies:
   fake_async: ^1.3.3

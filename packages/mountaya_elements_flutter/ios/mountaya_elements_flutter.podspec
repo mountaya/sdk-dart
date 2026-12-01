@@ -2,7 +2,7 @@
 # build the same sources and carry the same privacy manifest.
 Pod::Spec.new do |s|
   s.name             = 'mountaya_elements_flutter'
-  s.version          = '0.1.0'
+  s.version          = '0.2.0'
   s.summary          = "The device's geolocation, link opening and MapLibre's request hook for Mountaya's map elements on iOS."
   s.description      = <<-DESC
 The device's geolocation, link opening and MapLibre's request hook for Mountaya's map elements on iOS. It reads the platform and decides nothing: every rule is the Dart package's.

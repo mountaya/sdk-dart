@@ -2,7 +2,7 @@ name: mountaya_client
 description: >-
   Mountaya's client for Dart and Flutter: the Map Studio, Tile and GraphQL Data APIs, every
   operation printed from the contract, with credentials, retries, errors and streams.
-version: 0.1.0
+version: 0.2.0
 repository: https://github.com/mountaya/sdk-dart
 issue_tracker: https://www.mountaya.com/en/contact/
 documentation: https://docs.mountaya.com/en/sdks/dart/

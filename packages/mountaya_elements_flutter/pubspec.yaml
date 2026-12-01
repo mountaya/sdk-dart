@@ -2,7 +2,7 @@ name: mountaya_elements_flutter
 description: >-
   Mountaya's map and elements for Flutter on Android and iOS: MapView over MapLibre, its controls,
   search, and an itinerary's profile and tables, each rendering a headless engine.
-version: 0.1.0
+version: 0.2.0
 repository: https://github.com/mountaya/sdk-dart
 issue_tracker: https://www.mountaya.com/en/contact/
 documentation: https://docs.mountaya.com/en/sdks/dart/
@@ -24,8 +24,8 @@ dependencies:
     sdk: flutter
   maplibre_gl: ^0.28.0
   meta: ^1.17.0
-  mountaya_client: 0.1.0
-  mountaya_geo: 0.1.0
+  mountaya_client: 0.2.0
+  mountaya_geo: 0.2.0
 
 dev_dependencies:
   fake_async: ^1.3.3

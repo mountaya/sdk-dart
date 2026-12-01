@@ -2,7 +2,7 @@
 # build the same sources and carry the same privacy manifest.
 Pod::Spec.new do |s|
   s.name             = 'mountaya_navigation_flutter'
-  s.version          = '0.1.0'
+  s.version          = '0.2.0'
   s.summary          = "The device's location and speech for Mountaya's navigation engine on iOS."
   s.description      = <<-DESC
 The device's location and speech for Mountaya's navigation engine on iOS. It reads the platform and decides nothing: every rule is the Dart package's.

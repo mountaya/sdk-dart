@@ -17,6 +17,8 @@ holds them and publishes the five in that order.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-01
+
 Written against contract v0.10.0 of `mountaya/schemas` (registry version 21).
 
 - `mountaya_admin`: the usage report names the SDK behind each figure. `UsageDataPoint` and
@@ -56,6 +58,9 @@ Written against contract v0.10.0 of `mountaya/schemas` (registry version 21).
   constructor parameter, so code that creates an organization passes it, once
   that user has accepted. The docs of `WebhookEventActorType` and of the events listing's filters
   say that a change Mountaya's support makes as a person, at their request, reads as that person's.
+- `mountaya_client`: the docs of `AgentMessageDeltaEvent` say that a turn the server retries may stream only
+  part of its text, or none: the `message` event carries it whole. `mountaya_admin`: the docs of
+  `OrganizationCreateParams.terms_accepted` give the Terms of Service's published address.
 
 ## [0.1.0] - 2026-11-26
 

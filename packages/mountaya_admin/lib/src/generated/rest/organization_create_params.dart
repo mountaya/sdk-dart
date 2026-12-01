@@ -2,7 +2,7 @@
 //
 // Printed by `dart run tool/generate.dart` from `sdk/model.json` of
 // mountaya/schemas, contract v0.10.0, model digest
-// 744f3d240ba3e214356b9940d4f1f2adb529efc333273dbdb36819f1f469eb40.
+// 4a5cea2609a33c4733e809e1cef3bc6ad90461551fbd4841d58989109c2890c2.
 // Every name is the contract's, verbatim, its casing included, but an
 // enum member's, which is its words in lowerCamelCase (SPEC.md section 3):
 // a wrong shape is a defect in the contract's description, fixed there and
@@ -70,12 +70,12 @@ final class OrganizationCreateParams {
   final core.bool? agreement_requested;
 
   /// Whether the user the session token names accepts Mountaya's [Terms of
-  /// Service](https://mountaya.com/terms) on behalf of the new organization,
-  /// and confirms that it acts for business purposes. It must be `true`:
-  /// `false` is a `400` at `terms_accepted`, and nothing is created. Mountaya
-  /// keeps a dated record of the acceptance, with the version of the terms and
-  /// the user who accepted them, so send `true` only once that user has
-  /// accepted.
+  /// Service](https://www.mountaya.com/en/legal/terms-of-service/) on behalf of
+  /// the new organization, and confirms that it acts for business purposes. It
+  /// must be `true`: `false` is a `400` at `terms_accepted`, and nothing is
+  /// created. Mountaya keeps a dated record of the acceptance, with the version
+  /// of the terms and the user who accepted them, so send `true` only once that
+  /// user has accepted.
   final core.bool terms_accepted;
 
   /// Reads an `OrganizationCreateParams` from the JSON object the contract
