@@ -8,13 +8,15 @@
 # JDK of its own accord: JAVA_HOME where it is set, else the directory `flutter config --jdk-dir`
 # names, else Android Studio's. So the JDK Flutter reports is compared with the `java` pin, read
 # from mise.toml. On macOS the iOS builds go through Xcode, which mise cannot install, so the
-# version `mise run toolchain:check` passes is asserted instead. A gate that passed on another
-# toolchain says nothing about this one.
+# version `mise run toolchain:check` passes is asserted instead (xcode_pinned, in lib/upkeep.sh). A
+# gate that passed on another toolchain says nothing about this one.
 # USAGE-END
 set -euo pipefail
 
 # shellcheck source=lib/common.sh
 . "$(dirname "$0")/lib/common.sh"
+# shellcheck source=lib/upkeep.sh
+. "$(dirname "$0")/lib/upkeep.sh"
 answer_help "$@"
 require_pinned flutter
 require_pinned java
@@ -22,10 +24,10 @@ require_pinned java
 xcode_version="${1:-}"
 [ -n "$xcode_version" ] || die "The toolchain check takes the Xcode version mise.toml names." "bash scripts/check-toolchain.sh --help"
 
-cd "$(dirname "$0")/.."
+cd "$upkeep_root"
 
-flutter_pin="$(sed -n 's/^flutter = "\([^"]*\)".*/\1/p' mise.toml | head -n 1)"
-java_pin="$(sed -n 's/^java = "\([^"]*\)".*/\1/p' mise.toml | head -n 1)"
+flutter_pin="$(mise_pin flutter)"
+java_pin="$(mise_pin java)"
 [ -n "$flutter_pin" ] && [ -n "$java_pin" ] || die "mise.toml pins no flutter or no java."
 
 reported_flutter="$(flutter --version --machine 2>/dev/null | sed -n 's/.*"frameworkVersion": *"\([^"]*\)".*/\1/p' | head -n 1)"
@@ -48,17 +50,6 @@ case "$reported_java" in
     ;;
 esac
 
-case "$(uname -s)" in
-  Darwin)
-    require_cmd xcodebuild "Xcode, installed by hand from the App Store or developer.apple.com"
-    xcode="$(xcodebuild -version | sed -n 1p)"
-    if [ "$xcode" != "Xcode ${xcode_version}" ]; then
-      die "mise.toml names Xcode ${xcode_version}, and the selected one is ${xcode}." \
-        "Install Xcode ${xcode_version}, then select it: sudo xcode-select -s /Applications/Xcode.app"
-    fi
-    ok "The toolchain is the pinned one: Flutter ${flutter_pin}, Java ${java_version}, Xcode ${xcode_version}."
-    ;;
-  *)
-    ok "The toolchain is the pinned one: Flutter ${flutter_pin}, Java ${java_version}; no Xcode off macOS."
-    ;;
-esac
+# On macOS the iOS builds go through Xcode; off it, no iOS target is built.
+xcode_pinned "$xcode_version"
+ok "The toolchain is the pinned one: Flutter ${flutter_pin}, Java ${java_version}${xcode_said}."

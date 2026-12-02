@@ -3672,7 +3672,8 @@ the commit `siblings.lock` pins.
   pubspec. The version moves in a commit of its own before the release, which `mise run version
   <X.Y.Z>` (`scripts/version.sh`) writes and the person commits as "version: Release v<X.Y.Z>":
   the five pubspecs and every exact pin between them, the version the plugins' podspecs and
-  Android builds state, `packageVersion` printed again from them by `tool/generate.dart`, and
+  Android builds state, `packageVersion` printed again from them by `tool/generate.dart`, once pub
+  has fetched the packages `pubspec.lock` pins, from its cache or else from pub.dev, and
   `CHANGELOG.md`'s `[Unreleased]` notes under the version and its date. It edits files alone, and
   run again it changes nothing. The release refuses a file that states another version, as
   `scripts/version.sh --check` lists them, and rewrites none, so the tag it makes names the version
@@ -3767,9 +3768,11 @@ the commit `siblings.lock` pins.
   at a newer version, or at this one where no tag here names this commit; on no pub.dev login,
   read offline from the credentials file `dart pub login` writes, which the release never prints
   and offers to make where a terminal is attached; and, while `ci:local` has not passed on the
-  commit, on a host that is not macOS, or no simulator or no emulator booted. Then comes the one
-  confirmation, after which it runs `mise run disk:check` on its own, since it passes under CI
-  without looking, then `mise run ci:local` under `CI=true` (Xcode's version, the iOS build,
+  commit, on a host that is not macOS. Then comes the one confirmation, after which it runs
+  `mise run disk:check` on its own, since it passes under CI without looking, then starts what the
+  device tests run on where none runs, an iOS simulator (any booted one will do, else the one
+  `mise.toml` names) and the Android emulator `mise run android:emulator` creates, stopping where
+  one cannot start, then `mise run ci:local` under `CI=true` (Xcode's version, the iOS build,
   Trail's iOS size and the device tests), recorded under `.git/mountaya/release/` so a release run
   again does not run it twice on one commit; then `dart pub publish --dry-run` in each package
   with the root's changelog lent to it, so a package pub refuses stops the release before the tag;
@@ -3842,7 +3845,10 @@ the commit `siblings.lock` pins.
   first build or a later one needs, figures measured when the scaffold lands and written in the
   script, `MOUNTAYA_MIN_FREE_GB` asking for another, and names `clean -- --all` and, for the person
   to run, `clean:toolchains` as what frees room; it passes under CI, whose runner is sized for the
-  gate. Nobody copies the repository to build it elsewhere: a copy builds its own output.
+  gate. Nobody copies the repository to build it elsewhere: a copy builds its own output. The disk
+  check, measured where the repository's root is, the clean's refusal to leave the repository and
+  the prune of the toolchains are `scripts/lib/upkeep.sh`'s, rendered by `ai` and shared with
+  `sdk-swift` and `sdk-kotlin`.
 
 ## 11. Deliberate divergences
 

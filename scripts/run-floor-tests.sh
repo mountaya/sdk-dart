@@ -3,7 +3,7 @@
 # Runs the outside-in consumers at the floors the packages' pubspecs admit, so a floor is a claim
 # the gate checks rather than a number someone typed (SPEC.md section 10).
 #
-#   bash scripts/test-floor.sh flutter@<dart floor's Flutter> flutter@<Flutter floor>
+#   bash scripts/run-floor-tests.sh flutter@<dart floor's Flutter> flutter@<Flutter floor>
 #
 # The first Flutter SDK is the oldest whose Dart is the pure packages' Dart floor: consumer/pure
 # is resolved, analysed and tested with the Dart SDK it carries, called directly, with
@@ -22,8 +22,8 @@ require_cmd mise "mise: sh .agents/setup installs it"
 
 dart_floor="${1:-}"
 flutter_floor="${2:-}"
-case "$dart_floor" in flutter@*) ;; *) die "The first argument is the Dart floor's Flutter, as flutter@<version>." "bash scripts/test-floor.sh --help" ;; esac
-case "$flutter_floor" in flutter@*) ;; *) die "The second argument is the Flutter floor, as flutter@<version>." "bash scripts/test-floor.sh --help" ;; esac
+case "$dart_floor" in flutter@*) ;; *) die "The first argument is the Dart floor's Flutter, as flutter@<version>." "bash scripts/run-floor-tests.sh --help" ;; esac
+case "$flutter_floor" in flutter@*) ;; *) die "The second argument is the Flutter floor, as flutter@<version>." "bash scripts/run-floor-tests.sh --help" ;; esac
 
 root="$(cd "$(dirname "$0")/.." && pwd -P)"
 cd "$root"

@@ -5,8 +5,8 @@
 # tests, which load the plugins' native sides and the live map, then Trail's journey, the one the
 # contract's sdk/trail.yaml describes, on examples/trail.
 #
-#   bash scripts/test-device.sh
-#   MOUNTAYA_DEVICE=<id> bash scripts/test-device.sh   # that device alone, as `flutter devices` names it
+#   bash scripts/run-device-tests.sh
+#   MOUNTAYA_DEVICE=<id> bash scripts/run-device-tests.sh   # that device alone, as `flutter devices` names it
 #
 # It refuses where neither is booted, and where MOUNTAYA_DEVICE names none that is. A simulator or
 # an emulator someone else is using is left alone by naming yours. `mise run android:emulator`

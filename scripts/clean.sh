@@ -24,65 +24,14 @@ set -euo pipefail
 
 # shellcheck source=lib/common.sh
 . "$(dirname "$0")/lib/common.sh"
+# shellcheck source=lib/upkeep.sh
+. "$(dirname "$0")/lib/upkeep.sh"
 answer_help "$@"
+upkeep_options --all --dry-run -- "$@"
 
-all=0
-dry_run=0
-for argument in "$@"; do
-  case "$argument" in
-    --all) all=1 ;;
-    --dry-run) dry_run=1 ;;
-    --) ;;
-    *) die "Unknown argument: $argument" "bash scripts/clean.sh --help" ;;
-  esac
-done
-
-root="$(cd "$(dirname "$0")/.." && pwd -P)"
-cd "$root"
-freed_kb=0
-removed=0
-
-# human <kilobytes>: a size the way df and du print it to a person.
-human() {
-  awk -v k="$1" 'BEGIN { if (k >= 1048576) printf "%.1f GB", k / 1048576; else printf "%.0f MB", k / 1024 }'
-}
-
-# inside <path>: whether <path>, a path relative to the repository's root with no `..` in it, lies
-# under the root once its directory is resolved. Every path this script deletes passes it first.
-inside() {
-  local target="$1" parent
-  case "$target" in
-    /* | .. | ../* | */.. | */../*) return 1 ;;
-  esac
-  parent="$(cd "$(dirname "$target")" 2>/dev/null && pwd -P)" || return 1
-  case "$parent/" in
-    "$root"/*) return 0 ;;
-  esac
-  return 1
-}
-
-# remove <path> <why>: deletes one path of this repository, or under --dry-run says it would, with
-# its size. A path outside the repository stops the script before anything is deleted there.
-remove() {
-  local target="$1" why="$2" kb
-  [ -e "$target" ] || [ -L "$target" ] || return 0
-  inside "$target" || die "Refusing to delete ${target}: it is not inside ${root}." \
-    "bash scripts/clean.sh --dry-run   # what this script would delete"
-  kb="$(du -sk "$target" 2>/dev/null | awk '{ print $1 }')"
-  freed_kb=$((freed_kb + ${kb:-0}))
-  removed=$((removed + 1))
-  if [ "$dry_run" = 1 ]; then
-    info "would delete ${target} ($(human "${kb:-0}")): ${why}"
-  else
-    rm -rf "$target"
-    info "deleted ${target} ($(human "${kb:-0}")): ${why}"
-  fi
-}
-
-# version_of_wrapper <gradle-wrapper.properties>: the Gradle version its distribution names.
-version_of_wrapper() {
-  sed -n 's|^distributionUrl=.*gradle-\([0-9][0-9.]*\)-[a-z]*\.zip.*|\1|p' "$1" | head -n 1
-}
+# Every path below is read from the repository's root, and remove (lib/upkeep.sh) deletes none
+# outside it.
+cd "$upkeep_root"
 
 # The Gradle versions every wrapper of this repository names.
 live_gradle=" "
@@ -121,7 +70,7 @@ for directory in packages/* consumer/* examples/* tool; do
 done
 
 # --all: every build directory of this repository, rebuilt by the next gate.
-if [ "$all" = 1 ]; then
+if [ "$upkeep_all" = 1 ]; then
   why="every build directory, rebuilt by the next gate"
   remove .dart_tool "$why"
   for directory in packages/* consumer/* examples/* tool; do
@@ -144,11 +93,5 @@ if [ "$all" = 1 ]; then
   done
 fi
 
-if [ "$removed" = 0 ]; then
-  ok "Nothing to delete: every build directory here is one the workspace uses"
-elif [ "$dry_run" = 1 ]; then
-  ok "$(human "$freed_kb") would be freed"
-else
-  ok "$(human "$freed_kb") freed"
-fi
+upkeep_tally "every build directory here is one the workspace uses"
 info "Toolchains are machine-wide and never deleted here: \`mise run clean:toolchains\` lists what no pin uses, and it is yours to run"

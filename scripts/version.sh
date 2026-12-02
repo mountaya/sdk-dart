@@ -23,9 +23,9 @@ set -euo pipefail
 . "$(dirname "$0")/lib/release.sh"
 answer_help "$@"
 require_pinned dart
+require_pinned flutter
 
-root="$(cd "$(dirname "$0")/.." && pwd -P)"
-cd "$root"
+cd "$(dirname "$0")/.."
 
 check=0
 version=""
@@ -47,17 +47,7 @@ release_is_version "$version" || die "\`$version\` is no release version: a rele
 packages="mountaya_client mountaya_geo mountaya_admin mountaya_navigation_flutter mountaya_elements_flutter"
 package_version="packages/mountaya_client/lib/src/generated/package_version.dart"
 
-# unreleased_notes: the first line written under `## [Unreleased]`, nothing where it holds none.
-unreleased_notes() {
-  awk '/^## \[Unreleased\]/ { inside = 1; next } inside && /^## \[/ { exit } inside && NF { print; exit }' CHANGELOG.md
-}
-
-[ "$check" -eq 1 ] || [ -f CHANGELOG.md ] || die "CHANGELOG.md is missing, so the release would say nothing of what it carries." \
-  "Write CHANGELOG.md with an \`## [Unreleased]\` section holding the notes, then run this again."
-if [ "$check" -eq 0 ] && ! release_dated CHANGELOG.md "$version" && [ -z "$(unreleased_notes)" ]; then
-  die "CHANGELOG.md has no section for $version and nothing under \`## [Unreleased]\`, so the release would say nothing of what it carries." \
-    "Write what $version carries under \`## [Unreleased]\`, then run this again."
-fi
+[ "$check" -eq 1 ] || release_notes_ready CHANGELOG.md "$version"
 for package in $packages; do
   [ -f "packages/$package/pubspec.yaml" ] || die "packages/$package/pubspec.yaml is missing, and the five packages are released together." \
     "Restore the package, then run this again."
@@ -72,20 +62,19 @@ $2
 }
 
 # rewrite <file> <awk program>: the file as the program prints it, given the version, the packages
-# and a single quote as q, written only where that differs, so a second run leaves every file as it
-# found it. Under --check, a file that would change is listed instead.
+# and a single quote as q, written only where that differs (release_write, in lib/release.sh), so a
+# second run leaves every file as it found it. Under --check, a file that would change is listed
+# instead.
 rewrite() {
   local file="$1" written
   written="$(mktemp)"
   awk -v version="$version" -v packages=" $packages " -v q="'" "$2" "$file" >"$written"
-  if ! cmp -s "$written" "$file"; then
-    if [ "$check" -eq 1 ]; then
-      differ "$file" "$(diff "$file" "$written" | sed -n 's/^\([<>]\) /    \1 /p' | sed 's/^    </    -/; s/^    >/    +/' || true)"
-    else
-      # cat keeps the file's own mode, which mv from a temporary file would not.
-      cat "$written" >"$file"
-    fi
+  if [ "$check" -eq 0 ]; then
+    release_write "$file" "$written"
+    return 0
   fi
+  cmp -s "$written" "$file" \
+    || differ "$file" "$(diff "$file" "$written" | sed -n 's/^\([<>]\) /    \1 /p' | sed 's/^    </    -/; s/^    >/    +/' || true)"
   rm -f "$written"
 }
 
@@ -129,10 +118,20 @@ if [ "$check" -eq 1 ]; then
   exit 1
 fi
 
-dated="$(mktemp)"
-release_date_unreleased CHANGELOG.md "$version" >"$dated"
-cmp -s "$dated" CHANGELOG.md || cat "$dated" >CHANGELOG.md
-rm -f "$dated"
+release_rewrite CHANGELOG.md release_date_unreleased CHANGELOG.md "$version"
+
+# The printer runs on the workspace's packages, at the versions pubspec.lock pins: fetched from pub's
+# cache where it holds them, else from pub.dev, so an emptied ~/.pub-cache costs a download and
+# nothing else. The root is a pub workspace with Flutter members, so flutter's pub fetches. Quiet,
+# unless both fetches fail, and then what pub said is shown.
+fetched="$(mktemp)"
+if ! flutter pub get --enforce-lockfile --offline >"$fetched" 2>&1 && ! flutter pub get --enforce-lockfile >"$fetched" 2>&1; then
+  cat "$fetched" >&2
+  rm -f "$fetched"
+  die "pub fetched none of the packages pubspec.lock pins, from its cache or from pub.dev, as the lines above say, so the printer cannot run: the pubspecs and CHANGELOG.md name $version already." \
+    "Reach pub.dev, then run this again: mise run version $version"
+fi
+rm -f "$fetched"
 
 # packageVersion is printed from mountaya_client's pubspec with the rest of the client's surface,
 # from the contract checkout the siblings sit at; the printer writes only the files that differ.

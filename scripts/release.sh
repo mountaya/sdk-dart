@@ -8,6 +8,7 @@
 #   mise run release <X.Y.Z> [--yes]
 #   mise run release <X.Y.Z> --check
 #   mise run release <X.Y.Z> --credentials
+#   mise run release <X.Y.Z> --devices
 #
 # A release is three steps, the first two yours or the workspace release's (`mise run release` in
 # ../platform): `mise run version <X.Y.Z>` writes the version into the files; you commit them as
@@ -16,7 +17,11 @@
 # Entire's `main` is at, and asks before it does anything; --yes answers yes. --check runs every
 # check, says what a release would do, and changes nothing. --credentials checks pub.dev's login
 # alone, offering `mise exec -- dart pub login` where a terminal is attached, and nothing else: the
-# workspace's release asks it first, before it waits on CI.
+# workspace's release asks it first, before it waits on CI. --devices starts what ci:local's device
+# tests run on, where it is not running and ci:local has not passed on the commit: an iOS simulator
+# (any booted one will do, else the one mise.toml names, ios_simulator on ios_runtime) and the
+# Android emulator mise.toml's android:emulator creates; it does nothing else, and the workspace's
+# release runs it first. A release starts them too, before ci:local.
 #
 # Run again after a stop, it resumes from what the remotes and pub.dev hold: mise run ci:local is
 # not run again on a commit it passed on, a tag made here or on Entire is kept, and a package
@@ -37,11 +42,14 @@
 # checkout not clean at the commit siblings.lock pins; a licence text that differs from
 # sdk-typescript's bytes; pub.dev holding a package at the version where no tag here names it, or at
 # a newer one; no pub.dev login on this machine, where a package is left to publish; and, where
-# mise run ci:local has not passed on this commit yet, a host other than macOS, or no iOS simulator
-# booted, or no Android emulator running.
+# mise run ci:local has not passed on this commit yet, a host other than macOS, or a device its
+# device tests run on that cannot be: no iOS simulator booted and none of the name and runtime
+# mise.toml names, or adb, the emulator or its AVD missing (asked without starting either).
 #
-# Then, once answered: `mise run disk:check` and `CI=true mise run ci:local`, unless ci:local passed
-# here on this commit already; `pub publish --dry-run` in each package pub.dev lacks, the root's
+# Then, once answered: `mise run disk:check`, an iOS simulator and the Android emulator started
+# where none runs (release_start_simulator and release_start_emulator, which stop the release where
+# they cannot start one), and `CI=true mise run ci:local`, unless ci:local passed here on this commit
+# already; `pub publish --dry-run` in each package pub.dev lacks, the root's
 # changelog lent to it, so a package pub refuses stops the release before the tag; the annotated tag
 # v<X.Y.Z>, noted with the version's CHANGELOG.md section; the tag alone pushed to Entire; each
 # package pub.dev does not list at the version published in order, mountaya_client, mountaya_geo,
@@ -49,7 +57,9 @@
 # pub.dev lists it, since the next one pins it exactly; and the wait for the mirror. pub.dev creates
 # no more than four new packages for an account in a few minutes, so the release pauses after every
 # fourth new one, and a refusal for that reason stops it until a few minutes have passed. The
-# changelog copies are removed on any exit, since no package keeps one between releases.
+# changelog copies are removed on any exit, since no package keeps one between releases. The
+# command line, the siblings, the licence texts and ci:local, the tree held to be as clean after it,
+# are every SDK's, in lib/release.sh.
 set -euo pipefail
 
 # shellcheck source=lib/common.sh
@@ -64,30 +74,24 @@ require_cmd mise "mise: sh .agents/setup installs it"
 require_pinned dart
 require_pinned flutter
 
-root="$(cd "$(dirname "$0")/.." && pwd -P)"
-cd "$root"
+cd "$(dirname "$0")/.."
 
-version=""
-yes=0
-check=0
-credentials_only=0
-while [ "$#" -gt 0 ]; do
-  case "$1" in
-    --yes) yes=1 ;;
-    --check) check=1 ;;
-    --credentials) credentials_only=1 ;;
-    --dry-run | --skip-gate)
-      die "\`$1\` is no option of the release any more: --check runs every check and changes nothing, and CI finished green on the commit stands for the gate." \
-        "mise run release <X.Y.Z> --check"
-      ;;
-    -*) die "\`$1\` is no option of the release." "bash scripts/release.sh --help" ;;
-    *)
-      [ -z "$version" ] || die "The release takes one version, and was given \`$version\` and \`$1\`." "mise run release <X.Y.Z>"
-      version="$1"
-      ;;
-  esac
-  shift
-done
+release_args devices "$@"
+version="$release_version"
+
+# start_devices: what ci:local's device tests run on, each started where none runs and waited for
+# until it has booted: an iOS simulator, any booted one, since scripts/run-device-tests.sh runs on
+# every booted simulator and emulator, else the one mise.toml names; then the Android emulator. One
+# that cannot start stops the release, saying why.
+start_devices() {
+  release_start_simulator any
+  release_start_emulator
+}
+
+# --devices: the devices alone, which the workspace's release starts before it runs any release, so
+# they have booted by the time ci:local runs on them. It checks nothing else, and needs no version.
+[ "$release_opt_devices" -eq 0 ] || release_devices start_devices
+
 [ -n "$version" ] || die "The release takes the version it releases." "mise run release <X.Y.Z>, such as: mise run release 0.2.0"
 
 entire="${RELEASE_ENTIRE_REMOTE:-origin}"
@@ -229,7 +233,7 @@ check_login() {
 
 # --credentials: the login alone, which the workspace's release asks first, before it waits on CI
 # and runs any suite.
-if [ "$credentials_only" -eq 1 ]; then
+if [ "$release_opt_credentials" -eq 1 ]; then
   check_login 1
   release_refused "sdk-dart $version"
   ok "pub.dev's login is on this machine, with its refresh token: nothing else was checked."
@@ -257,43 +261,18 @@ $stated
 fi
 
 # The siblings beside this checkout, each clean at the commit siblings.lock pins, so ci:local runs
-# on what CI tested this commit against.
-if ! siblings="$(sh .agents/siblings at-pins 2>&1)"; then
-  release_refuse "A sibling beside this checkout is not clean at the commit siblings.lock pins, so ci:local would
-not run on what CI tested this commit against:
-$(printf '%s\n' "$siblings" | sed 's/^/  /')
-
-  Fix: do what the lines above say for each (sh .agents/siblings status shows every pin beside its
-  sibling), then run the release again."
-fi
-
-typescript="$(cd .. && pwd -P)/sdk-typescript"
-for source_name in LICENSE.txt LICENCE.fr.txt; do
-  if [ ! -f "$typescript/$source_name" ]; then
-    release_refuse "$typescript/$source_name is missing, so nothing holds the licence to the text the TypeScript
-packages ship.
-
-  Fix: clone sdk-typescript beside this repository, with: entire repo clone /et/mountaya/sdk-typescript,
-  then run the release again."
-    continue
-  fi
-  copies="$source_name"
-  for package in $packages; do
-    case "$source_name" in
-      LICENSE.txt) copies="$copies packages/$package/LICENSE" ;;
-      *) copies="$copies packages/$package/$source_name" ;;
-    esac
-  done
-  for copy in $copies; do
-    if [ ! -f "$copy" ] || ! cmp -s "$copy" "$typescript/$source_name"; then
-      release_refuse "$copy differs from sdk-typescript's $source_name, and every package ships the TypeScript
-packages' licence byte for byte.
-
-  Fix: copy sdk-typescript's $source_name over it, commit it, push main, then run the release again
-  once CI passed."
-    fi
-  done
+# on what CI tested this commit against, and the licence texts every package ships, its own copies.
+release_siblings_at_pins
+licences=""
+french=""
+for package in $packages; do
+  licences="$licences packages/$package/LICENSE"
+  french="$french packages/$package/LICENCE.fr.txt"
 done
+# shellcheck disable=SC2086 # Each copy is a word of its own.
+release_licence LICENSE.txt $licences
+# shellcheck disable=SC2086 # Each copy is a word of its own.
+release_licence LICENCE.fr.txt $french
 
 # What pub.dev holds: a version is published once, and none may be newer than the release. A
 # package it lists at the version already, read without its cache, is one a release that stopped
@@ -340,34 +319,24 @@ fi
 # The login, asked for only while a package is left to publish; where a terminal is attached and
 # --check is not given, the release offers to log in.
 if [ -n "$to_publish" ]; then
-  if [ "$check" -eq 1 ]; then check_login 0; else check_login 1; fi
+  if [ "$release_opt_check" -eq 1 ]; then check_login 0; else check_login 1; fi
 fi
 
-# The devices and the Xcode ci:local runs on, asked for only where it has not passed on this commit.
+# The Xcode ci:local runs on, and the devices its device tests run on, asked for only where it has not
+# passed on this commit: the devices without starting either (release_simulator_refusal any,
+# release_emulator_refusal), so one that cannot be stops the release before it asks or runs anything.
+# They are started once answered, after the disk check (start_devices).
 ci_local_done=0
 if release_ran ci-local "$release_head"; then
   ci_local_done=1
-else
-  if [ "$(uname -s)" != Darwin ]; then
-    release_refuse "This host is $(uname -s), and mise run ci:local builds the iOS side and runs the simulator's
+elif [ "$(uname -s)" != Darwin ]; then
+  release_refuse "This host is $(uname -s), and mise run ci:local builds the iOS side and runs the simulator's
 device tests, which macOS alone runs.
 
   Fix: run the release on a Mac with the Xcode mise.toml's toolchain:check names."
-  elif ! has_cmd xcrun || [ -z "$(xcrun simctl list devices booted 2>/dev/null | grep '(Booted)' || true)" ]; then
-    release_refuse "No iOS simulator is booted, and mise run ci:local runs the device tests on one.
-
-  Fix: boot one (open -a Simulator), then run the release again."
-  fi
-  if ! has_cmd adb; then
-    release_refuse "adb is not on PATH, so nothing can tell whether an emulator is running for the device tests.
-
-  Fix: mise run android:packages, then run the release under mise: mise run release $version"
-  elif [ -z "$(adb devices 2>/dev/null | awk 'NR > 1 && $2 == "device"')" ]; then
-    release_refuse "No Android emulator is running, and mise run ci:local runs the device tests on one.
-
-  Fix: boot the AVD (mise run android:emulator creates it): emulator -avd mountaya-api37 -gpu host,
-  then run the release again."
-  fi
+else
+  release_simulator_refusal any
+  release_emulator_refusal
 fi
 
 release_refused "sdk-dart $version"
@@ -382,8 +351,9 @@ echo "${PF_BOLD}The release of sdk-dart $version:${PF_RESET}"
 if [ "$ci_local_done" -eq 1 ]; then
   echo "  1. mise run ci:local passed on $short already: it is not run again."
 else
-  echo "  1. mise run disk:check, then mise run ci:local on $short: the iOS build and size check and the"
-  echo "     device tests, the part of the gate CI never runs."
+  echo "  1. mise run disk:check, an iOS simulator and the Android emulator started where none runs, then"
+  echo "     mise run ci:local on $short: the iOS build and size check and the device tests, the part of"
+  echo "     the gate CI never runs."
 fi
 if [ -n "$to_publish" ]; then
   echo "  2. pub publish --dry-run in each package pub.dev lacks, the changelog lent to it."
@@ -414,29 +384,18 @@ fi
 echo "  6. A wait until the mirror, $RELEASE_MIRROR, lists $tag: mirror.yml pushes it and makes its"
 echo "     GitHub Release."
 echo ""
-if [ "$check" -eq 1 ]; then
+if [ "$release_opt_check" -eq 1 ]; then
   ok "Every check passed: nothing was run, tagged, pushed or published."
   exit 0
 fi
-release_confirm "sdk-dart $version" "$yes"
+release_confirm "sdk-dart $version" "$release_opt_yes"
 
 release_lock
 # release_lock's trap removes the lock on exit; the changelog copies go with it.
 trap 'remove_lent; rm -f "$RELEASE_LOCK"' EXIT
 
-if [ "$ci_local_done" -eq 1 ]; then
-  ok "mise run ci:local passed on $short already."
-else
-  # The disk check passes under CI without looking, so it runs on its own first.
-  info "mise run disk:check, then mise run ci:local on $short."
-  mise run disk:check || die "The disk check refused, as the lines above say: nothing was tagged, pushed or published." \
-    "Make the room it asks for, then run the release again."
-  CI=true mise run ci:local || die "mise run ci:local failed on $short, as the lines above say: nothing was tagged, pushed or published." \
-    "Where the commit is at fault, fix it in a commit of its own, push it, then release that commit once CI passed on it." \
-    "Where the machine was (a device that went away, a test that passes on a second run), run the release again."
-  release_record ci-local "$release_head"
-  ok "mise run ci:local passed on $short."
-fi
+# The part of the gate CI cannot run; the devices are started after the disk check.
+release_ci_local start_devices
 
 # pub's own checks of every package still to publish, before the tag: a package pub refuses stops
 # the release here, with nothing to undo.

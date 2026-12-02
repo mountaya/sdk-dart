@@ -10,10 +10,18 @@
 # Every pin is the newest stable release that works. Where a newer one exists and does not work,
 # the comment beside the pin names what stops it. `min_version` is a floor, not a pin.
 #
-# Kept to what mise loads without being asked to trust the file: `min_version`, plain version
-# strings, and tasks with no template in them.
+# Kept to `min_version`, plain version strings, tasks with no template in them, and the two values
+# under [vars] the release reads. [vars] is the one part mise asks to trust: `mise run`, `mise
+# install` and `mise exec` trust the file by themselves, and a shell's activation once one of them
+# has, or after `mise trust`.
 
-min_version = "2026.9.15"
+min_version = "2026.12.0"
+
+[vars]
+# The simulator the release boots for ci:local's device tests where no simulator is booted
+# (scripts/lib/release.sh reads both), sdk-swift's, at the iOS runtime Xcode ships.
+ios_simulator = "iPhone 18 Pro"
+ios_runtime = "27.0"
 
 [tools]
 # The Flutter SDK, and through it the Dart SDK: no separate Dart is pinned, since a second pin
@@ -29,6 +37,8 @@ java = "temurin-21.0.13+9.0.LTS"
 android-sdk = "23.0"
 # Reads CI's runs and runs its gate on local changes (`depot ci run --workflow .depot/workflows/ci.yml`).
 depot = "2.103.29"
+# Reads depot's answers and the simulators xcrun lists, for the release (scripts/lib/release.sh).
+jq = "1.8.2"
 # Fetches, in CI, the git bundles of the siblings siblings.lock pins (`sh .agents/siblings checkout`).
 oras = "1.4.0"
 
@@ -76,8 +86,12 @@ run = "bash scripts/clean.sh"
 description = "List the machine-wide toolchains no Mountaya checkout pins; -- --yes deletes them. Yours to run"
 run = "bash scripts/clean-toolchains.sh"
 
+# Short of room, it names what frees some and what each costs, the caches the release fills again by
+# itself among them: ~/.pub-cache, which `mise run version` and every `flutter pub get` of the gate
+# fetch again from pub.dev, and the Android Gradle caches under ~/.gradle, which the next Android
+# build downloads again.
 [tasks."disk:check"]
-description = "Refuse to start the gate where the disk it builds on lacks room for it"
+description = "Refuse to start the gate where the disk it builds on lacks room for it, naming the caches the release fills again by itself"
 run = "bash scripts/check-disk.sh"
 
 # The format check leaves the printed files out: `generate:check` holds every byte of them.
@@ -214,7 +228,7 @@ run = [
 # the Dart SDK the pinned Flutter SDK carries, FLUTTER_ROOT unset and no Flutter SDK on the path.
 [tasks."test:pure"]
 description = "The pure packages on the Dart SDK alone, in the resolution of their own, on the VM"
-run = "bash scripts/test-pure.sh"
+run = "bash scripts/run-pure-tests.sh"
 
 # The workspace on the Flutter SDK: one resolution, the analyzer, and every member's suite with the
 # runner it needs, the `map` runners under Flutter's host runner included.
@@ -246,13 +260,13 @@ run = ["dart run tool/workspace.dart --only test", { task = "test:plugins:androi
 # analysed and tested on the host.
 [tasks."test:floor"]
 description = "The consumers at the Dart and Flutter floors the pubspecs admit"
-run = "bash scripts/test-floor.sh flutter@3.38.1 flutter@3.44.0"
+run = "bash scripts/run-floor-tests.sh flutter@3.38.1 flutter@3.44.0"
 
 # MOUNTAYA_DEVICE=<id> runs on that one device, as `flutter devices` names it, and leaves every
 # other booted simulator and emulator alone.
 [tasks."test:device"]
 description = "The plugins' native sides and the live map, then Trail's journey, on a booted simulator and emulator"
-run = [{ task = "disk:check" }, "bash scripts/test-device.sh"]
+run = [{ task = "disk:check" }, "bash scripts/run-device-tests.sh"]
 
 # Trail's session server (examples/trail_session), which reads MOUNTAYA_PUBLISHABLE_KEY and
 # MOUNTAYA_SECRET_KEY from your shell and answers the app's POST /session on 127.0.0.1:8787 until
@@ -337,10 +351,11 @@ run = [
   { task = "test:device" },
 ]
 
-# The person's, once CI finished green on the pushed version commit: macOS, with a simulator and an
-# emulator booted for ci:local. `bash scripts/release.sh --help` says what it refuses and what it
-# does, `--check` runs every check and changes nothing, `--credentials` checks the pub.dev login
-# alone, and run again after a stop it resumes from what Entire, the mirror and pub.dev hold.
+# The person's, once CI finished green on the pushed version commit: macOS, where it starts a
+# simulator and the emulator for ci:local where none runs. `bash scripts/release.sh --help` says what
+# it refuses and what it does, `--check` runs every check and changes nothing, `--credentials` checks
+# the pub.dev login alone, `--devices` starts the devices alone, and run again after a stop it
+# resumes from what Entire, the mirror and pub.dev hold.
 [tasks.release]
 description = "Release a version: the checks, ci:local, the publish dry runs, the tag and its push, pub.dev in order, and the wait for the mirror"
 run = "bash scripts/release.sh"
@@ -350,7 +365,7 @@ run = "bash scripts/release.sh"
 # and runs on Linux as on macOS, so CI runs it.
 [tasks."test:release"]
 description = "The version and release scripts against a scratch clone, bare remotes and fakes of depot, mise, pub and pub.dev"
-run = "bash scripts/test-release.sh"
+run = "bash scripts/release.test.sh"
 
 # What pre-commit runs: the format check and the lints.
 [tasks."ci:quick"]

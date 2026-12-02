@@ -9,9 +9,11 @@
 # Android builds, packageVersion and the licences) into a scratch clone beside a scratch
 # sdk-typescript, with a bare repository as Entire, which pushes every ref it receives on to a bare
 # repository as the mirror, as mirror.yml does, unless a case holds the mirror back. On PATH stand
-# depot (the CI run's status read from a file), mise (which logs each task and its order), dart and
-# flutter (the printer, pub's login, and pub publish against a pub.dev kept as files), curl (pub.dev's
-# API, read from those files), uname, xcrun and adb. It runs on Linux as on macOS, and uses a
+# depot (the CI run's status read from a file, and a run of mirror.yml for each tag Entire holds),
+# mise (which logs each task and its order), dart and flutter (the printer, pub get against a cache
+# that may be empty, pub's login, and pub publish against a pub.dev kept as files), curl (pub.dev's
+# API, read from those files), uname, xcrun (the simulators, one of which it boots), adb and
+# emulator (an Android emulator that starts and boots). It runs on Linux as on macOS, and uses a
 # pseudo-terminal, through script, for the cases that need one where script gives one.
 # USAGE-END
 #
@@ -46,7 +48,7 @@ mkdir -p "$RS/bin" "$RS/state" "$RS/home"
 
 # What the person's machine and CI set would steer the scripts: each case sets its own. CLAUDECODE,
 # set in an agent's shell, makes the release refuse to ask or to lock, which the cases need.
-unset CI CLAUDECODE RELEASE_ENTIRE_REMOTE RELEASE_MIRROR_URL RELEASE_PUB_URL RELEASE_WAIT_SECONDS RELEASE_POLL_SECONDS RELEASE_PACE_SECONDS
+unset CI CLAUDECODE RELEASE_ENTIRE_REMOTE RELEASE_MIRROR_URL RELEASE_PUB_URL RELEASE_WAIT_SECONDS RELEASE_POLL_SECONDS RELEASE_PACE_SECONDS RELEASE_DEVICE_WAIT
 export HOME="$RS/home" XDG_CONFIG_HOME="$RS/home/.config" GIT_CONFIG_NOSYSTEM=1
 export GIT_AUTHOR_NAME=test GIT_AUTHOR_EMAIL=test@example.com GIT_COMMITTER_NAME=test GIT_COMMITTER_EMAIL=test@example.com
 export RS RS_STATE="$RS/state" RS_EVENTS="$RS/state/events.log" RS_PUB_WINDOW=60
@@ -57,15 +59,41 @@ PACKAGES="mountaya_client mountaya_geo mountaya_admin mountaya_navigation_flutte
 
 # --- The stand-ins ------------------------------------------------------------------------------
 
-# depot lists, for every commit, the run a tag's push started (mirror.yml's, failed, the latest),
-# CI's, which a push of main started, with the status $RS_STATE/ci holds, finished where it holds
-# none, and an older one `depot ci run` started on main, finished.
+# depot, as release_ci and release_wait_mirror ask it: run_1 is the push of main, whichever commit
+# is asked, its ci.yml of the status $RS_STATE/ci holds (finished where it holds none) and its
+# mirror.yml finished. Each tag Entire holds on the commit asked has a run of its own, run_t<n>,
+# whose mirror.yml is running while $RS_STATE/mirror-held exists, and finished otherwise. An older
+# tag's run that failed, and `depot ci run` on main, are no CI's run, and the release passes over
+# them; `none` lists no run. Newest first, as depot lists them.
 cat >"$RS/bin/depot" <<'FAKE'
 #!/bin/sh
 printf '%s\n' "$*" >>"$RS_STATE/depot.log"
 status=$(cat "$RS_STATE/ci" 2>/dev/null || echo finished)
+mirror=finished
+[ ! -e "$RS_STATE/mirror-held" ] || mirror=running
+case "$1 $2" in
+  "ci status")
+    case "$3" in
+      run_1) ci=$status mirrored=finished ;;
+      run_t*) ci="" mirrored=$mirror ;;
+      *) ci=finished mirrored=finished ;;
+    esac
+    printf '{"run_id": "%s", "workflows": [' "$3"
+    [ -z "$ci" ] || printf '{"status": "%s", "workflow_path": "ci.yml", "jobs": [{"status": "%s", "attempts": [{"attempt_id": "att_ci"}]}]}, ' "$ci" "$ci"
+    printf '{"status": "%s", "workflow_path": "mirror.yml", "jobs": [{"status": "%s", "attempts": [{"attempt_id": "att_mirror"}]}]}]}\n' "$mirrored" "$mirrored"
+    exit 0
+    ;;
+esac
 [ "$status" = none ] && { echo '[]'; exit 0; }
-printf '[{"run_id": "run_tag", "status": "failed", "trigger": "push", "ref": "refs/tags/v9.9.9"}, {"run_id": "run_1", "status": "%s", "trigger": "push", "ref": "refs/heads/main"}, {"run_id": "run_api", "status": "finished", "trigger": "api", "ref": "refs/heads/main"}]\n' "$status"
+sha=""
+while [ "$#" -gt 0 ]; do [ "$1" = --sha ] && sha=$2; shift; done
+printf '['
+n=0
+for tag in $(git --git-dir="$RS/entire.git" tag --points-at "$sha" 2>/dev/null); do
+  printf '{"run_id": "run_t%s", "status": "%s", "trigger": "push", "ref": "refs/tags/%s", "created_at": "2026-11-04T00:00:%02dZ"}, ' "$n" "$mirror" "$tag" "$((40 - n))"
+  n=$((n + 1))
+done
+printf '{"run_id": "run_1", "status": "%s", "trigger": "push", "ref": "refs/heads/main", "created_at": "2026-11-04T00:00:10Z"}, {"run_id": "run_api", "status": "finished", "trigger": "api", "ref": "refs/heads/main", "created_at": "2026-11-04T00:00:05Z"}, {"run_id": "run_tag", "status": "failed", "trigger": "push", "ref": "refs/tags/v9.9.9", "created_at": "2026-11-04T00:00:01Z"}]\n' "$status"
 FAKE
 
 # mise logs each task it is asked to run, with CI where it is set; ci:local fails where the case
@@ -91,8 +119,10 @@ esac
 printf 'mise %s\n' "$*" >>"$RS_EVENTS"
 FAKE
 
-# dart and flutter: the printer, which prints packageVersion from mountaya_client's pubspec; pub's
-# login; and pub publish against pub.dev as files under $RS_STATE/pub/<package>/<version>. A
+# dart and flutter: the printer, which prints packageVersion from mountaya_client's pubspec; pub get,
+# which offline fails where $RS_STATE/pub-cache-empty exists, as on an emptied ~/.pub-cache, and
+# online where $RS_STATE/pub-unreachable does; pub's login; and pub publish against pub.dev as files
+# under $RS_STATE/pub/<package>/<version>. A
 # version is uploaded as <version>.pending, which pub.dev lists only once asked a first time, as
 # its listing lags an upload. The dry run warns on each exact pin, as pub does. The upload refuses a
 # pin pub.dev does not list yet, and a new package where four were created in the last
@@ -106,6 +136,26 @@ case "${1:-} ${2:-}" in
     f=packages/mountaya_client/lib/src/generated/package_version.dart
     sed "s/^const core\.String packageVersion = '[^']*';\$/const core.String packageVersion = '$v';/" "$f" >"$f.next" && mv "$f.next" "$f"
     printf '%s generate %s\n' "$runner" "$v" >>"$RS_EVENTS"
+    exit 0
+    ;;
+  "pub get")
+    printf '%s %s\n' "$runner" "$*" >>"$RS_EVENTS"
+    echo 'Resolving dependencies...'
+    case " $* " in
+      *" --offline "*)
+        if [ -e "$RS_STATE/pub-cache-empty" ]; then
+          echo 'Because mountaya_workspace depends on lints any which does not exist (could not find package lints in cache), version solving failed.' >&2
+          exit 69
+        fi
+        ;;
+      *)
+        if [ -e "$RS_STATE/pub-unreachable" ]; then
+          echo 'Got socket error trying to find package lints at https://pub.dev.' >&2
+          exit 69
+        fi
+        ;;
+    esac
+    echo 'Got dependencies!'
     exit 0
     ;;
   "pub login")
@@ -234,15 +284,64 @@ if [ "${1:-}" = -s ]; then
 fi
 exec env PATH=/usr/bin:/bin uname "$@"
 FAKE
+# xcrun lists, as JSON, the simulator mise.toml names, booted unless $RS_STATE/no-simulator exists
+# and under another name where $RS_STATE/no-named-simulator does, and another, booted where
+# $RS_STATE/other-simulator exists; `simctl bootstatus <udid> -b` logs the
+# boot and boots it, unless $RS_STATE/boot-fails exists.
 cat >"$RS/bin/xcrun" <<'FAKE'
 #!/bin/sh
-echo '== Devices =='
-[ -e "$RS_STATE/no-simulator" ] || echo '    iPhone 17 (00000000-0000-0000-0000-000000000000) (Booted)'
+case "$*" in
+  "simctl list devices available --json")
+    named=Booted
+    [ ! -e "$RS_STATE/no-simulator" ] || named=Shutdown
+    other=Shutdown
+    [ ! -e "$RS_STATE/other-simulator" ] || other=Booted
+    named_name="iPhone 18 Pro"
+    [ ! -e "$RS_STATE/no-named-simulator" ] || named_name="iPhone 18 Pro Max"
+    printf '{"devices": {"com.apple.CoreSimulator.SimRuntime.iOS-27-0": [{"name": "iPhone 17", "udid": "OTHER-DEVICE", "state": "%s"}, {"name": "%s", "udid": "TEST-DEVICE", "state": "%s"}], "com.apple.CoreSimulator.SimRuntime.watchOS-27-0": []}}\n' "$other" "$named_name" "$named"
+    ;;
+  "simctl bootstatus "*" -b")
+    printf 'simulator boots %s\n' "$3" >>"$RS_EVENTS"
+    [ ! -e "$RS_STATE/boot-fails" ] || { echo 'Unable to boot device: the runtime is missing' >&2; exit 149; }
+    rm -f "$RS_STATE/no-simulator"
+    ;;
+  *)
+    echo "the fake xcrun lists and boots simulators alone, and was asked: $*" >&2
+    exit 2
+    ;;
+esac
 FAKE
+# adb lists an emulator, booted, unless $RS_STATE/no-emulator exists. emulator lists the AVD
+# android:emulator creates, or those $RS_STATE/avds holds, and `emulator -avd <name>` logs its start, then runs, booted, until the
+# case stops it ($RS_STATE/no-emulator), as an emulator runs until it is stopped.
 cat >"$RS/bin/adb" <<'FAKE'
 #!/bin/sh
-echo 'List of devices attached'
-[ -e "$RS_STATE/no-emulator" ] || printf 'emulator-5554\tdevice\n'
+case "$*" in
+  devices)
+    echo 'List of devices attached'
+    [ -e "$RS_STATE/no-emulator" ] || printf 'emulator-5554\tdevice\n'
+    ;;
+  "-s emulator-5554 shell getprop sys.boot_completed") [ -e "$RS_STATE/no-emulator" ] || printf '1\r\n' ;;
+esac
+FAKE
+cat >"$RS/bin/emulator" <<'FAKE'
+#!/bin/sh
+case "${1:-}" in
+  -list-avds) cat "$RS_STATE/avds" 2>/dev/null || echo mountaya-api37 ;;
+  -avd)
+    printf 'emulator starts %s\n' "$2" >>"$RS_EVENTS"
+    rm -f "$RS_STATE/no-emulator"
+    waited=0
+    while [ -d "$RS_STATE" ] && [ ! -e "$RS_STATE/no-emulator" ] && [ "$waited" -lt 120 ]; do
+      sleep 1
+      waited=$((waited + 1))
+    done
+    ;;
+  *)
+    echo "fake emulator: no $*" >&2
+    exit 2
+    ;;
+esac
 FAKE
 chmod +x "$RS/bin/"*
 
@@ -264,7 +363,7 @@ chmod +x "$RS/entire.git/hooks/post-receive"
 mkdir -p "$REL/scripts/lib" "$REL/.agents" "$RS/sdk-typescript"
 cp "$ROOT/scripts/release.sh" "$ROOT/scripts/version.sh" "$REL/scripts/"
 cp "$ROOT/scripts/lib/common.sh" "$ROOT/scripts/lib/release.sh" "$REL/scripts/lib/"
-cp "$ROOT/LICENSE.txt" "$ROOT/LICENCE.fr.txt" "$REL/"
+cp "$ROOT/LICENSE.txt" "$ROOT/LICENCE.fr.txt" "$ROOT/mise.toml" "$REL/"
 cp "$ROOT/LICENSE.txt" "$ROOT/LICENCE.fr.txt" "$RS/sdk-typescript/"
 for package in $PACKAGES; do
   mkdir -p "$REL/packages/$package"
@@ -351,12 +450,18 @@ ship_version() {
   : >"$RS_EVENTS"
 }
 # steps: the events that say what ran, in order, one line each, joined by |.
-steps() { grep -E '^(mise run|dart|flutter|entire received)' "$RS_EVENTS" 2>/dev/null | tr '\n' '|'; }
+steps() { grep -E '^(mise run|dart|flutter|entire received|simulator boots|emulator starts)' "$RS_EVENTS" 2>/dev/null | tr '\n' '|'; }
 has() { printf '%s' "$1" | grep -qF -- "$2"; }
 lacks() { ! has "$1" "$2"; }
 tagged_here() { G rev-parse -q --verify "refs/tags/v$1" >/dev/null; }
 on_entire() { git --git-dir="$RS/entire.git" rev-parse -q --verify "refs/tags/v$1" >/dev/null; }
 yesno() { if "$@"; then echo yes; else echo no; fi; }
+# fetched: what pub fetched and what the printer printed, in order, joined by |: FROM_CACHE is the
+# fetch from pub's cache alone, FROM_PUB the one from pub.dev, PRINTED the printer's run.
+fetched() { grep -E '^(flutter pub get|dart generate)' "$RS_EVENTS" | tr '\n' '|' | sed 's/|$//'; }
+FROM_CACHE='flutter pub get --enforce-lockfile --offline'
+FROM_PUB='flutter pub get --enforce-lockfile'
+PRINTED="dart generate $NEXT"
 
 # --- scripts/version.sh -------------------------------------------------------------------------
 
@@ -399,6 +504,9 @@ section="$(awk -v heading="## [$NEXT] - $TODAY" '$0 == heading { inside = 1; nex
 unreleased="$(awk '/^## \[Unreleased\]/ { inside = 1; next } inside && /^## \[/ { exit } inside && NF { print }' "$REL/CHANGELOG.md")"
 report 'it writes the version into the five pubspecs and their exact pins, the podspecs, the Android builds and packageVersion' \
   "$([ $rc -eq 0 ] && [ -z "$wrong" ] && [ "$pins" -eq 6 ] && has "$(cat "$RS_EVENTS")" "dart generate $NEXT" && echo yes || echo no)" "exit $rc, $pins pins, wrong:$wrong $out"
+report "it fetches the workspace's locked packages from pub's cache before the printer runs on them, and says nothing of it" \
+  "$([ "$(fetched)" = "$FROM_CACHE|$PRINTED" ] \
+    && lacks "$out" 'Got dependencies' && echo yes || echo no)" "$(cat "$RS_EVENTS") $out"
 report 'it moves the [Unreleased] notes under the version and today, an empty [Unreleased] above them' \
   "$(has "$section" '### Performance' && has "$section" '- A fix a consumer sees.' && [ -z "$unreleased" ] && echo yes || echo no)" "$(cat "$REL/CHANGELOG.md")"
 report 'it touches those files alone, and commits nothing' \
@@ -410,6 +518,24 @@ rc=$?
 report 'run a second time, it changes nothing' "$([ $rc -eq 0 ] && [ "$(G diff | cksum)" = "$before" ] && echo yes || echo no)" "exit $rc: $out"
 out="$(version_run --check "$NEXT")"
 report 'and --check finds every file at the version' "$([ $? -eq 0 ] && [ -z "$out" ] && echo yes || echo no)" "$out"
+
+# An emptied ~/.pub-cache, as the printer met it once: the packages are fetched from pub.dev, at the
+# versions pubspec.lock pins, before the printer runs.
+touch "$RS_STATE/pub-cache-empty"
+: >"$RS_EVENTS"
+out="$(version_run "$NEXT")"
+rc=$?
+report "with pub's cache emptied, it fetches the locked packages from pub.dev before the printer, saying nothing of the cache's miss" \
+  "$([ $rc -eq 0 ] && [ "$(fetched)" = "$FROM_CACHE|$FROM_PUB|$PRINTED" ] \
+    && lacks "$out" 'could not find package' && lacks "$out" 'Got dependencies' && echo yes || echo no)" "exit $rc: $(cat "$RS_EVENTS") $out"
+touch "$RS_STATE/pub-unreachable"
+: >"$RS_EVENTS"
+out="$(version_run "$NEXT")"
+rc=$?
+report "and where pub.dev cannot be reached either, it stops before the printer, showing what pub said" \
+  "$([ $rc -eq 1 ] && has "$out" 'pub fetched none of the packages pubspec.lock pins' && has "$out" 'Got socket error trying to find package lints' \
+    && lacks "$(cat "$RS_EVENTS")" 'generate' && echo yes || echo no)" "exit $rc: $(cat "$RS_EVENTS") $out"
+rm -f "$RS_STATE/pub-cache-empty" "$RS_STATE/pub-unreachable"
 G add -A && G commit -q -m "version: Release v$NEXT" && G push -q origin main 2>/dev/null
 : >"$RS_EVENTS"
 
@@ -431,7 +557,7 @@ report 'a version the files do not state is refused, with the files and the comm
 
 printf 'failed\n' >"$RS_STATE/ci"
 out="$(release "$NEXT" --check)"
-report 'a commit CI failed on is refused, naming the run to read' "$([ $? -eq 1 ] && has "$out" 'CI failed on' && has "$out" 'depot ci logs run_1' && echo yes || echo no)" "$out"
+report 'a commit CI failed on is refused, naming the run and the attempt to read' "$([ $? -eq 1 ] && has "$out" 'CI failed on' && has "$out" 'ci.yml in run run_1' && has "$out" 'depot ci logs att_ci' && echo yes || echo no)" "$out"
 printf 'running\n' >"$RS_STATE/ci"
 printf 'stray\n' >"$REL/stray.txt"
 out="$(release "$NEXT" --check)"
@@ -489,15 +615,45 @@ out="$(release "$NEXT" --check)"
 report 'and a login with no refresh token' "$([ $? -eq 1 ] && has "$out" 'holds no refresh token' && echo yes || echo no)" "$out"
 printf '{"accessToken":"a","refreshToken":"r"}\n' >"$CREDENTIALS"
 
-touch "$RS_STATE/no-simulator" "$RS_STATE/no-emulator"
-out="$(release "$NEXT" --check)"
-report 'no simulator booted and no emulator running are refused while ci:local has not passed on the commit' \
-  "$([ $? -eq 1 ] && has "$out" 'No iOS simulator is booted' && has "$out" 'No Android emulator is running' && echo yes || echo no)" "$out"
-rm -f "$RS_STATE/no-simulator" "$RS_STATE/no-emulator"
 printf 'Linux\n' >"$RS_STATE/host"
 out="$(release "$NEXT" --check)"
-report 'and so is a host other than macOS' "$([ $? -eq 1 ] && has "$out" 'This host is Linux' && echo yes || echo no)" "$out"
+report 'a host other than macOS is refused while ci:local has not passed on the commit' "$([ $? -eq 1 ] && has "$out" 'This host is Linux' && echo yes || echo no)" "$out"
 rm -f "$RS_STATE/host"
+
+echo
+echo "scripts/release.sh: starts the simulator and the emulator ci:local runs on, never asks for them"
+touch "$RS_STATE/no-simulator" "$RS_STATE/no-emulator"
+: >"$RS_EVENTS"
+out="$(release "$NEXT" --check)"
+rc=$?
+report '--check with no simulator booted and no emulator running passes, says the release starts them, and starts neither' \
+  "$([ $rc -eq 0 ] && has "$out" 'Every check passed' && has "$out" 'an iOS simulator and the Android emulator started where none runs' && [ -z "$(steps)" ] \
+    && [ -e "$RS_STATE/no-simulator" ] && [ -e "$RS_STATE/no-emulator" ] && echo yes || echo no)" "exit $rc: $(steps) $out"
+touch "$RS_STATE/no-named-simulator"
+printf 'another-avd\n' >"$RS_STATE/avds"
+out="$(release "$NEXT" --check)"
+rc=$?
+report 'and with neither the simulator mise.toml names nor the AVD android:emulator creates, --check refuses both, saying how to make each, and starts neither' \
+  "$([ $rc -eq 1 ] && has "$out" 'The iOS simulator iPhone 18 Pro (iOS 27.0) is not among those Xcode offers here' && has "$out" 'The Android emulator mountaya-api37 does not exist here' \
+    && has "$out" 'mise run android:emulator' && [ -z "$(steps)" ] && [ -e "$RS_STATE/no-simulator" ] && [ -e "$RS_STATE/no-emulator" ] && echo yes || echo no)" "exit $rc: $(steps) $out"
+rm -f "$RS_STATE/no-named-simulator" "$RS_STATE/avds"
+asked="$(wc -l <"$RS_STATE/depot.log" | tr -d ' ')"
+: >"$RS_EVENTS"
+out="$(release "$NEXT" --devices)"
+rc=$?
+report '--devices alone starts the simulator mise.toml names and the emulator, and checks, asks and runs nothing else' \
+  "$([ $rc -eq 0 ] && [ "$(steps)" = 'simulator boots TEST-DEVICE|emulator starts mountaya-api37|' ] && has "$out" 'Every device ci:local runs on is running' \
+    && [ "$(wc -l <"$RS_STATE/depot.log" | tr -d ' ')" = "$asked" ] && ! tagged_here "$NEXT" && echo yes || echo no)" "exit $rc: $(steps) $out"
+: >"$RS_EVENTS"
+out="$(release "$NEXT" --devices)"
+rc=$?
+report 'and run again with both running, it starts nothing' "$([ $rc -eq 0 ] && [ -z "$(steps)" ] && echo yes || echo no)" "exit $rc: $(steps) $out"
+touch "$RS_STATE/no-simulator" "$RS_STATE/other-simulator"
+: >"$RS_EVENTS"
+out="$(release "$NEXT" --devices)"
+rc=$?
+report 'and any simulator booted will do, since the device tests run on every booted one' "$([ $rc -eq 0 ] && [ -z "$(steps)" ] && echo yes || echo no)" "exit $rc: $(steps) $out"
+rm -f "$RS_STATE/no-simulator" "$RS_STATE/other-simulator"
 
 : >"$RS_EVENTS"
 out="$(release "$NEXT")"
@@ -550,6 +706,15 @@ fi
 
 echo
 echo "scripts/release.sh: ci:local, the dry runs, the tag, its push, pub.dev in order, the mirror"
+touch "$RS_STATE/no-simulator" "$RS_STATE/boot-fails"
+: >"$RS_EVENTS"
+out="$(release "$NEXT" --yes)"
+rc=$?
+report 'a simulator that does not boot stops the release after the disk check and before ci:local, naming the command that boots it' \
+  "$([ $rc -eq 1 ] && has "$out" 'The iOS simulator iPhone 18 Pro did not boot' && has "$out" 'xcrun simctl boot TEST-DEVICE' \
+    && [ "$(steps)" = 'mise run disk:check|simulator boots TEST-DEVICE|' ] && ! tagged_here "$NEXT" && [ ! -e "$REL/.git/mountaya/release/ci-local-$(G rev-parse HEAD)" ] \
+    && [ ! -e "$REL/.git/mountaya/release.lock" ] && echo yes || echo no)" "exit $rc: $(steps) $out"
+rm -f "$RS_STATE/no-simulator" "$RS_STATE/boot-fails"
 touch "$RS_STATE/ci-local-fail"
 : >"$RS_EVENTS"
 out="$(release "$NEXT" --yes)"
@@ -567,24 +732,25 @@ report 'a dry run pub refuses stops the release before the tag, a dry run warnin
 report 'ci:local passing is recorded for the commit' "$([ -f "$REL/.git/mountaya/release/ci-local-$(G rev-parse HEAD)" ] && echo yes || echo no)" "$(ls -la "$REL/.git/mountaya/release/" 2>&1)"
 rm -f "$RS_STATE/dry-fail-mountaya_geo"
 
-# A first run on the commit, ci:local included.
+# A first run on the commit, ci:local included, with neither device running.
 rm -rf "$REL/.git/mountaya/release"
+touch "$RS_STATE/no-simulator" "$RS_STATE/no-emulator"
 entire_main="$(git --git-dir="$RS/entire.git" rev-parse refs/heads/main)"
 commits="$(G rev-list --count HEAD)"
 : >"$RS_EVENTS"
 out="$(release "$NEXT" --yes)"
 rc=$?
-expected="mise run disk:check|mise run ci:local CI=true|dart dry-run mountaya_client tag-here=no|dart dry-run mountaya_geo tag-here=no|dart dry-run mountaya_admin tag-here=no|flutter dry-run mountaya_navigation_flutter tag-here=no|flutter dry-run mountaya_elements_flutter tag-here=no|entire received refs/tags/v$NEXT|"
+expected="mise run disk:check|simulator boots TEST-DEVICE|emulator starts mountaya-api37|mise run ci:local CI=true|dart dry-run mountaya_client tag-here=no|dart dry-run mountaya_geo tag-here=no|dart dry-run mountaya_admin tag-here=no|flutter dry-run mountaya_navigation_flutter tag-here=no|flutter dry-run mountaya_elements_flutter tag-here=no|entire received refs/tags/v$NEXT|"
 for package in $PACKAGES; do
   runner=dart
   case "$package" in *_flutter) runner=flutter ;; esac
   expected="${expected}$runner publish $package $NEXT entire-tag=yes changelog=yes|"
 done
-report 'a release runs ci:local, the dry runs, the tag and its push, then publishes in pin order, each with its changelog, each listed before the next' \
+report 'a release runs the disk check, starts the simulator and the emulator, runs ci:local, the dry runs, the tag and its push, then publishes in pin order, each with its changelog, each listed before the next' \
   "$([ $rc -eq 0 ] && [ "$(steps)" = "$expected" ] && echo yes || echo no)" "exit $rc: got $(steps)
 expected $expected
 $out"
-mirror_line="$(printf '%s\n' "$out" | grep -n 'The mirror lists' | cut -d: -f1)"
+mirror_line="$(printf '%s\n' "$out" | grep -n 'The mirror holds' | cut -d: -f1)"
 listed_line="$(printf '%s\n' "$out" | grep -n "lists mountaya_elements_flutter $NEXT\.\$" | cut -d: -f1)"
 report 'then waits for the mirror, and ends naming what was released and where' \
   "$([ -n "$mirror_line" ] && [ -n "$listed_line" ] && [ "$mirror_line" -gt "$listed_line" ] && printf '%s\n' "$out" | tail -n 1 | grep -q "sdk-dart $NEXT is released: .*releases/tag/v$NEXT" && echo yes || echo no)" "$out"
@@ -598,7 +764,7 @@ report 'and leaves no changelog copy and no lock behind' "$([ -z "$(G status --p
 out="$(release "$NEXT" --yes)"
 rc=$?
 report 'run again once released, it runs nothing twice: no ci:local, no dry run, no push, no publish' \
-  "$([ $rc -eq 0 ] && [ -z "$(steps)" ] && has "$out" "origin holds v$NEXT already" && has "$out" "lists mountaya_elements_flutter $NEXT already" && has "$out" 'The mirror lists' && echo yes || echo no)" "exit $rc: $(steps) $out"
+  "$([ $rc -eq 0 ] && [ -z "$(steps)" ] && has "$out" "origin holds v$NEXT already" && has "$out" "lists mountaya_elements_flutter $NEXT already" && has "$out" "The mirror holds v$NEXT" && echo yes || echo no)" "exit $rc: $(steps) $out"
 
 echo
 echo "scripts/release.sh: run again after a stop past the tag, it publishes what pub.dev lacks"
@@ -626,15 +792,15 @@ expected="dart dry-run mountaya_admin tag-here=yes|flutter dry-run mountaya_navi
 expected="${expected}dart publish mountaya_admin $NEXT2 entire-tag=yes changelog=yes|flutter publish mountaya_navigation_flutter $NEXT2 entire-tag=yes changelog=yes|flutter publish mountaya_elements_flutter $NEXT2 entire-tag=yes changelog=yes|"
 report 'run again, it dry-runs and publishes only the three pub.dev lacks, in order' \
   "$([ "$(steps)" = "$expected" ] && echo yes || echo no)" "exit $rc: $(steps) $out"
-report 'a mirror that does not list the tag in time stops the release once everything is published' \
-  "$([ $rc -eq 1 ] && has "$out" 'does not list' && [ -e "$PUB/mountaya_elements_flutter/$NEXT2" ] && echo yes || echo no)" "exit $rc: $out"
+report 'a mirror.yml that has not mirrored the tag in time stops the release once everything is published' \
+  "$([ $rc -eq 1 ] && has "$out" "mirror.yml has not mirrored v$NEXT2 after" && [ -e "$PUB/mountaya_elements_flutter/$NEXT2" ] && echo yes || echo no)" "exit $rc: $out"
 rm -f "$RS_STATE/mirror-held"
 git --git-dir="$RS/entire.git" push -q "$RS/mirror.git" 'refs/tags/*:refs/tags/*' 2>/dev/null
 : >"$RS_EVENTS"
 out="$(release "$NEXT2" --yes)"
 rc=$?
 report 'run again, it publishes nothing and waits for the mirror alone' \
-  "$([ $rc -eq 0 ] && [ -z "$(steps)" ] && has "$out" 'Nothing to publish' && has "$out" 'The mirror lists' && echo yes || echo no)" "exit $rc: $(steps) $out"
+  "$([ $rc -eq 0 ] && [ -z "$(steps)" ] && has "$out" 'Nothing to publish' && has "$out" "The mirror holds v$NEXT2" && echo yes || echo no)" "exit $rc: $(steps) $out"
 
 echo
 echo "scripts/release.sh: pub.dev creates four new packages for an account in a few minutes"

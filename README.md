@@ -2315,6 +2315,7 @@ mise run ci:local             # the part of the gate CI never runs, on macOS: th
 mise run release <X.Y.Z>      # yours, once CI passed on the pushed version commit: the checks, ci:local, the publish dry runs, the tag and its push, pub.dev in order, the mirror
 mise run release <X.Y.Z> --check  # every check, and what a release would do; nothing run, tagged, pushed or published
 mise run release <X.Y.Z> --credentials  # the pub.dev login alone, offering mise exec -- dart pub login where a terminal is attached
+mise run release <X.Y.Z> --devices  # start an iOS simulator and the Android emulator ci:local runs on, where none runs, and nothing else
 ```
 
 A release is three steps: `mise run version <X.Y.Z>` writes the version into the files; you commit

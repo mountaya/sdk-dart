@@ -7,7 +7,7 @@
 # all with the Dart SDK the pinned Flutter SDK carries, called directly, with FLUTTER_ROOT unset
 # and no Flutter SDK on the PATH (SPEC.md sections 2 and 7).
 #
-#   bash scripts/test-pure.sh
+#   bash scripts/run-pure-tests.sh
 #
 # A pure package that needs Flutter to resolve fails here, where the workspace, which holds the
 # Flutter packages too, cannot show it. The lock this writes, consumer/pure/pubspec.lock, is the

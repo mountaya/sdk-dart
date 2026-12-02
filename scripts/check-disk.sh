@@ -13,36 +13,24 @@
 # of examples/trail/build/ for one iOS build), and writes every member's and example's
 # .dart_tool/: about 15 GB, so it asks for 25 GB free where consumer/flutter_app/build/ or
 # examples/trail/build/ does not exist yet. A later gate rewrites what it built in place and asks
-# for 15 GB. MOUNTAYA_MIN_FREE_GB, when set, asks for that many instead. Under CI the runner is
-# sized for the gate, and the check passes saying so.
+# for 15 GB. The disk is the one the repository's root is on; MOUNTAYA_MIN_FREE_GB, when set, asks
+# for that many instead, and under CI the runner is sized for the gate, so the check passes saying
+# so (check_disk, in lib/upkeep.sh). Short of room, it names what frees some, and the caches outside
+# the repository a release fills again by itself, each with what deleting it costs: pub's, which
+# `mise run version` and every `flutter pub get` fetch again from pub.dev, and Gradle's, which the
+# next Android build downloads again.
 set -euo pipefail
 
 # shellcheck source=lib/common.sh
 . "$(dirname "$0")/lib/common.sh"
+# shellcheck source=lib/upkeep.sh
+. "$(dirname "$0")/lib/upkeep.sh"
 answer_help "$@"
 
-cd "$(dirname "$0")/.."
-
-if [ -n "${CI:-}" ]; then
-  ok "CI: the runner is sized for the gate, so the free space is not checked"
-  exit 0
-fi
-
-if [ -n "${MOUNTAYA_MIN_FREE_GB:-}" ]; then
-  need="$MOUNTAYA_MIN_FREE_GB"
-elif [ -d consumer/flutter_app/build ] && [ -d examples/trail/build ]; then
-  need=15
-else
-  need=25
-fi
-
-free_gb="$(df -Pk . | awk 'NR == 2 { printf "%d", $4 / 1048576 }')"
-
-if [ "$free_gb" -lt "$need" ]; then
-  die "The disk this repository builds on has ${free_gb} GB free, and the gate asks for ${need} GB." \
-    "mise run clean -- --dry-run          # what this repository's builds left behind and no longer use" \
-    "mise run clean -- --all              # this repository's build directories too, rebuilt by the next gate" \
-    "mise run clean:toolchains            # yours to run: lists the toolchains no Mountaya checkout pins; -- --yes deletes them" \
-    "MOUNTAYA_MIN_FREE_GB=<n> mise run ci # ask for less, knowing a full disk stops the build part-way"
-fi
-ok "${free_gb} GB free on the disk this repository builds on; the gate asks for ${need} GB"
+check_disk 25 15 "consumer/flutter_app/build examples/trail/build" \
+  "mise run clean -- --dry-run          # what this repository's builds left behind and no longer use" \
+  "mise run clean -- --all              # this repository's build directories too, rebuilt by the next gate" \
+  "mise run clean:toolchains            # yours to run: lists the toolchains no Mountaya checkout pins; -- --yes deletes them" \
+  "Safe to delete too, since the release fills each again by itself:" \
+  "  ~/.pub-cache                       # pub's packages: mise run version and every flutter pub get fetch the locked ones again from pub.dev" \
+  "  ~/.gradle/caches ~/.gradle/wrapper # the Android builds' Gradle caches and distribution: the next Android build downloads the Android Gradle plugin, its libraries and Gradle again (keep ~/.gradle/gradle.properties, yours)"
