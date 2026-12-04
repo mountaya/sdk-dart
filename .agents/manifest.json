@@ -1,7 +1,11 @@
 {
   "plugins": [
-    "mountaya-dart",
-    "mountaya-flutter"
+    "mountaya-dart"
+  ],
+  "conventions": [
+    "dart",
+    "flutter",
+    "sdk"
   ],
   "mcp": [],
   "permissions": {

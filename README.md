@@ -2318,6 +2318,21 @@ mise run release <X.Y.Z> --credentials  # the pub.dev login alone, offering mise
 mise run release <X.Y.Z> --devices  # start an iOS simulator and the Android emulator ci:local runs on, where none runs, and nothing else
 ```
 
+The switches a run reads:
+
+| Variable | Does |
+| --- | --- |
+| `MOUNTAYA_SCHEMAS_DIR` | where the contract is read from, `../schemas` by default |
+| `MOUNTAYA_AI_DIR` | where `lint:skills` reads the Dart skill from, `../ai` by default |
+| `MOUNTAYA_CONFORMANCE_ONLY` | runs the conformance runners of the ids it names, comma-separated |
+| `MOUNTAYA_CONFORMANCE_REPORT=check` | compares a run with the report already written rather than writing one |
+| `MOUNTAYA_GOLDEN=write` | rewrites the printer's golden files after a deliberate change |
+| `MOUNTAYA_API_BASELINE=write` | rewrites the public API baseline, which `api:update` sets |
+| `MOUNTAYA_README=write` | rewrites the README's extracted snippets |
+| `MOUNTAYA_SIZE_BASELINE=write` | records the size gate's baselines under `tool/size/` after a deliberate change, or for a new Flutter pin or scenario |
+| `MOUNTAYA_MIN_FREE_GB` | the free space `disk:check` asks for instead of its own figure |
+| `MOUNTAYA_DEVICE` | the one simulator or emulator `test:device` runs on, by its `flutter devices` id, leaving every other booted one alone |
+
 A release is three steps: `mise run version <X.Y.Z>` writes the version into the files; you commit
 them as "version: Release v<X.Y.Z>" and push `main`, which runs CI; then, once CI finished green on
 that commit, `mise run release <X.Y.Z>` runs `mise run ci:local` on it, the part of the gate CI
